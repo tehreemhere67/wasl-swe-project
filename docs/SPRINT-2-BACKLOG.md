@@ -1,192 +1,155 @@
 # Wasl — Sprint 2 Backlog
 
-**Sprint:** Sprint 2 (two-week sprint) · **Project end:** end of Sprint 2
-**Phase 1:** Member 1 works alone and finishes first · **Phase 2:** Members 2–5 work in parallel
+**Sprint:** Sprint 2 (two-week sprint) · **Sprint 1:** complete · **Final demo:** end of Sprint 2
 
-**Sprint goal:** deliver the complete blood-request loop — a verified hospital raises a request, blood banks are
-notified and offer or reserve units, matching donors are notified and respond, the hospital records outcomes —
-plus request notifications, the administrator inventory dashboard, audit viewer, settings, flags and reports.
-The new **delivery date** field is added to the hospital request screen, with the SRS, wireframes, tests and user
-manual updated. Everything works in English and Urdu.
+**Sprint goal:** deliver the complete blood-request workflow — a verified hospital raises a blood request, blood banks are notified and offer or reserve units, matching donors are notified and respond, and the hospital records outcomes — together with request notifications, the consolidated administrator inventory dashboard, administrator reports and oversight, and the new delivery-date field on the hospital request screen. Every screen works in English and Urdu.
 
-**Total: 71 cards — 14 per member + 1 group User Manual card.**
+---
 
-## 1. Team, responsibilities and working agreement
+## 1. Team, modules and responsibilities
 
-| Member | Sprint 1 modules | Sprint 2 package | Phase | Cards |
-| --- | --- | --- | --- | ---: |
-| Member 1 | 1 + 9 (foundation, auth, common UI) | Sprint 2 foundation, request creation/lifecycle, notifications, A-01/A-06/A-08, delivery date, SRS/wireframes/tests | 1 — first, alone | 14 |
-| Member 2 | 2 + 8 (accounts, verification, admin) | A-05 flags, A-07 reports, FR-ADM-09 oversight | 2 | 14 |
-| Member 3 | 4 + 7 (inventory, monitoring) | Modules 11+12 — broadcast to banks, offers and reservations | 2 | 14 |
-| Member 4 | 3 + 6 (donors, campaigns) | Module 13 — donor matching and responses | 2 | 14 |
-| Member 5 | 5 (hospital search) | H-05 request detail, offers/responses display, outcomes, end-to-end integration | 2 | 14 |
-| All members | — | Sprint 2 User Manual update | end | 1 |
-
-**Working agreement**
-
-1. **Member 1 completes Phase 1 first** and merges it; no other member starts coding on top of an unmerged
-   foundation. Member 1 remains the lead: owns the contract and shared files, reviews every pull request, keeps
-   `main` green and runs the final regression.
-2. One feature branch per member, pull request into `main`, tests/typecheck before merge, wireframes are the UI
-   contract, every new screen is EN + UR (RTL), every new API route keeps same-origin checks, role and verification
-   guards, validation and audit.
-3. Migrations are **append-only** with reserved numbers: `008_requests` (M1), `009_notifications` (M1),
-   `010_settings` (M1), `011_request_matches` (M4), `012_request_offers` (M3), `013_flags` (M2).
-4. The new delivery-date requirement is **not divided**: Member 1 owns it end-to-end.
-
-## 2. Scope included in Sprint 2
-
-1. Hospital blood request creation and management (H-03, H-04, H-05, H-06, H-07).
-2. Broadcasting open requests to verified blood banks (B-06, notifications).
-3. Blood-bank offers and optional inventory reservations.
-4. Donor matching (compatibility, distance, ranking) and donor responses (D-01, D-02).
-5. Request-related notification workflows (lifecycle notices, channels, retries, escalation).
-6. Consolidated administrator inventory dashboard (A-01).
-7. Administrator flags, audit viewer, request/donation reports, oversight queue and settings (A-05…A-08).
-8. **New requirement:** delivery date on the hospital raising-a-need screen.
-
-**Group deliverable:** Sprint 2 User Manual update, covering every screen delivered in this sprint.
-
-**Notes:** SMS uses the existing provider adapter or the development outbox (no paid provider is configured);
-WhatsApp is best-effort and falls back to the in-platform notification. No patient names or medical details are
-collected. Eligibility is always decided by medical staff, never by Wasl.
-
-## 3. New requirement — delivery date on raising a need
-
-**Definition:** when a verified hospital raises a need (H-03), it gives the **date on which it wants the units
-delivered**. This is separate from the needed-by deadline: the deadline is the latest acceptable time; the delivery
-date is the requested hand-over date.
-
-**Rules:** date-only, required, today or later, and not after the needed-by date. Editable while the request is
-Open or Partially Fulfilled; changes are recorded in the history and responders are notified. It does not change
-urgency or matching; it is information for the hospital, banks and donors. Shown as a read-only field on H-05.
-
-| Artefact | Change | Owner |
+| Member | Modules | Responsibility |
 | --- | --- | --- |
-| SRS v1.2 | New **FR-REQ-10**; amend FR-REQ-01 (field list), FR-REQ-08 (editable), FR-NOT-08 (notification content), UC-04 step 1, DR-01, §4.1/§4.2; change log + PDF | Member 1 |
-| Wireframes | H-03/H-06 add the field + inline error; H-05 shows it; docs/WIREFRAMES.md updated; revised H-03/H-06 sheets/PDF | Member 1 |
-| Code/schema | `delivery_date date not null` with validation; H-03/H-06 forms; notifications; seed | Member 1 |
-| Tests | Unit + API + manual cases for missing/past/today/after-needed-by/edit/final states; traceability | Member 1 |
-| Display only | H-05 detail line (Member 5 card 5.1); optional line on B-06/D-01/D-02 (their cards) | M5 / M3 / M4 |
+| **Member 1** | Module 14 + Module 17 | Request notifications (notification centre, channels, retries, lifecycle notices); the new delivery-date requirement, including the SRS, wireframes, tests and evidence updates. |
+| **Member 2** | Module 15 + Module 16 | Consolidated inventory dashboard; administrator request and donation reports, flags and content hiding, audit log viewer, oversight queue and administrator settings. |
+| **Member 3** | Module 11 + Module 12 | Broadcast open requests to blood banks; blood-bank offers and optional inventory reservations. |
+| **Member 4** | Module 13 | Donor matching (compatibility, area distance, ranking), donor responses and privacy, availability and escalation. |
+| **Member 5** | Module 10 | Hospital blood request creation and management: request form, confirmation, statuses, detail, editing, cancellation, my-requests list and expiry. |
 
-## 4. Delivery phases and dependency order
+## 2. Scope: what belongs to Sprint 2
 
-### Phase 1 — Member 1 alone
+### Included in Sprint 2
 
-1. Contract + migration 008 + shared types (1.1).
-2. Status machine + lifecycle APIs (1.2) and validation (1.3).
-3. Hospital creation screens/APIs (1.4–1.8).
-4. Notifications foundation (1.9–1.10) and admin foundation screens (1.11–1.12).
-5. SRS/wireframes (1.13) and seed/tests/traceability (1.14).
+1. Hospital blood request creation and management (Module 10).
+2. Broadcasting blood requests to relevant blood banks (Module 11).
+3. Blood-bank offers and reservations (Module 12).
+4. Donor matching and request-response coordination (Module 13).
+5. Request-related notification workflows (Module 14).
+6. Consolidated administrator inventory dashboard (Module 15).
+7. Administrator reports and broader platform oversight (Module 16).
+8. New requirement: delivery date on the hospital request screen (Module 17).
 
-Phase 1 ends when all 14 cards are merged and `pnpm test`, `pnpm typecheck` and `pnpm build` pass.
+### Build order
 
-### Phase 2 — Members 2–5 in parallel
+1. **Wave 1 — request and notification foundation:** Module 10's request form, validation, request number and status core (Member 5) and Module 14's notification foundation (Member 1) start first.
+2. **Wave 2 — the user-facing modules in parallel:** Module 11 + 12 (Member 3), Module 13 (Member 4), Module 15 + 16 (Member 2), and the rest of Module 10 (Member 5).
+3. **Wave 3 — integration and new requirement:** Module 17 (delivery date, Member 1) after Module 10's request form is merged; then the final end-to-end walkthrough, regression, user manual update and submission.
 
-1. **Member 2, Member 3 and Member 4 start on the merged Phase 1 skeleton.**
-2. **Member 5 starts with the H-05 page skeleton**, then fills in Member 3's offers and Member 4's responses.
-3. **Member 5 finishes last** (integration), then Member 1 runs the final regression and submission checks.
+### Group deliverable (all members)
 
-### Dependencies
+**User Manual** for end users, covering the features delivered in Sprint 2. It is written by the whole group after all Sprint 2 module work is complete, so it is not part of any single member's cards; it appears on the board as one card under All members.
 
-- Member 2's reports read the request data delivered in Phase 1 — no dependency on M3/M4/M5.
-- Member 3 needs only Phase 1's request types and notification service.
-- Member 4 needs only Phase 1's request types plus the existing donor profiles.
-- Member 5 needs M3's offers data and M4's responses to finish H-05.
-- Delivery date (M1) must be in Phase 1 so Phase 2 screens can display the field.
+---
 
-## 5. Complete card breakdown
+## 3. Complete module breakdown
 
-### Member 1 — 14 cards
+Every module below states its owner and its Sprint 2 scope. One card per numbered sub-item, plus one tests card and one documentation card per member, plus the group User Manual card.
 
-- **[Member 1] Sprint 2 1.1 — Contract + request schema** — Sprint 2 contract (request types, statuses, notification events, settings keys, API shapes, migration numbers); migration 008_requests with requests + request_status_history + request-number sequence + hidden/audit columns; shared TypeScript types.
-- **[Member 1] Sprint 2 1.2 — Request status machine + lifecycle APIs** — Status machine (Open → Partially Fulfilled → Fulfilled/Cancelled/Expired; final states immutable; A-14), status APIs (partial units, fulfilled, cancel with reason), status history + audit, expiry sweep when needed-by passes, hidden-request filtering (FR-REQ-02…05; FR-ADM-03 hospital side).
-- **[Member 1] Sprint 2 1.3 — Request validation incl. delivery date + unit tests** — Units, urgency, needed-by in the future, delivery date (FR-REQ-10: date-only, required, today or later, not after needed-by), contact person + phone, optional verified collection bank (FR-REQ-01); unit tests.
-- **[Member 1] Sprint 2 1.4 — H-03 Create request page** — H-03 /hospital/requests/new: every wireframe field including delivery date, urgency helper text, no-patient-names note, validation errors and mobile layout.
-- **[Member 1] Sprint 2 1.5 — Create-request API** — POST create-request API: verified-hospital RBAC + CSRF + audit → request number, status Open, status history; triggers the notification hooks (FR-REQ-01/02).
-- **[Member 1] Sprint 2 1.6 — H-04 Confirmation + matching banks** — H-04 /hospital/requests/[id]/match: request number, matching verified banks with available units (FR-REQ-06, reuses Sprint 1 inventory), links to detail and list.
-- **[Member 1] Sprint 2 1.7 — H-07 My requests + status filters** — H-07 /hospital/requests: active vs history, status filter pills; rows show group, component, units, status, needed-by and delivery date (FR-REQ-09).
-- **[Member 1] Sprint 2 1.8 — H-06 Edit request incl. delivery date** — H-06 /hospital/requests/[id]/edit: quantity, urgency, needed-by and delivery date editable for Open/Partially Fulfilled; records the change and notifies responders (FR-REQ-08).
-- **[Member 1] Sprint 2 1.9 — Notification templates + channel policy** — Notification schema extension + EN/UR request templates including delivery date, hospital + verified badge, urgency, needed-by, area and respond link; channel policy by urgency, opt-outs and dev-outbox fallback (FR-NOT-05…08).
-- **[Member 1] Sprint 2 1.10 — Notification delivery + lifecycle notices** — Delivery status + retry (3×/5 min) + dedupe; edited/partially fulfilled/fulfilled/cancelled/expired notices; notification-centre links and categories (FR-NOT-09/10).
-- **[Member 1] Sprint 2 1.11 — A-01 Admin inventory dashboard** — A-01 /admin dashboard: inventory totals across verified banks by group/component (available + expiring), filters, bank drill-down and last-updated line (FR-ADM-06).
-- **[Member 1] Sprint 2 1.12 — A-06 Audit viewer + A-08 Settings** — A-06 audit log viewer with filters (FR-ADM-05); A-08 settings screen + config storage/validation/audit for compatibility table, matching distances, ranking weights, minimum interval, hold period, low-stock/expiry defaults, escalation timings and Karachi areas EN/UR (FR-ADM-10).
-- **[Member 1] Sprint 2 1.13 — SRS v1.2 + wireframe amendment** — SRS v1.2: new FR-REQ-10 plus amendments to FR-REQ-01/08, FR-NOT-08, UC-04, DR-01, §4.1/§4.2; change log; export PDF; revised H-03/H-06 wireframe sheets + docs/WIREFRAMES.md update.
-- **[Member 1] Sprint 2 1.14 — Request seed + tests + traceability** — Request demo seed; unit + API tests; scripts/verify-requests.mjs; delivery-date manual cases; docs/TRACEABILITY.md + HANDOFF/README updates.
+### Module 10 — Hospital Blood Request Creation and Management (Member 5)
 
-### Member 2 — 14 cards
+*Sprint 2 status: Sprint 2*
 
-- **[Member 2] Sprint 2 2.1 — Flags schema + flag API** — Flags schema + flag API for requests, campaigns and organizations (with reason) + unit tests (FR-ADM-04).
-- **[Member 2] Sprint 2 2.2 — Flag buttons on campaign/organization screens** — Flag-as-suspicious buttons on campaign screens and organization profiles.
-- **[Member 2] Sprint 2 2.3 — A-05 Admin flags queue** — A-05 /admin/flags: review queue, Hide/cancel with reason, Dismiss, notify the affected organization or hospital (FR-ADM-03/04).
-- **[Member 2] Sprint 2 2.4 — Admin hide/cancel request action** — Admin hide/cancel action for requests using Member 1's hidden flag + hospital notification (FR-ADM-03).
-- **[Member 2] Sprint 2 2.5 — A-07 Request report** — A-07 request report: date range, counts created, by status, urgency and hospital, average creation→Fulfilled time (FR-ADM-07).
-- **[Member 2] Sprint 2 2.6 — A-07 Donation-activity report** — A-07 donation-activity report: registered donors total/by group, responses, recorded donations, campaigns by status; aggregate only, no donor details (FR-ADM-08).
-- **[Member 2] Sprint 2 2.7 — FR-ADM-09 oversight queue** — FR-ADM-09 oversight queue on the admin landing: registrations and campaigns awaiting review with waiting time + unreviewed flags.
-- **[Member 2] Sprint 2 2.8 — Aggregation helpers + unit tests** — Pure aggregation helpers for report figures and flag counts + unit tests.
-- **[Member 2] Sprint 2 2.9 — Report pages UI** — Report pages UI: date-range control, tabs, empty states and the aggregate-only privacy note.
-- **[Member 2] Sprint 2 2.10 — Admin action audit + access control** — Audit records for admin actions + access-control tests (FR-ADM-05).
-- **[Member 2] Sprint 2 2.11 — Admin demo seed** — Admin demo seed: flags, closed requests, donations and campaigns so reports have data.
-- **[Member 2] Sprint 2 2.12 — Admin verification script + manual cases** — scripts/verify-admin.mjs + manual cases TC-M2-… .
-- **[Member 2] Sprint 2 2.13 — Admin walkthrough + docs** — End-to-end admin walkthrough on Member 1's request data + docs/traceability.
-- **[Member 2] Sprint 2 2.14 — Admin RBAC/CSRF regression** — RBAC/CSRF regression for all admin routes.
+- **10.1 Request creation form (H-03).** Hospital request form with blood group, component, units, urgency (Critical / Urgent / Planned), needed-by date and time, contact person, contact phone and an optional collection blood bank; note that no patient names or medical details are entered.
+- **10.2 Request submission and validation.** Validate all mandatory fields and the needed-by time (must be in the future); create the request with a unique request number and status Open; block unverified hospitals; store the request and its first status-history entry.
+- **10.3 Request confirmation and matching banks (H-04).** After submission, show the request number and the verified blood banks that currently report matching available units, with quantity, area and contact details; link to the request.
+- **10.4 Request statuses and transitions.** Implement Open, Partially Fulfilled, Fulfilled, Cancelled and Expired; the hospital marks partial (with units received), fulfilled or cancelled (with reason); record every change with time and user; final statuses cannot change.
+- **10.5 Request detail page (H-05).** Show the request summary, status, status history, urgency, needed-by time, contact details and the actions allowed by the current status; hospital only.
+- **10.6 Request editing (H-06).** Allow the hospital to change quantity, urgency and needed-by time on an Open or Partially Fulfilled request; record the change and notify people who responded.
+- **10.7 Request cancellation.** Allow the hospital to cancel an Open or Partially Fulfilled request with a reason; record it in history and notify responders and notified blood banks.
+- **10.8 My requests list and filters (H-07).** List all of the hospital's requests, active requests separately from history, with status filter pills; closed requests leave the active list but remain available in history.
+- **10.9 Request expiry handling.** Automatically mark an Open or Partially Fulfilled request Expired when its needed-by time passes; record the change and notify responders; expired requests leave active lists and searches.
+- **10.10 Request visibility and restrictions.** Only the owning hospital sees its requests; verified blood banks see Open requests; donors see relevant Open requests; hidden or final requests are removed from active views; no patient information is displayed anywhere.
+- **10.11 Offers and donor responses on H-05.** Show the blood-bank offers and the donors who responded Willing on the request detail, with contact details only after a donor responds Willing and outcome buttons for each responding donor.
+- **10.12 Request demo data and end-to-end walkthrough.** Seed demo requests in each status plus offers and responses; walk through create → confirm → bank offer → donor response → outcome with the seeded accounts.
 
-### Member 3 — 14 cards
+### Module 11 — Broadcasting Blood Requests to Blood Banks (Member 3)
 
-- **[Member 3] Sprint 2 3.1 — Broadcast selection rules + tests** — All verified banks see Open requests; banks with matching available stock are notified (FR-REQ-07, A-17) + unit tests.
-- **[Member 3] Sprint 2 3.2 — Broadcast notifications** — Broadcast notifications via Member 1's service, respecting the bank SMS setting + dedupe (FR-NOT-08/10).
-- **[Member 3] Sprint 2 3.3 — B-06 Bank open-requests page** — B-06 /bank/requests: hospital verified badge, urgency, needed-by, delivery-date display, stock-match badge, filters and empty state.
-- **[Member 3] Sprint 2 3.4 — Request status notices to banks** — Edited/closed/expired/hidden request notices to notified banks (FR-NOT-09).
-- **[Member 3] Sprint 2 3.5 — Offers schema + offer rules + tests** — request_offers migration + pure offer rules (units ≤ available, open request, verified bank) + unit tests.
-- **[Member 3] Sprint 2 3.6 — Offer API + optional reservation** — Offer API: offer units, optionally reserve stock (hold; A-10) and audit (FR-REQ-07).
-- **[Member 3] Sprint 2 3.7 — Reservation release + availability** — Reservation release on withdraw/closure/expiry; availability excludes reserved units (FR-INV-04/08).
-- **[Member 3] Sprint 2 3.8 — B-06 offer form + withdraw UI** — B-06 offer form, offer state and 'Withdraw offer' UI.
-- **[Member 3] Sprint 2 3.9 — New-offer notification to hospital** — Hospital notified when a new offer arrives (FR-NOT-02 integration).
-- **[Member 3] Sprint 2 3.10 — Offer/reservation demo seed** — Demo seed: offers + reservations.
-- **[Member 3] Sprint 2 3.11 — Broadcast/offers verification script** — scripts/verify-broadcast-offers.mjs (broadcast, offer, hold, release).
-- **[Member 3] Sprint 2 3.12 — Bank manual cases + docs** — Manual cases TC-M3-… + docs/traceability.
-- **[Member 3] Sprint 2 3.13 — Bank RBAC/CSRF tests** — Bank RBAC + CSRF tests.
-- **[Member 3] Sprint 2 3.14 — Bank walkthrough + integration** — Demo walkthrough + integration with Member 1's request data.
+*Sprint 2 status: Sprint 2*
 
-### Member 4 — 14 cards
+- **11.1 Open requests visible to blood banks (B-06).** Every verified blood bank can see every Open and Partially Fulfilled request with hospital name, verified badge, blood group, component, units, urgency, needed-by time and area.
+- **11.2 Matching-stock bank selection.** Identify the verified banks that currently hold available units for the requested blood group and component; exclude expired, unapproved, reserved and unverified stock.
+- **11.3 New-request notifications to blood banks.** Notify the banks holding matching stock in the platform and by SMS where the bank enabled SMS; record the delivery status and avoid duplicate notices.
+- **11.4 Request change and closure notifications.** Notify the banks that were notified when a request is edited, partially fulfilled, fulfilled, cancelled, expired or hidden, so they stop acting on an outdated need.
+- **11.5 Bank request list details.** Show urgency, needed-by time, units and a 'matches my stock' indicator with the available quantity on the bank request list; provide filters and an empty state.
+- **11.6 Broadcast demo data and integration checks.** Seed banks and requests that demonstrate matching stock, non-matching stock and a hidden request; verify the bank view and notifications end to end.
 
-- **[Member 4] Sprint 2 4.1 — Area centres + distance helper** — Karachi-area centres + distance helper (A-18/A-21) + unit tests.
-- **[Member 4] Sprint 2 4.2 — Compatibility helper + tests** — Component-aware compatibility helper (ABO/Rh for whole blood and red cells; same group for platelets and plasma; A-20) + unit tests.
-- **[Member 4] Sprint 2 4.3 — Eligibility + ranking + tests** — Matching eligibility and ranking: Available, compatible, within distance, urgent notices on, not already responded; 60/40 proximity/recency (180-day cap); 90-day auto-notify interval (FR-DON-07…10; A-22/23) + unit tests.
-- **[Member 4] Sprint 2 4.4 — matches migration + matching run** — request_matches migration + matching run on request creation/urgency change; persisted rank/score/notified; potential-match count API.
-- **[Member 4] Sprint 2 4.5 — D-01 Donor home** — D-01 /donor: Available toggle + relevant Open requests (compatible, within distance) with distance, delivery date and hospital verification; campaigns/profile links (FR-DON-13).
-- **[Member 4] Sprint 2 4.6 — D-02 Request detail + respond** — D-02 /donor/requests/[id]: summary, eligibility statement, Willing / Decline / Withdraw, closed and already-responded states (FR-NOT-01; FR-DON-11).
-- **[Member 4] Sprint 2 4.7 — Responses API + contact reveal** — Response API: timestamps, notify hospital, reveal donor contact only after Willing (FR-DON-12).
-- **[Member 4] Sprint 2 4.8 — Privacy/consent states** — Privacy/consent states across matching screens and notifications (DR-03; FR-DON-11/12).
-- **[Member 4] Sprint 2 4.9 — Availability toggle API** — Availability toggle API + effect on matching.
-- **[Member 4] Sprint 2 4.10 — Escalation sweep** — Escalation sweep: Urgent next 50 after 2 h; Critical extend distance +10 km after 30 min (FR-NOT-11).
-- **[Member 4] Sprint 2 4.11 — Donor demo seed** — Donor demo seed: areas, availability and donation history.
-- **[Member 4] Sprint 2 4.12 — Matching verification script + manual cases** — scripts/verify-matching.mjs + manual cases TC-M4-… .
-- **[Member 4] Sprint 2 4.13 — Donor RBAC/privacy tests** — Donor RBAC and privacy tests.
-- **[Member 4] Sprint 2 4.14 — Donor walkthrough + docs** — Docs/traceability + integration walkthrough.
+### Module 12 — Blood-Bank Offers and Reservations (Member 3)
 
-### Member 5 — 14 cards
+*Sprint 2 status: Sprint 2*
 
-- **[Member 5] Sprint 2 5.1 — H-05 Request detail base** — H-05 /hospital/requests/[id]: header, status timeline, all fields including delivery date, links (FR-REQ-05).
-- **[Member 5] Sprint 2 5.2 — H-05 Bank offers section** — H-05 bank-offers section: bank, units, reserved flag and time (Member 3 data).
-- **[Member 5] Sprint 2 5.3 — H-05 Willing donors section** — H-05 willing-donors section: only after Willing, contact rules (Member 4 data; FR-NOT-02).
-- **[Member 5] Sprint 2 5.4 — H-05 Status actions UI** — Status actions UI: mark Partially Fulfilled (units received), Fulfilled, Cancel with reason (calls Member 1 APIs; FR-REQ-03).
-- **[Member 5] Sprint 2 5.5 — Outcomes + donor history** — Outcome buttons per responder: Contacted / Donation completed / Did not donate; Donation completed writes donor history (FR-NOT-03).
-- **[Member 5] Sprint 2 5.6 — Collection bank donor view** — Designated collection blood bank sees the willing-donor list (FR-NOT-02, A-26).
-- **[Member 5] Sprint 2 5.7 — H-04 potential-match count** — Potential-match count on H-04 from Member 4's API (FR-DON-12).
-- **[Member 5] Sprint 2 5.8 — Request flag button on H-05** — Request flag button on H-05 calling Member 2's flag API (FR-ADM-04).
-- **[Member 5] Sprint 2 5.9 — Notification deep-link/status integration** — Notification deep-link and status integration between H-05 and the notification centre.
-- **[Member 5] Sprint 2 5.10 — Offers/responses demo seed** — Demo seed: offers, responses and outcomes.
-- **[Member 5] Sprint 2 5.11 — Full request-flow verification script** — scripts/verify-request-flow.mjs (H-03 → B-06 offer → D-02 response → H-05 outcome).
-- **[Member 5] Sprint 2 5.12 — Hospital manual cases + docs** — Manual cases TC-M5-… + docs/traceability.
-- **[Member 5] Sprint 2 5.13 — Hospital/collection-bank RBAC + privacy tests** — Hospital and collection-bank RBAC + privacy tests.
-- **[Member 5] Sprint 2 5.14 — Full request-loop regression** — Full request-loop regression + docs.
+- **12.1 Offer units from B-06.** Allow a verified blood bank to offer a number of units against an Open or Partially Fulfilled request from the bank request screen.
+- **12.2 Offer validation and rules.** Validate the request is open and visible, the bank is verified, the offered units are positive and no more than the available stock, and the bank has no conflicting active offer.
+- **12.3 Optional reservation and hold.** Allow the bank to reserve the offered units using the existing inventory reservation with the default six-hour hold period; record the reservation in the inventory movement history.
+- **12.4 Reservation release and expiry.** Release reserved units when the offer is withdrawn, the request is closed or expired, or the hold expires; return the units to availability and record the release movement.
+- **12.5 Hospital offer visibility (H-05).** Show the hospital the offering blood bank, units offered, units reserved, time and contact details on the request detail; update when the bank withdraws.
+- **12.6 Offer notifications and demo data.** Notify the hospital when a new offer arrives; seed offers with and without reservations; verify offer, reservation and release end to end.
 
-### All members — group deliverable
+### Module 13 — Donor Matching and Request-Response Coordination (Member 4)
 
-- **[All members] Sprint 2 — User Manual update for Sprint 2** — Update docs/USER-MANUAL.md and the screenshots with the request loop, bank offers, donor responses, admin flags, reports and settings; each member contributes their own screens.
+*Sprint 2 status: Sprint 2*
 
-## 6. Cards per member
+- **13.1 Karachi area distance matching.** Use the administrator-maintained Karachi area list and area centres to calculate distance between the hospital and the donor's area; no live location is used.
+- **13.2 Blood-group compatibility.** Apply the compatibility table maintained by administrators; whole blood and red cells use the standard ABO/Rh table, platelets and plasma require the same blood group.
+- **13.3 Matching eligibility.** A potential match is an Available donor with a compatible group, within the matching distance, with urgent-request notices enabled and no existing response to the request; Planned requests do not trigger matching.
+- **13.4 Ranking and scoring.** Rank potential matches by proximity (60%) and time since the last recorded donation (40%), with the documented 180-day and minimum-interval rules; do not treat ranking as medical eligibility.
+- **13.5 Matching execution and storage.** Run matching when a Critical or Urgent request is created or its urgency changes; store the matches, rank and score; show the hospital only the number of potential matches notified.
+- **13.6 Donor home page (D-01).** Show the donor the relevant Open requests (compatible and within matching distance) with hospital verified status, urgency, needed-by time, distance and a link to respond; include Available toggle and campaign/profile links.
+- **13.7 Donor response (D-02).** Allow a donor to respond Willing or Declined to a relevant Open request; show the request details and the statement that eligibility is decided by qualified medical staff.
+- **13.8 Withdraw response.** Allow a donor to withdraw a Willing response while the request is still open; time-stamp every response and withdrawal.
+- **13.9 Response privacy and contact reveal.** Do not show the donor's name, phone number or contact details before they respond Willing; after Willing, show them to the requesting hospital and the designated collection blood bank only.
+- **13.10 Donor availability toggle.** Allow the donor to switch between Available and Not available; the change immediately affects eligibility for matching and new request notices.
+- **13.11 Escalation of unmatched requests.** For an Urgent request still open after two hours with fewer willing donors than units needed, notify the next 50 potential matches; for a Critical request unmet after 30 minutes, extend the matching distance by 10 km and notify newly matched donors.
+- **13.12 Donor matching demo data.** Seed donors with different blood groups, areas, availability, contact preferences and last-donation dates so matching, ranking, distance and privacy can be demonstrated.
+
+### Module 14 — Request-Related Notification Workflows (Member 1)
+
+*Sprint 2 status: Sprint 2*
+
+- **14.1 Notification centre request categories and links.** Add request categories to the notification centre with unread counts, deep links to the request, donor request or bank request screen, and mark-one/all-read.
+- **14.2 Request notification content (English and Urdu).** Every request notice contains blood group, component, hospital name with verification status, urgency, needed-by time, area and a respond link; no patient information; written in the recipient's preferred language.
+- **14.3 Channel selection by urgency.** Critical: all matched donors on every enabled channel; Urgent: platform and SMS (WhatsApp where available) for selected donors; Planned: platform only; a channel the recipient turned off is never used.
+- **14.4 Delivery status, retry and dedupe.** Record Sent / Delivered / Failed for each notification; retry failed SMS or WhatsApp up to three times within five minutes, then rely on the in-platform notification; do not send the same notification twice.
+- **14.5 Lifecycle notifications.** When a request is edited, partially fulfilled, fulfilled, cancelled, expired or hidden, notify the donors and blood banks that were notified or responded.
+- **14.6 Response and offer notifications to the hospital.** Notify the hospital when a donor responds Willing or Declined, withdraws a response, or a blood bank offers units; keep the hospital's notification centre unread count correct.
+
+### Module 15 — Consolidated Administrator Inventory Dashboard (Member 2)
+
+*Sprint 2 status: Sprint 2*
+
+- **15.1 Aggregate inventory across verified banks.** Aggregate available units by blood group and component across all verified blood banks, including units nearing expiry and the number of banks holding each group/component.
+- **15.2 A-01 dashboard page.** Administrator dashboard showing the consolidated inventory table by group and component with available and expiring quantities, last-updated time and an empty state.
+- **15.3 Bank drill-down.** Allow the administrator to open a blood bank from a dashboard row and view that bank's inventory quantities and expiry information without allowing arbitrary stock edits.
+- **15.4 Expiring and low-stock indicators.** Highlight groups/components with units approaching expiry and stock at or below the configured low-stock threshold.
+- **15.5 Dashboard demo data and integration checks.** Seed multiple blood banks with different inventory so the consolidated totals and drill-down can be demonstrated.
+
+### Module 16 — Administrator Reports and Broader Platform Oversight (Member 2)
+
+*Sprint 2 status: Sprint 2*
+
+- **16.1 Request report (A-07).** Administrator request report for a chosen date range: number of requests created, counts by status, urgency and hospital, and average time from creation to Fulfilled.
+- **16.2 Donation activity report (A-07).** Administrator donation report: registered donors (total and by blood group), donor responses, recorded donations and campaigns by status; aggregate figures only, no donor personal details.
+- **16.3 Flags and content hiding (A-05).** Allow users to flag a request, campaign or organization with a reason; show the administrator a flag queue, and allow Hide/cancel with a reason or Dismiss, notifying the affected organization where required.
+- **16.4 Audit log viewer (A-06).** Administrator audit log viewer with time, user, action and details, filterable; includes verification decisions, account changes, campaign decisions, inventory movements, request status changes and administrator interventions.
+- **16.5 Administrator settings (A-08).** Allow the administrator to change the compatibility table, matching distances, ranking weights, minimum interval, low-stock threshold, expiry warning windows, reservation hold period, escalation timings and Karachi area list; record every change in the audit log.
+- **16.6 Oversight queue (FR-ADM-09).** Show registrations and campaigns awaiting review, how long each has waited and the number of unreviewed flags on the administrator overview.
+- **16.7 Admin demo data and walkthrough.** Seed requests, responses, donations and flags so reports and oversight screens show meaningful data; walk through every administrator screen.
+
+### Module 17 — Delivery Date on Blood Requests (new requirement) (Member 1)
+
+*Sprint 2 status: Sprint 2*
+
+- **17.1 SRS update.** Update the SRS to add the delivery date to the request data: amend FR-REQ-01 (field list), FR-REQ-08 (editable) and FR-NOT-08 (notification content), the UC-04 flow, DR-01 and the §4.1 request information; add a change log and export the updated SRS PDF.
+- **17.2 Wireframe update.** Update wireframes H-03 (create request), H-06 (edit request) and H-05 (request detail) to show the delivery date field/display; update the wireframe document and issue revised sheets.
+- **17.3 Delivery-date data model and validation.** Add the delivery date to the request table; validate that it is required, not in the past, and not after the needed-by date; accept edits only while the request is Open or Partially Fulfilled.
+- **17.4 Request form and detail display.** Add the delivery date input to H-03 and H-06 with inline errors; show it on H-04 confirmation and H-05 detail; include it in the request API responses.
+- **17.5 Delivery date in request notifications.** Include the delivery date in request-related notifications (new request to banks, donor match notices, change/closure notices) in English and Urdu.
+- **17.6 Delivery-date tests, scripts and results.** Add unit tests and API-script checks for missing, past, today and after-needed-by delivery dates, edit rules and notification content; add manual cases and saved results.
+
+---
+
+## 4. Cards per member
+
+One card per numbered sub-item of the modules a member owns, plus **one tests card** and **one documentation card** per member. There is one group-level card for the User Manual.
 
 | Member | To Do | In Progress | Done | Total |
 | --- | ---: | ---: | ---: | ---: |
@@ -198,136 +161,110 @@ Phase 1 ends when all 14 cards are merged and `pnpm test`, `pnpm typecheck` and 
 | All members | 1 | 0 | 0 | 1 |
 | **Total** | **71** | **0** | **0** | **71** |
 
-> All Sprint 2 cards start in **To Do**. Member 1's 14 cards are worked first; Members 2–5 follow in parallel;
-> the group User Manual card is completed at the end of the sprint.
+> All 71 cards start in **To Do**.
 
-## 7. Board: To Do
+## 5. Board: To Do
 
-The complete Sprint 2 board — Member 1 first, then Members 2–5, then the group card.
+The complete Sprint 2 board, grouped by member.
 
 ### Member 1
 
-- [ ] [Member 1] Sprint 2 1.1 — Contract + request schema
-- [ ] [Member 1] Sprint 2 1.2 — Request status machine + lifecycle APIs
-- [ ] [Member 1] Sprint 2 1.3 — Request validation incl. delivery date + unit tests
-- [ ] [Member 1] Sprint 2 1.4 — H-03 Create request page
-- [ ] [Member 1] Sprint 2 1.5 — Create-request API
-- [ ] [Member 1] Sprint 2 1.6 — H-04 Confirmation + matching banks
-- [ ] [Member 1] Sprint 2 1.7 — H-07 My requests + status filters
-- [ ] [Member 1] Sprint 2 1.8 — H-06 Edit request incl. delivery date
-- [ ] [Member 1] Sprint 2 1.9 — Notification templates + channel policy
-- [ ] [Member 1] Sprint 2 1.10 — Notification delivery + lifecycle notices
-- [ ] [Member 1] Sprint 2 1.11 — A-01 Admin inventory dashboard
-- [ ] [Member 1] Sprint 2 1.12 — A-06 Audit viewer + A-08 Settings
-- [ ] [Member 1] Sprint 2 1.13 — SRS v1.2 + wireframe amendment
-- [ ] [Member 1] Sprint 2 1.14 — Request seed + tests + traceability
+- [ ] Module 14 — 14.1 Notification centre request categories and links
+- [ ] Module 14 — 14.2 Request notification content (English and Urdu)
+- [ ] Module 14 — 14.3 Channel selection by urgency
+- [ ] Module 14 — 14.4 Delivery status, retry and dedupe
+- [ ] Module 14 — 14.5 Lifecycle notifications
+- [ ] Module 14 — 14.6 Response and offer notifications to the hospital
+- [ ] Module 17 — 17.1 SRS update
+- [ ] Module 17 — 17.2 Wireframe update
+- [ ] Module 17 — 17.3 Delivery-date data model and validation
+- [ ] Module 17 — 17.4 Request form and detail display
+- [ ] Module 17 — 17.5 Delivery date in request notifications
+- [ ] Module 17 — 17.6 Delivery-date tests, scripts and results
+- [ ] Tests and results for Modules 14 and 17
+- [ ] Documentation update for Modules 14 and 17
 
 ### Member 2
 
-- [ ] [Member 2] Sprint 2 2.1 — Flags schema + flag API
-- [ ] [Member 2] Sprint 2 2.2 — Flag buttons on campaign/organization screens
-- [ ] [Member 2] Sprint 2 2.3 — A-05 Admin flags queue
-- [ ] [Member 2] Sprint 2 2.4 — Admin hide/cancel request action
-- [ ] [Member 2] Sprint 2 2.5 — A-07 Request report
-- [ ] [Member 2] Sprint 2 2.6 — A-07 Donation-activity report
-- [ ] [Member 2] Sprint 2 2.7 — FR-ADM-09 oversight queue
-- [ ] [Member 2] Sprint 2 2.8 — Aggregation helpers + unit tests
-- [ ] [Member 2] Sprint 2 2.9 — Report pages UI
-- [ ] [Member 2] Sprint 2 2.10 — Admin action audit + access control
-- [ ] [Member 2] Sprint 2 2.11 — Admin demo seed
-- [ ] [Member 2] Sprint 2 2.12 — Admin verification script + manual cases
-- [ ] [Member 2] Sprint 2 2.13 — Admin walkthrough + docs
-- [ ] [Member 2] Sprint 2 2.14 — Admin RBAC/CSRF regression
+- [ ] Module 15 — 15.1 Aggregate inventory across verified banks
+- [ ] Module 15 — 15.2 A-01 dashboard page
+- [ ] Module 15 — 15.3 Bank drill-down
+- [ ] Module 15 — 15.4 Expiring and low-stock indicators
+- [ ] Module 15 — 15.5 Dashboard demo data and integration checks
+- [ ] Module 16 — 16.1 Request report (A-07)
+- [ ] Module 16 — 16.2 Donation activity report (A-07)
+- [ ] Module 16 — 16.3 Flags and content hiding (A-05)
+- [ ] Module 16 — 16.4 Audit log viewer (A-06)
+- [ ] Module 16 — 16.5 Administrator settings (A-08)
+- [ ] Module 16 — 16.6 Oversight queue (FR-ADM-09)
+- [ ] Module 16 — 16.7 Admin demo data and walkthrough
+- [ ] Tests and results for Modules 15 and 16
+- [ ] Documentation update for Modules 15 and 16
 
 ### Member 3
 
-- [ ] [Member 3] Sprint 2 3.1 — Broadcast selection rules + tests
-- [ ] [Member 3] Sprint 2 3.2 — Broadcast notifications
-- [ ] [Member 3] Sprint 2 3.3 — B-06 Bank open-requests page
-- [ ] [Member 3] Sprint 2 3.4 — Request status notices to banks
-- [ ] [Member 3] Sprint 2 3.5 — Offers schema + offer rules + tests
-- [ ] [Member 3] Sprint 2 3.6 — Offer API + optional reservation
-- [ ] [Member 3] Sprint 2 3.7 — Reservation release + availability
-- [ ] [Member 3] Sprint 2 3.8 — B-06 offer form + withdraw UI
-- [ ] [Member 3] Sprint 2 3.9 — New-offer notification to hospital
-- [ ] [Member 3] Sprint 2 3.10 — Offer/reservation demo seed
-- [ ] [Member 3] Sprint 2 3.11 — Broadcast/offers verification script
-- [ ] [Member 3] Sprint 2 3.12 — Bank manual cases + docs
-- [ ] [Member 3] Sprint 2 3.13 — Bank RBAC/CSRF tests
-- [ ] [Member 3] Sprint 2 3.14 — Bank walkthrough + integration
+- [ ] Module 11 — 11.1 Open requests visible to blood banks (B-06)
+- [ ] Module 11 — 11.2 Matching-stock bank selection
+- [ ] Module 11 — 11.3 New-request notifications to blood banks
+- [ ] Module 11 — 11.4 Request change and closure notifications
+- [ ] Module 11 — 11.5 Bank request list details
+- [ ] Module 11 — 11.6 Broadcast demo data and integration checks
+- [ ] Module 12 — 12.1 Offer units from B-06
+- [ ] Module 12 — 12.2 Offer validation and rules
+- [ ] Module 12 — 12.3 Optional reservation and hold
+- [ ] Module 12 — 12.4 Reservation release and expiry
+- [ ] Module 12 — 12.5 Hospital offer visibility (H-05)
+- [ ] Module 12 — 12.6 Offer notifications and demo data
+- [ ] Tests and results for Modules 11 and 12
+- [ ] Documentation update for Modules 11 and 12
 
 ### Member 4
 
-- [ ] [Member 4] Sprint 2 4.1 — Area centres + distance helper
-- [ ] [Member 4] Sprint 2 4.2 — Compatibility helper + tests
-- [ ] [Member 4] Sprint 2 4.3 — Eligibility + ranking + tests
-- [ ] [Member 4] Sprint 2 4.4 — matches migration + matching run
-- [ ] [Member 4] Sprint 2 4.5 — D-01 Donor home
-- [ ] [Member 4] Sprint 2 4.6 — D-02 Request detail + respond
-- [ ] [Member 4] Sprint 2 4.7 — Responses API + contact reveal
-- [ ] [Member 4] Sprint 2 4.8 — Privacy/consent states
-- [ ] [Member 4] Sprint 2 4.9 — Availability toggle API
-- [ ] [Member 4] Sprint 2 4.10 — Escalation sweep
-- [ ] [Member 4] Sprint 2 4.11 — Donor demo seed
-- [ ] [Member 4] Sprint 2 4.12 — Matching verification script + manual cases
-- [ ] [Member 4] Sprint 2 4.13 — Donor RBAC/privacy tests
-- [ ] [Member 4] Sprint 2 4.14 — Donor walkthrough + docs
+- [ ] Module 13 — 13.1 Karachi area distance matching
+- [ ] Module 13 — 13.2 Blood-group compatibility
+- [ ] Module 13 — 13.3 Matching eligibility
+- [ ] Module 13 — 13.4 Ranking and scoring
+- [ ] Module 13 — 13.5 Matching execution and storage
+- [ ] Module 13 — 13.6 Donor home page (D-01)
+- [ ] Module 13 — 13.7 Donor response (D-02)
+- [ ] Module 13 — 13.8 Withdraw response
+- [ ] Module 13 — 13.9 Response privacy and contact reveal
+- [ ] Module 13 — 13.10 Donor availability toggle
+- [ ] Module 13 — 13.11 Escalation of unmatched requests
+- [ ] Module 13 — 13.12 Donor matching demo data
+- [ ] Tests and results for Module 13
+- [ ] Documentation update for Module 13
 
 ### Member 5
 
-- [ ] [Member 5] Sprint 2 5.1 — H-05 Request detail base
-- [ ] [Member 5] Sprint 2 5.2 — H-05 Bank offers section
-- [ ] [Member 5] Sprint 2 5.3 — H-05 Willing donors section
-- [ ] [Member 5] Sprint 2 5.4 — H-05 Status actions UI
-- [ ] [Member 5] Sprint 2 5.5 — Outcomes + donor history
-- [ ] [Member 5] Sprint 2 5.6 — Collection bank donor view
-- [ ] [Member 5] Sprint 2 5.7 — H-04 potential-match count
-- [ ] [Member 5] Sprint 2 5.8 — Request flag button on H-05
-- [ ] [Member 5] Sprint 2 5.9 — Notification deep-link/status integration
-- [ ] [Member 5] Sprint 2 5.10 — Offers/responses demo seed
-- [ ] [Member 5] Sprint 2 5.11 — Full request-flow verification script
-- [ ] [Member 5] Sprint 2 5.12 — Hospital manual cases + docs
-- [ ] [Member 5] Sprint 2 5.13 — Hospital/collection-bank RBAC + privacy tests
-- [ ] [Member 5] Sprint 2 5.14 — Full request-loop regression
+- [ ] Module 10 — 10.1 Request creation form (H-03)
+- [ ] Module 10 — 10.2 Request submission and validation
+- [ ] Module 10 — 10.3 Request confirmation and matching banks (H-04)
+- [ ] Module 10 — 10.4 Request statuses and transitions
+- [ ] Module 10 — 10.5 Request detail page (H-05)
+- [ ] Module 10 — 10.6 Request editing (H-06)
+- [ ] Module 10 — 10.7 Request cancellation
+- [ ] Module 10 — 10.8 My requests list and filters (H-07)
+- [ ] Module 10 — 10.9 Request expiry handling
+- [ ] Module 10 — 10.10 Request visibility and restrictions
+- [ ] Module 10 — 10.11 Offers and donor responses on H-05
+- [ ] Module 10 — 10.12 Request demo data and end-to-end walkthrough
+- [ ] Tests and results for Module 10
+- [ ] Documentation update for Module 10
 
 ### All members
 
-- [ ] [All members] Sprint 2 — User Manual update for Sprint 2
+- [ ] User Manual for end users covering the Sprint 2 features (write after all Sprint 2 work is complete)
 
-## 8. Board: In Progress
+## 6. Board: In Progress
 
-No cards are in progress. Move a card here when work starts.
+No cards are in progress.
 
-## 9. Board: Done
+## 7. Board: Done
 
-No cards are done yet. Move a card here when it is merged with evidence.
+No cards are done yet.
 
-## 10. Trello board
+## 8. Trello board
 
-Import **`docs/trello-board-sprint-2.json`** into Trello to create the matching board. It contains the three lists
-(To Do, In Progress, Done) and the **71 cards in order**: Member 1's 14 first, then Members 2–5, then the group
-User Manual card. Do not add, rename or delete cards along the way; move them between lists as work progresses.
+Import **`docs/trello-board-sprint-2.json`** into Trello to create the matching board. It contains the three lists (To Do, In Progress, Done) and the **71 cards** in the same order as section 5. Do not add, rename or delete cards or lists; move cards between lists as work progresses. The board name is **Wasl — Sprint 2**.
 
-## 11. Definition of done and evidence
-
-Every card is done only when:
-
-1. The screen follows its wireframe (including the new delivery-date field where applicable).
-2. English and Urdu text both exist and Urdu renders RTL.
-3. Role/verification guards, same-origin checks, validation and audit are in place.
-4. Tests are added and pass (`pnpm test`, the member's `scripts/verify-*.mjs`, `pnpm typecheck`, `pnpm build`).
-5. Manual cases and saved results are added under `tests/member-N/`.
-6. `docs/TRACEABILITY.md` and the relevant member docs are updated.
-
-## 12. Risks and mitigations
-
-| Risk | Mitigation |
-| --- | --- |
-| Phase 1 becomes a bottleneck because everyone waits | Member 1 starts immediately and keeps the 14 cards tightly scoped; the contract and schema land first |
-| Cross-module merge conflicts | Append-only migrations with reserved numbers; shared files owned by Member 1; PR review |
-| Delivery date added late breaks existing flows | It is inside Phase 1 (single owner), so Phase 2 builds on a stable request shape; full regression at the end |
-| No SMS/WhatsApp provider | In-platform notification is always written; SMS/WhatsApp use the dev outbox or fall back |
-| Member 5 needs M3/M4 output | M5 builds the H-05 skeleton first and integrates as M3/M4 merge; M5 finishes last |
-| Time-based tests (expiry, escalation) | Pure rules are unit-tested with a fake clock; live scripts use short windows |
-
-*Sprint 2 board and backlog created from the approved Sprint 2 plan.*
