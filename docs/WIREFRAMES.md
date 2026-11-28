@@ -23,6 +23,12 @@ The wireframe sheets and their content:
 | 14 | Administrator menu flow |
 | 15 | Organization registration flow + note: *"Menus (language switch, alerts bell, profile) are on every screen"* |
 
+**Sprint 2 amendment (delivery date, Module 17):** H-03, H-04, H-05 and H-06 are revised by
+[`Wasl-Wireframes-Sprint2-Amendment.pdf`](source/Wasl-Wireframes-Sprint2-Amendment.pdf), which adds the
+required delivery date to the hospital request screens. The requirement text is **FR-REQ-10** in
+[`Wasl-SRS-v1.2.pdf`](source/Wasl-SRS-v1.2.pdf); the implementation and test cards are Module 17
+(Member 1).
+
 **Total: 38 wireframe screens** — 8 delivered, 15 Sprint 1 targets owned by other modules (present as
 placeholders), 13 reserved for Sprint 2, and 2 cross-cutting items (G-06, G-07) that are not separate
 routes.
@@ -60,10 +66,10 @@ coming. That keeps the demo walkable and fixes the integration points for the ow
 | --- | --- | --- | --- | --- | --- |
 | **H-01** | Dashboard | `/hospital` | Sprint 1 target | M5 | Organization name + verified badge, "Search blood", "New request", active request rows, notifications button |
 | **H-02** | Inventory search | `/hospital/search` | **Delivered (Sprint 1)** | M5 | Blood group + component form, example result with verified mark, expiry/area/phone, "as reported by blood bank" statement, empty state |
-| **H-03** | Create request | `/hospital/requests/new` | Sprint 2 reserved | M5 | Group, component, units, urgency, needed-by, contact person, collection bank, "no patient names" note; submit disabled |
-| **H-04** | Confirmation + matching banks | `/hospital/requests/[id]/match` | Sprint 2 reserved | M5 | Request number, matching banks with verified marks, potential-match count, "View request" |
-| **H-05** | Request detail | `/hospital/requests/[id]` | Sprint 2 reserved | M5 | Status, mark partial / fulfilled / cancel, willing donors with outcome buttons, bank offers |
-| **H-06** | Edit / cancel request | `/hospital/requests/[id]/edit` | Sprint 2 reserved | M5 | Not drawn as a screen; defined in the hospital navigation flow (sheet 12). Repeats H-03 fields and adds cancel-with-reason |
+| **H-03** | Create request | `/hospital/requests/new` | Sprint 2 reserved | M5 | Group, component, units, urgency, needed-by, **delivery date** (new requirement, Module 17), contact person, collection bank, "no patient names" note; submit disabled. Revised sheet: [`Wasl-Wireframes-Sprint2-Amendment.pdf`](source/Wasl-Wireframes-Sprint2-Amendment.pdf) |
+| **H-04** | Confirmation + matching banks | `/hospital/requests/[id]/match` | Sprint 2 reserved | M5 | Request number, status, **delivery date** in the summary, matching banks with verified marks, potential-match count, "View request". Revised sheet: [`Wasl-Wireframes-Sprint2-Amendment.pdf`](source/Wasl-Wireframes-Sprint2-Amendment.pdf) |
+| **H-05** | Request detail | `/hospital/requests/[id]` | Sprint 2 reserved | M5 | Status, **delivery date** in the request information, mark partial / fulfilled / cancel, willing donors with outcome buttons, bank offers. Revised sheet: [`Wasl-Wireframes-Sprint2-Amendment.pdf`](source/Wasl-Wireframes-Sprint2-Amendment.pdf) |
+| **H-06** | Edit / cancel request | `/hospital/requests/[id]/edit` | Sprint 2 reserved | M5 | Not drawn in the original set; defined in the hospital navigation flow (sheet 12). Repeats H-03 fields including the **delivery date** and adds cancel-with-reason. Revised sheet: [`Wasl-Wireframes-Sprint2-Amendment.pdf`](source/Wasl-Wireframes-Sprint2-Amendment.pdf) |
 | **H-07** | My requests | `/hospital/requests` | Sprint 2 reserved | M5 | Not drawn as a screen; defined in the hospital navigation flow (sheet 12). Request list with status filter pills |
 
 ## Blood bank area (B)
