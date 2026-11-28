@@ -22,18 +22,36 @@ export interface NewNotification {
     | "urgent_request"
     | "campaign"
     | "request_closed"
+    | "request_broadcast"
+    | "request_match"
+    | "request_response"
+    | "request_offer"
+    | "request_updated"
     | "general";
   titleEn: string;
   titleUr: string;
   bodyEn?: string | null;
   bodyUr?: string | null;
   link?: string | null;
+  /** Module 14: the request this notification belongs to (no FK until Module 10 lands). */
+  requestId?: string | null;
+  /** Module 14 / FR-NOT-10: idempotency key for this recipient and event. */
+  dedupeKey?: string | null;
 }
 
-export async function createNotification(input: NewNotification): Promise<void> {
-  await query(
-    `INSERT INTO notifications (user_id, category, title_en, title_ur, body_en, body_ur, link)
-     VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+export interface CreatedNotification {
+  id: string;
+  /** false when an existing notification already had the same dedupe key. */
+  created: boolean;
+}
+
+export async function createNotification(input: NewNotification): Promise<CreatedNotification> {
+  const { rows } = await query<{ id: string }>(
+    `INSERT INTO notifications
+       (user_id, category, title_en, title_ur, body_en, body_ur, link, request_id, dedupe_key)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+     ON CONFLICT (user_id, dedupe_key) WHERE dedupe_key IS NOT NULL DO NOTHING
+     RETURNING id`,
     [
       input.userId,
       input.category,
@@ -42,8 +60,22 @@ export async function createNotification(input: NewNotification): Promise<void> 
       input.bodyEn ?? null,
       input.bodyUr ?? null,
       input.link ?? null,
+      input.requestId ?? null,
+      input.dedupeKey ?? null,
     ],
   );
+
+  if (rows[0]) return { id: rows[0].id, created: true };
+
+  if (input.dedupeKey) {
+    const existing = await query<{ id: string }>(
+      "SELECT id FROM notifications WHERE user_id = $1 AND dedupe_key = $2",
+      [input.userId, input.dedupeKey],
+    );
+    if (existing.rows[0]) return { id: existing.rows[0].id, created: false };
+  }
+
+  throw new Error("notification insert returned no row");
 }
 
 export interface NotificationRow {

@@ -560,4 +560,42 @@ ALTER TABLE donors ADD COLUMN IF NOT EXISTS reminder_last_sent_for DATE;
 ALTER TABLE donors ADD COLUMN IF NOT EXISTS deleted_at             TIMESTAMPTZ;
 `,
   },
+
+  // Member 1, Sprint 2: Module 14 request notifications. Request id and dedupe
+  // key on the in-platform row (FR-NOT-10), plus one delivery row per external
+  // channel so retries and their status can be tracked. The request table is
+  // added by Module 10 (Member 5), so request_id deliberately has no FK yet.
+  {
+    id: "009_request_notifications",
+    name: "Request links, dedupe keys and channel delivery tracking for request notifications (M14)",
+    sql: `
+ALTER TABLE notifications
+  ADD COLUMN IF NOT EXISTS request_id UUID,
+  ADD COLUMN IF NOT EXISTS dedupe_key TEXT;
+
+CREATE UNIQUE INDEX IF NOT EXISTS uq_notifications_dedupe
+  ON notifications (user_id, dedupe_key)
+  WHERE dedupe_key IS NOT NULL;
+
+CREATE INDEX IF NOT EXISTS idx_notifications_request
+  ON notifications (request_id);
+
+CREATE TABLE IF NOT EXISTS notification_deliveries (
+  id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  notification_id UUID NOT NULL REFERENCES notifications (id) ON DELETE CASCADE,
+  channel         TEXT NOT NULL CHECK (channel IN ('sms', 'whatsapp')),
+  status          TEXT NOT NULL CHECK (status IN ('sent', 'delivered', 'failed')),
+  attempts        INTEGER NOT NULL DEFAULT 1,
+  provider        TEXT NOT NULL DEFAULT 'development',
+  last_error      TEXT,
+  first_failed_at TIMESTAMPTZ,
+  last_attempt_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  created_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (notification_id, channel)
+);
+
+CREATE INDEX IF NOT EXISTS idx_notification_deliveries_retry
+  ON notification_deliveries (status, last_attempt_at);
+`,
+  },
 ];
