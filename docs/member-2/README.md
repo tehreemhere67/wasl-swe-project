@@ -5,8 +5,8 @@ This folder documents Member 2's administrator area: Modules 2 and 8 (Sprint 1) 
 
 ## For another LLM continuing this work
 
-**Start with [`MEMBER-2-LLM-HANDOFF.md`](MEMBER-2-LLM-HANDOFF.md).** It is the self-contained handoff:
-exact commit, file inventory, schema, APIs, algorithms, tests, known gaps, and the full Member 5
+**Start with [`MEMBER-2-HANDOFF-FOR-MEMBER-5.md`](MEMBER-2-HANDOFF-FOR-MEMBER-5.md).** It is the self-contained handoff:
+exact commits, file inventory, schema, APIs, algorithms, tests, known gaps, and the full Member 5
 integration contract for the request-dependent work.
 
 Markdown is used deliberately: headings, tables and fenced code are directly parseable, searchable
@@ -17,7 +17,8 @@ without changing its content.
 
 | Item | Status |
 |---|---|
-| Commit | `e91dc33` — `feat(admin): complete Member 2 Sprint 2 administration` |
+| Code commit | `e91dc33` — `feat(admin): complete Member 2 Sprint 2 administration` |
+| Handoff introduced | `185df82` — Member 2 implementation handoff and documentation index |
 | A-01 inventory dashboard + bank drill-down | Delivered |
 | A-05 flags and content hiding | Campaign/organization delivered; request target guarded |
 | A-06 audit viewer | Delivered |
@@ -28,7 +29,7 @@ without changing its content.
 | Typecheck / build | clean / 59 pages |
 | Member 2 cards | 12/14 done; 16.1 and 16.3 blocked on Module 10 |
 
-The `requests` table does not exist at this commit. Member 5's Module 10 must add it and the cancel
+The `requests` table does not exist at HEAD. Member 5's Module 10 must add it and the cancel
 transition; then follow section 12 of the handoff to activate the request report and request
 flag/hide paths.
 

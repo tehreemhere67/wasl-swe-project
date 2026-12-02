@@ -2,10 +2,11 @@
 
 **Repository:** `C:\Users\pc\wasl-swe-project`
 **Branch:** `main`
-**Commit:** `e91dc33` — `feat(admin): complete Member 2 Sprint 2 administration`
-**Parent:** `4bbb40f` — `docs: add Member 2 documentation folder and README link`
-**Working tree:** clean at the time this document was written.
-**Change size:** 48 files changed, +4,777 / -360.
+**Code commit:** `e91dc33` — `feat(admin): complete Member 2 Sprint 2 administration`
+**Code parent:** `4bbb40f` — `docs: add Member 2 documentation folder and README link`
+**Handoff introduced in:** `185df82` — Member 2 implementation handoff and documentation index
+**Working tree:** clean at `185df82` before this documentation audit.
+**Code change size:** 48 files changed, +4,777 / -360.
 **Prepared:** 2 December 2026.
 **Primary audience:** another maintainer continuing the Wasl project, especially the Member 5 / Module 10 request work.
 
@@ -57,7 +58,7 @@ Read in this order depending on your task:
 | Continue as a maintainer/LLM | sections 11, 13 |
 | Finish the request-dependent work as Member 5 | sections 12 and 13 |
 | Verify the work | section 10 |
-| Know exactly what changed | section 3 + `git diff 4bbb40f..e91dc33` |
+| Know exactly what changed | section 3, `git diff 4bbb40f..e91dc33`, and `git show 185df82` |
 
 Useful commands:
 
@@ -69,7 +70,9 @@ git grep -n "request_module_unavailable"
 git grep -n "relationExists(\"requests\")"
 ```
 
-The working tree was clean when this document was written. All paths below are relative to the repository root.
+The code working tree was clean at `e91dc33`. This handoff and the documentation index were added in
+`185df82`; this audit may leave documentation corrections uncommitted. All paths below are relative
+to the repository root.
 
 ---
 
@@ -100,13 +103,17 @@ Member 2 owns the administrator area:
 * Migrations are additive and applied migrations are never edited.
 * All new UI text exists in **English and Urdu** with identical keys/placeholders.
 * Reports are **aggregate-only**; no donor names or phone numbers.
-* Money/notification side effects must not undo a committed admin decision.
+* Notification side effects must not undo a committed admin decision.
 
 ---
 
 ## 3. Exact change inventory
 
-### 3.1 New files (26)
+### 3.1 New files (26 in the code commit)
+
+The counts in sections 3.1 and 3.2 describe the code commit `e91dc33`. This handoff and
+`docs/member-2/README.md` were added in the later docs commit `185df82`, so they are not part of the
+26 code files or the 48-file code change size.
 
 | File | Purpose |
 |---|---|
@@ -317,8 +324,9 @@ interface InventoryRow {
 * groups by `bloodGroup + component`;
 * `available` is the sum across banks;
 * `banks` is the set of bank ids contributing;
-* `expiring` is the sum of units whose `expiresAt` is within that component's warning window
-  (`now <= expiresAt <= now + warningDays`); already-expired rows are filtered by SQL;
+* `expiring` is the sum of units whose `expiresAt` is still in the future and no more than that
+  component's warning window away (`expiresAt > now` and `expiresAt - now <= warningDays`);
+  already-expired rows are filtered by SQL;
 * `lowStock = available <= lowStockThreshold`;
 * sorts by the SRS blood-group order and then component order.
 
@@ -326,7 +334,7 @@ interface InventoryRow {
 
 * one summary per bank;
 * `available` is the sum of available units at that bank;
-* sorted by available quantity descending.
+* sorted by available quantity descending, then bank name ascending.
 
 `isLowStock(available, threshold)` is inclusive and returns false for non-finite input.
 
@@ -372,18 +380,15 @@ available = Math.max(Number(row.units) - Number(row.reserved_units ?? 0), 0)
 
 * returns the bank's name/area/address/phone plus **all non-archived** batches, including
   awaiting/rejected, for an honest read-only drill-down;
-* returns `null` when the bank does not exist.
+* returns `null` when the bank does not exist or is not a verified blood bank.
 
 `loadOversight()` returns:
 
 ```ts
 {
-  pendingOrganizations: number;
-  oldestOrganizationAt: string | null;
-  pendingCampaigns: number;
-  oldestCampaignAt: string | null;
-  openFlags: number;
-  oldestFlagAt: string | null;
+  registrations: { count: number; oldest: string | null };
+  campaigns: { count: number; oldest: string | null };
+  flags: { count: number; oldest: string | null };
   pendingRequests: null; // Module 10, deliberately null
 }
 ```
@@ -475,7 +480,7 @@ FLAG_ACTIONS = ["hide", "dismiss"]
 
 * `AUDIT_PAGE_SIZE = 50`.
 * Filters: `q`, `action`, `role`, `from`, `to`, `page`.
-* Empty/absent values become `""`; page clamps to >= 1; first value wins if Next passes arrays.
+* Empty/absent text values become `""`; page clamps to >= 1; first value wins if Next passes arrays.
 * `auditPageHref(filter, page)` preserves filters and omits `page=1`.
 * `auditActionKey(action)` -> `admin.audit.action.<action>`.
 * `humanizeAuditAction(action)` -> readable fallback (underscores to spaces) for unknown actions.
@@ -516,7 +521,7 @@ exists, the tab renders real data. If it does not, the page shows a clear unavai
 | Function | Responsibility |
 |---|---|
 | `loadConsolidatedInventory(now?)` | Runs the one inventory query, converts rows, aggregates totals and banks using settings |
-| `loadBankInventory(bankId)` | Bank header + all non-archived batches + totals, `null` if missing |
+| `loadBankInventory(bankId)` | Bank header + all non-archived batches + totals, `null` if missing or not a verified bank |
 | `loadOversight()` | Pending organizations, pending campaigns, open flags, oldest timestamps, `pendingRequests: null` |
 
 ### 6.2 `src/lib/admin/settings-data.ts`
@@ -563,7 +568,7 @@ Returns codes:
     `status_reason=reason`; inserts a `verification_history` row with decision `suspended`;
   * request: currently returns `request_module_unavailable` (see section 12);
 * after content change, **all open flags on the same entity** become `hidden` with reviewer/time/reason;
-* returns `{ entityType, entityId, entityLabel, organizationId }` for the API's notification step.
+* returns `{ action, entityType, entityId, entityLabel, organizationId }` for the API's notification step.
 
 ### 6.4 `src/lib/admin/audit-data.ts`
 
@@ -571,11 +576,11 @@ Returns codes:
 
 * optional `action = $1`;
 * optional `role = $2`;
-* optional text `q` over user name/email, action, entity and details (`ILIKE`);
+* optional text `q` over the actor's full name, action, entity type and details (`ILIKE`);
 * optional `from`/`to` as `$4::timestamptz`, `$5::timestamptz`;
 * `count(*) OVER()` gives the total for paging;
 * `LIMIT 50 OFFSET (page-1)*50`;
-* joins `users` for actor name/role.
+* joins `users` for the actor name; the role is the stored `audit_log.actor_role`.
 
 `listAuditActions()` returns `DISTINCT action` for the filter dropdown.
 
@@ -699,7 +704,7 @@ Statuses:
 | 401/403 | not signed in / not admin / cross-origin |
 
 Effects: writes four `settings` rows in one transaction, stamps actor/time, records
-`settings_updated` with the changed sections.
+`settings_updated` with the four keys, the matching/monitoring values and the area count.
 
 ### 7.4 Existing admin routes (unchanged)
 
@@ -721,15 +726,17 @@ All follow the same convention: same-origin -> session -> admin -> validation ->
 * **Waiting for you**: three cards (registrations, campaigns, open flags), counts, oldest waiting
   time, links to `/admin/verifications`, `/admin/campaigns`, `/admin/flags`.
 * **Consolidated inventory**: one row per blood group + component, columns group, component,
-  available, expiring, low-stock/expiring badges, bank count/link.
-* **Blood banks** table: bank name, area, available units, batch count, **View**.
+  available, expiring, bank count/link, last updated and status badges (Low stock, Expiring, OK).
+* **Blood banks** table: bank name, available units, expiring units, last updated and **View**.
 * Empty state when no approved stock; threshold note from A-08.
 * Timestamp "last updated" from the newest batch `updated_at`.
 
 ### 8.2 `/admin/banks/[id]`
 
-* Header: bank name, area, address, phone, verified/suspended status.
-* Totals: batches, units, reserved, available.
+* Header: bank name, area, address and phone. The query only returns verified banks, so this page
+  has no suspended/status state.
+* Summary card: available, expiring and last updated. The table shows each batch's units, reserved
+  units and available units.
 * Table: blood group, component, units, reserved, available, testing status, expiry; all
   non-archived batches (including awaiting/rejected).
 * Note: read-only, no inventory write controls (Module 8.5).
@@ -737,7 +744,8 @@ All follow the same convention: same-origin -> session -> admin -> validation ->
 
 ### 8.3 `/admin/flags`
 
-* Open flags oldest first (limit 100); each card shows type, label, reason, reporter, age.
+* Open flags oldest first (limit 100); each card shows type, label, reason, reporter and report
+  timestamp.
 * `AdminFlagResolve` client component:
   * reason textarea;
   * **Hide/cancel** (danger) and **Dismiss** (secondary);
@@ -770,7 +778,8 @@ All follow the same convention: same-origin -> session -> admin -> validation ->
   * Monitoring (low-stock threshold, four expiry windows, alert repeat, evaluation interval);
   * Compatibility matrix (8 donor rows x 8 recipient checkboxes, same-group note);
   * Karachi areas (EN/UR names, lat/lng, add/remove).
-* Client form validates/saves via `/api/admin/settings`; error fields map back to controls.
+* The client form submits the complete object to `/api/admin/settings`; the server validates it and
+  returns `field: code` errors that the form lists under the controls.
 * Save is audited; reloading reflects the stored values.
 
 ### 8.7 Donor campaign detail `FlagButton`
@@ -782,8 +791,8 @@ All follow the same convention: same-origin -> session -> admin -> validation ->
 
 `FlagButton`:
 
-* opens an inline reason box;
-* requires 3–500 characters;
+* opens an inline reason box (the client refuses fewer than 3 characters; the server enforces the
+  500-character maximum);
 * POSTs `/api/flags`;
 * maps 409 codes to friendly messages;
 * closes on success and shows a confirmation.
@@ -886,7 +895,7 @@ pnpm db:seed
   `Campaign cancelled`, audit `content_hidden`; DB reset+seed afterward.
 * Donor `/admin` -> 307; donor admin APIs -> 403; fake ids -> 404; request flag -> 409
   `request_module_unavailable`.
-* Server stopped; working tree committed clean.
+* Server stopped after the checks; the code commit was clean.
 
 ### 10.4 Commands
 
@@ -955,8 +964,8 @@ request-dependent part. Do not rewrite A-01/A-05/A-06/A-07/A-08; activate the gu
 
 ### 12.2 Minimum request schema the current code expects
 
-The code was written against this contract. If Module 10 uses different names, adapt the four call
-sites listed in 12.3 **or** create a compatibility view; do not create a second `requests` table.
+The code was written against this contract. If Module 10 uses different names, adapt the code
+locations listed in 12.3 **or** create a compatibility view; do not create a second `requests` table.
 
 ```sql
 CREATE TABLE requests (
@@ -1014,7 +1023,7 @@ exist without changing Member 2.
 | 2 | `src/lib/admin/flags-data.ts` -> `createFlag` request branch | Queries `request_number`, `status` | Keep; adapt names/status values if needed |
 | 3 | `src/lib/admin/flags-data.ts` -> `resolveFlag`, final `else` | Returns `request_module_unavailable` | Implement `UPDATE requests SET status='cancelled'...` and return hospital org id |
 | 4 | `src/app/api/admin/flags/resolve/route.ts` hide branch | Handles campaign/organization only | Add request notification (hospital users; optionally matched donors via Member 1 service) |
-| 5 | `src/app/donor/campaigns/[id]/page.tsx` | Campaign/organization flag buttons | Add the same `FlagButton` to H-05 request detail (Member 5 page) |
+| 5 | `src/app/hospital/requests/[id]/page.tsx` (H-05) | Campaign/organization flag buttons exist only on the donor campaign page | Add the same `FlagButton` to H-05 request detail |
 | 6 | `tests/member-2/*` and `tests/member-5/*` | No request integration test | Add request report/flag/hide tests |
 | 7 | `docs/WIREFRAMES.md`, `TRACEABILITY*.md`, `SPRINT-2-BACKLOG.md` | 16.1/16.3 partial | Mark complete after acceptance |
 | 8 | `scripts/seed.ts` | No demo requests | Add demo requests in Member 5's seed (do not put them in Member 2's function) |
@@ -1027,7 +1036,7 @@ exist without changing Member 2.
    * If Member 5 already has a conflicting `010`, renumber before merge and update docs.
 
 2. **Create the table/indexes and status values.**
-   * Match section 12.2 or adapt the four call sites.
+   * Match section 12.2 or adapt the code locations listed in 12.3.
    * Seed at least one `open` and one `partially_fulfilled` request for A-07/demo.
 
 3. **Verify A-07 activation.**
@@ -1043,6 +1052,7 @@ exist without changing Member 2.
        "SELECT request_number, status FROM requests WHERE id::text = $1",
        [input.entityId],
      );
+     const request = rows[0];
      if (!request) return { ok: false, code: "not_found" };
      if (!["open", "partially_fulfilled"].includes(request.status)) {
        return { ok: false, code: "not_visible" };
@@ -1114,7 +1124,8 @@ exist without changing Member 2.
 Member 2 is complete only when all of these are true:
 
 * A-07 **Requests** tab shows real request aggregates, not the guard.
-* A donor/hospital user can flag an `open` or `partially_fulfilled` request from H-05.
+* A hospital user (or any signed-in user who can open the request) can flag an `open` or
+  `partially_fulfilled` request from H-05.
 * Duplicate request flag returns 409 `already_flagged`.
 * An admin can hide/cancel a flagged request with a reason.
 * The request becomes `cancelled` (and records time/reason).
@@ -1162,7 +1173,7 @@ Rules:
 * If another branch also has `010_...`, one side must renumber **before** merge.
 * Do not create the `requests` table inside `010_admin_oversight` or any Member 2 file.
 * If `requests` is a view rather than a table, `relationExists("requests")` still works because it
-  checks `information_schema.tables`; a materialized view would need a change.
+  checks `information_schema.tables`; use a real table or view for the guard.
 
 ### 12.8 Acceptance checks for Member 5
 
@@ -1173,14 +1184,14 @@ Run with `pnpm dev` and admin `admin@wasl.pk` / `WaslAdmin#2026`; donor
 |---|---|---|
 | 1 | `pnpm db:seed`; open `/admin/reports?tab=requests` | Real request totals, no guard |
 | 2 | Filter a date range with requests | Counts restricted to range; PKT boundaries |
-| 3 | Open H-05 request detail as hospital/donor | **Report** button visible |
+| 3 | Open H-05 request detail as the hospital user | **Report** button visible |
 | 4 | Submit a 3+ character reason | 200; request appears in `/admin/flags` |
 | 5 | Submit again | 409 `already_flagged` |
 | 6 | Admin opens `/admin/flags` | Request label/reason/reporter shown |
 | 7 | Admin **Dismiss** | 200; request unchanged; audit `flag_dismissed` |
 | 8 | Create another request flag; admin **Hide/cancel** with reason | 200; request `cancelled`; all flags `hidden`; audit `flag_resolved` + `content_hidden` |
 | 9 | Check hospital notifications | Bilingual notification with request number/reason; no patient PII |
-| 10 | Try hiding an already closed request | 409 `not_hideable` |
+| 10 | Using a stale open flag whose request is already closed, try **Hide/cancel** | 409 `not_hideable` |
 | 11 | `pnpm test`, `pnpm typecheck`, `pnpm build` | All pass |
 
 ### 12.9 What not to do
@@ -1301,6 +1312,8 @@ git show e91dc33 -- tests/member-2
 
 | Document | Purpose |
 |---|---|
+| `docs/member-2/README.md` | Documentation index and current status |
+| `docs/member-2/MEMBER-2-HANDOFF-FOR-MEMBER-5.md` | This handoff and the Member 5 contract |
 | `docs/member-2/IMPLEMENTATION-NOTES.md` | Full Member 2 implementation narrative |
 | `docs/member-2/API.md` | API request/response contract |
 | `docs/member-2/DATA-MODEL.md` | Schema, flags, compatibility, seed |
@@ -1321,6 +1334,9 @@ e91dc33 feat(admin): complete Member 2 Sprint 2 administration
 tests: 408/408 pass, 18 files
 typecheck: clean
 build: 59 pages, success
+
+185df82 Member 2: Added a handoff that documents my changes and implementation as well as gives context for Member 5's work that needs to be done to finish my part in Sprint 2.
+2 files changed, 1388 insertions(+)
 ```
 
 ### 14.5 Final note

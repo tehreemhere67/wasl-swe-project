@@ -246,7 +246,7 @@ a read-only bank drill-down; the **flags queue** (A-05) with hide/cancel/dismiss
 viewer** (A-06); **reports** (A-07) for requests, donation activity and inventory; **platform
 settings** (A-08) for matching, monitoring, compatibility and Karachi areas; and the
 **waiting-for-you** oversight block. The request report and request flags are guarded until
-Module 10's request table lands. Docs: [`docs/member-2/`](docs/member-2/IMPLEMENTATION-NOTES.md) ·
+Module 10's request table lands. Docs: [`docs/member-2/`](docs/member-2/README.md) ·
 tests: [`tests/member-2/`](tests/member-2/MANUAL-TEST-CASES.md) · results:
 [`TEST-RESULTS.md`](tests/member-2/TEST-RESULTS.md),
 [`SPRINT-2-RESULTS.md`](tests/member-2/SPRINT-2-RESULTS.md).
@@ -279,8 +279,9 @@ tests: [`tests/member-4/`](tests/member-4/MANUAL-TEST-CASES.md) · live check: `
 **User Manual (all roles, Sprint 1):** [`docs/USER-MANUAL.md`](docs/USER-MANUAL.md).
 
 **Remaining placeholders (reserved for Sprint 2):** H-03…H-07 (blood request creation,
-management, detail, cancellation and matching), B-06 (blood-bank offers for requests), D-01/D-02
-(donor request matching and response), A-01 (consolidated administrator dashboard), A-05 (flags),
-A-06 (audit viewer), A-07 (reports) and A-08 (settings). Every other Sprint 1 screen is live. See
-[`docs/WIREFRAMES.md`](docs/WIREFRAMES.md) for the exact status of every wireframe screen and
-[`docs/TRACEABILITY.md`](docs/TRACEABILITY.md) for the requirement-by-requirement status. Sprint work breakdown and ownership: [`docs/SPRINT-BACKLOG.md`](docs/SPRINT-BACKLOG.md).
+management, detail, cancellation and matching), B-06 (blood-bank offers for requests) and D-01/D-02
+(donor request matching and response). A-01, A-05, A-06, A-07 and A-08 are delivered; the request
+report in A-07 and the request targets in A-05 stay guarded until Module 10 lands. Every other Sprint 1
+screen is live. See [`docs/WIREFRAMES.md`](docs/WIREFRAMES.md) for the exact status of every wireframe
+screen and [`docs/TRACEABILITY.md`](docs/TRACEABILITY.md) for the requirement-by-requirement status.
+Sprint work breakdown and ownership: [`docs/SPRINT-BACKLOG.md`](docs/SPRINT-BACKLOG.md).
