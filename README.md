@@ -236,7 +236,8 @@ organisation-type filter, waiting time and the supporting document; administrato
 management (A-03) with search over users and organisations, deactivate/reactivate, protection
 against deactivating yourself or the last active administrator, and audited changes; campaign
 review (A-04) with approve / reject-with-reason / return-for-changes and an organiser
-notification. Tests: [`tests/member-2/`](tests/member-2/MANUAL-TEST-CASES.md) · results:
+notification. Docs: [`docs/member-2/`](docs/member-2/IMPLEMENTATION-NOTES.md) ·
+tests: [`tests/member-2/`](tests/member-2/MANUAL-TEST-CASES.md) · results:
 [`TEST-RESULTS.md`](tests/member-2/TEST-RESULTS.md).
 
 **Member 3 — Modules 4 and 7 (blood-bank inventory and monitoring) are implemented:** B-01
