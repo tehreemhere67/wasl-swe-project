@@ -51,6 +51,12 @@ export type AuditAction =
   | "campaign_submitted"
   | "campaign_cancelled"
   | "campaign_outcome_recorded"
+  // Member 2 Sprint 2: Module 16 oversight (A-05 flags, A-08 settings). Additive only.
+  | "flag_created"
+  | "flag_resolved"
+  | "flag_dismissed"
+  | "content_hidden"
+  | "settings_updated"
   | "access_refused";
 
 export interface AuditEntry {

@@ -127,22 +127,85 @@ screens work at phone width (360 px) without horizontal scrolling.
 
 ---
 
-## 6. What is not available yet
+## 6. What is available now
 
-| Menu | Screen | Status |
+| Menu | Screen | What it does |
 | --- | --- | --- |
-| **Inventory** | A-01 consolidated inventory dashboard | Sprint 2 placeholder |
-| **Flags + hide content** | A-05 flag queue and content hiding | Sprint 2 placeholder |
-| **Audit log** | A-06 viewer of the recorded audit entries | Sprint 2 placeholder |
-| **Reports** | A-07 request and donation-activity reports | Sprint 2 placeholder |
-| **Settings + areas** | A-08 editor for distances, weights, thresholds and Karachi areas | Sprint 2 placeholder |
+| **Inventory** | A-01 consolidated inventory dashboard | Approved stock of every verified blood bank, expiring and low-stock indicators, bank drill-down |
+| **Verify organizations** | A-02 | Approve / reject / suspend / reinstate and read each organization's documents and history |
+| **Campaign review** | A-04 | Approve / reject / return submitted campaigns |
+| **Flags + hide content** | A-05 | Read user reports and hide/cancel the content or dismiss the report |
+| **Accounts** | A-03 | Search accounts and deactivate/reactivate them |
+| **Audit log** | A-06 | Every recorded action, filterable |
+| **Reports** | A-07 | Request, donation-activity and inventory aggregates |
+| **Settings + areas** | A-08 | Matching, monitoring, compatibility and Karachi area values |
 
-The audit **data** is already being written (including every verification, account and campaign
-decision), but until A-06 is built it can only be read from the database.
+The request report and request flags depend on the hospital request module (Module 10); until that
+module is merged those two tabs show a clear "available when the request module is merged" state
+rather than an error.
 
 ---
 
-## 7. Problems and common questions
+## 7. Inventory dashboard (`/admin`)
+
+* The top block **Waiting for you** shows how many registrations, campaigns and flags are waiting,
+  how long the oldest has waited, and links straight to the queue.
+* **Consolidated inventory** is one row per blood group + component across every verified blood
+  bank. *Available* is approved, unexpired stock minus active reservations; *Expiring* uses the
+  warning windows from **Settings** (platelets 2 days, whole blood / red cells 7 days, plasma 30).
+* A row with a **Low stock** badge is at or below the default threshold in **Settings**; **Expiring**
+  means some of its units are inside the warning window.
+* Open the **banks** count to see which banks hold that group/component. The **Blood banks** table
+  below lists every bank with a **View** link.
+* A bank page shows its area, address, phone, totals and every batch (units, reserved, available,
+  testing status, expiry). It is **read-only**: the administrator cannot change a bank's stock.
+
+## 8. Flags + hide content (`/admin/flags`)
+
+1. Open **Flags queue**. Each report shows what was reported, the user's reason, who reported it and
+   when.
+2. Type a **reason** and press **Hide/cancel** to remove the content:
+   * a **campaign** is cancelled and its organizer is notified;
+   * an **organization** is suspended and its decision is added to its verification history;
+   * a **request** will be cancelled when the request module is merged.
+3. Or press **Dismiss** to close the report without changing the content.
+4. Hiding requires a reason of at least three characters; dismissing does not.
+
+## 9. Audit log (`/admin/audit`)
+
+* The table shows time (PKT), user and role, action, details and IP, newest first.
+* Filter by **text**, **action**, **role**, **From** and **To**, then press **Search**. The action
+  list is built from the actions that actually exist in the log.
+* Use **Previous / Next** for older entries. Every verification, account, campaign, flag and
+  settings action appears here.
+
+## 10. Reports (`/admin/reports`)
+
+* Choose **From** and **To** (Karachi dates) and press **Apply**; the default is the last 30 days.
+* **Requests** — requests created, fulfilled, average hours to fulfil, and counts by status, urgency
+  and hospital (available after Module 10).
+* **Donation activity** — registered donors (total and by blood group), recorded donations, campaign
+  interest, campaigns by status, and donor responses once the matching module is merged.
+* **Inventory** — batches, units, expiring units, low-stock rows and batches by status.
+* The dashed note reminds you that reports are **aggregate only**: no donor names or phone numbers.
+
+## 11. Settings + areas (`/admin/settings`)
+
+Change values without a software update. **Save settings** writes all sections together.
+
+* **Matching and escalation** — critical / urgent / campaign distances, proximity and recency
+  weights (must total 1.00), recency cap, minimum notification interval, escalation timing/batch,
+  distance extension and reservation hold.
+* **Monitoring** — default low-stock threshold, the four expiry warning windows, alert repeat and
+  evaluation interval.
+* **Compatibility** — tick the recipient groups each donor group may give to. Whole blood and red
+  cells use this table; platelets and plasma require the same group.
+* **Karachi areas** — add/remove areas, edit the English and Urdu names and the coordinates.
+* **Save settings** is audited. Invalid values are refused with the field names shown.
+
+---
+
+## 12. Problems and common questions
 
 | Message / situation | Meaning and what to do |
 | --- | --- |
@@ -154,11 +217,12 @@ decision), but until A-06 is built it can only be read from the database.
 | A deactivated user says they cannot log in. | Expected. Press **Reactivate** on their row; they can log in again. |
 | A document link says forbidden. | Only the administrator and the organization that uploaded the document may open it. |
 | Searching `0300` returns many accounts. | Phone search is a *contains* search; all demo numbers begin `0300`. Type more digits or the full number. |
-| A menu opens a page that says "Sprint 2". | That administrator feature is not built yet; it is listed in section 6. |
+| The request report or a request flag is unavailable. | The hospital request module (Module 10) is not merged yet; campaign and organization targets work now. |
+| A settings save is refused. | One of the values is outside its range, an area name is duplicated, or the weights do not add up to 1.00; the field names are shown. |
 
 ---
 
-## 8. Quick verification checklist
+## 13. Quick verification checklist
 
 1. Open a Pending registration, search for it by name, reject it with a reason, then approve it and
    check the history shows both decisions.
@@ -167,7 +231,13 @@ decision), but until A-06 is built it can only be read from the database.
 3. Open the campaign in Pending approval and try **Reject + reason** with an empty reason (refused),
    then with a reason (accepted). Reset the demo data to test **Return for change** and **Approve**
    again.
-4. Switch to اردو and repeat one check on each screen; the layout must mirror.
+4. On **Inventory**, check the totals and expiring/low-stock badges, open a bank and confirm there is
+   no edit control.
+5. On **Flags**, open the seeded report, dismiss one and hide another; check the organizer
+   notification and the **Audit log** entries.
+6. On **Reports**, change the date range and switch all three tabs; on **Settings**, change one value,
+   save, and confirm the audit entry.
+7. Switch to اردو and repeat one check on each screen; the layout must mirror.
 
 Demo data is restored with:
 

@@ -1,6 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { DetailRow, PageHeader, VerifiedMark } from "@/components/ui";
 import { InterestButton } from "@/components/forms/interest-button";
+import { FlagButton } from "@/components/forms/flag-button";
 import { requireRole } from "@/lib/auth/guards";
 import { getDonorCampaign } from "@/lib/campaigns/data";
 import { campaignDescription, campaignTitle, campaignWhen } from "@/lib/campaigns/display";
@@ -60,7 +61,7 @@ export default async function DonorCampaignDetailPage({ params }: { params: Prom
         </section>
       ) : null}
 
-      <div className="mt-6">
+      <div className="mt-6 flex flex-wrap items-start gap-4">
         <InterestButton
           campaignId={c.id}
           initialInterested={detail.interested}
@@ -74,6 +75,44 @@ export default async function DonorCampaignDetailPage({ params }: { params: Prom
             error: t("donor.campaign.errorGeneric"),
           }}
         />
+        <div className="space-y-2">
+          <FlagButton
+            entityType="campaign"
+            entityId={c.id}
+            labels={{
+              report: t("admin.flags.report"),
+              title: t("admin.flags.reportTitle"),
+              hint: t("admin.flags.reportHint"),
+              placeholder: t("admin.flags.reportPlaceholder"),
+              submit: t("admin.flags.reportSubmit"),
+              cancel: t("action.cancel"),
+              success: t("admin.flags.reportSuccess"),
+              error: t("admin.flags.reportError"),
+              already: t("admin.flags.reportAlready"),
+              unavailable: t("admin.flags.requestUnavailable"),
+              notVisible: t("admin.flags.reportNotVisible"),
+              notFound: t("admin.flags.reportNotFound"),
+            }}
+          />
+          <FlagButton
+            entityType="organization"
+            entityId={c.organizationId}
+            labels={{
+              report: t("admin.flags.reportOrganizer"),
+              title: t("admin.flags.reportTitle"),
+              hint: t("admin.flags.reportHint"),
+              placeholder: t("admin.flags.reportPlaceholder"),
+              submit: t("admin.flags.reportSubmit"),
+              cancel: t("action.cancel"),
+              success: t("admin.flags.reportSuccess"),
+              error: t("admin.flags.reportError"),
+              already: t("admin.flags.reportAlready"),
+              unavailable: t("admin.flags.requestUnavailable"),
+              notVisible: t("admin.flags.reportNotVisible"),
+              notFound: t("admin.flags.reportNotFound"),
+            }}
+          />
+        </div>
       </div>
 
     </div>

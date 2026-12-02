@@ -29,9 +29,9 @@ required delivery date to the hospital request screens. The requirement text is 
 [`Wasl-SRS-v1.2.pdf`](source/Wasl-SRS-v1.2.pdf); the implementation and test cards are Module 17
 (Member 1).
 
-**Total: 38 wireframe screens** — 8 delivered, 15 Sprint 1 targets owned by other modules (present as
-placeholders), 13 reserved for Sprint 2, and 2 cross-cutting items (G-06, G-07) that are not separate
-routes.
+**Total: 38 wireframe screens** — 27 delivered (including the G-06 RTL capability), 8 reserved for
+Sprint 2, 2 Sprint 1 targets still present as placeholders, and the cross-cutting G-07 SMS/WhatsApp
+message capability marked partial.
 
 ## Status legend
 
@@ -107,14 +107,14 @@ coming. That keeps the demo walkable and fixes the integration points for the ow
 
 | ID | Screen | Route | Status | Owner | Notes |
 | --- | --- | --- | --- | --- | --- |
-| **A-01** | Inventory dashboard (all banks) | `/admin` | Sprint 2 reserved | M8 | Group / component / available / expiring table, "click row → bank drill-down" |
+| **A-01** | Inventory dashboard (all banks) | `/admin` | **Delivered (Member 2)** | M8/M2 | Group / component / available / expiring table, waiting-for-you oversight cards and bank drill-down `/admin/banks/[id]` (read-only) |
 | **A-02** | Verification queue + review | `/admin/verifications` | **Delivered** (baseline) | M1 (M2 extends) | Pending queue with waiting time and document count, details + documents, history, Approve / Reject + reason / Suspend / Reinstate; `?tab=all`, `?org=<id>` |
 | **A-03** | Account management | `/admin/accounts` | **Delivered** | M2 | Search, account/status rows, Deactivate / Reactivate |
 | **A-04** | Campaign review | `/admin/campaigns` | **Delivered** | M2 | Campaign details, Approve / Reject + reason / Return for changes; organizer notified |
-| **A-05** | Flags + hide content | `/admin/flags` | Sprint 2 reserved | M2 | Flag queue with reason, Hide/cancel + reason, Dismiss, "org notified" |
-| **A-06** | Audit log | `/admin/audit` | Sprint 2 reserved | M2 | Time / user / action / details table with filter. The audit **data** is already recorded by M1; only the viewer is pending |
-| **A-07** | Reports | `/admin/reports` | Sprint 2 reserved | M8 | Date range, Requests / Donation activity / Inventory tabs, aggregate-only privacy note |
-| **A-08** | Settings + areas | `/admin/settings` | Sprint 2 reserved | M8 | Compatibility table, distances 30/15 km, weights 60/40, hold period, escalation timings, Karachi areas (EN/UR), Save |
+| **A-05** | Flags + hide content | `/admin/flags` | **Delivered (Member 2)** | M2 | Flag queue with reason, Hide/cancel + reason, Dismiss, organizer notification; request target guarded until Module 10 |
+| **A-06** | Audit log | `/admin/audit` | **Delivered (Member 2)** | M2 | Time / user / action / details table, action/role/text/date filters and paging |
+| **A-07** | Reports | `/admin/reports` | **Delivered (Member 2)** | M8/M2 | PKT date range, Requests / Donation activity / Inventory tabs, aggregate-only privacy note; request tab guarded until Module 10 |
+| **A-08** | Settings + areas | `/admin/settings` | **Delivered (Member 2)** | M8/M2 | Compatibility table, distances and weights, monitoring thresholds/windows, hold and escalation timings, Karachi areas (EN/UR), Save + audit |
 
 ---
 

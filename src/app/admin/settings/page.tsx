@@ -1,41 +1,71 @@
-import { Button, Card, PageHeader } from "@/components/ui";
-import { Placeholder } from "@/components/ui/placeholder";
+import { PageHeader } from "@/components/ui";
+import { requireAdmin } from "@/lib/auth/guards";
 import { getLocale } from "@/lib/i18n/server";
 import { createTranslator } from "@/lib/i18n";
+import { loadAdminSettings } from "@/lib/admin/settings-data";
+import { AdminSettingsForm } from "@/components/forms/admin-settings-form";
 
 /**
- * A-08 - Settings + areas.
+ * A-08 - Settings + areas (Module 16.5 / FR-ADM-10).
  *
- * Wireframe: "Settings", the compatibility table, the 30/15 km distances with
- * 60/40 weights, the hold period and escalation timings, the Karachi areas in
- * English and Urdu, and Save. Platform settings are reserved for Sprint 2
- * (Module 8).
+ * All values live in the `settings` table, so the administrator can change the
+ * matching distances/weights, monitoring thresholds/windows, compatibility
+ * table and Karachi areas without a code change.
  */
 export default async function AdminSettingsPage() {
+  await requireAdmin();
   const locale = await getLocale();
   const t = createTranslator(locale);
+  const initial = await loadAdminSettings();
 
   return (
     <div>
-      <PageHeader title={t("nav.admin.settings")} />
+      <PageHeader
+        title={t("nav.admin.settings")}
+        subtitle={t("admin.settings.subtitle")}
+      />
 
-      <Card className="card-pad space-y-4">
-        <h2 className="text-base font-bold text-ink-950">{t("admin.settings.compatibility")}</h2>
-        <p className="text-sm text-ink-700">{t("admin.settings.distances")}</p>
-        <p className="text-sm text-ink-700">{t("admin.settings.hold")}</p>
-        <p className="text-sm text-ink-700">{t("admin.settings.areas")}</p>
-
-        <Button type="button" block disabled>
-          {t("action.save")}
-        </Button>
-      </Card>
-
-      <Placeholder
-        wireframe={t("admin.ph.wireframe", { id: "A-08" })}
-        description={t("admin.ph.a08")}
-        owner={t("admin.owner.admin")}
-        sprint={t("admin.ph.sprint2")}
-        tone="sprint2"
+      <AdminSettingsForm
+        initial={initial}
+        labels={{
+          matching: t("admin.settings.matching"),
+          criticalDistance: t("admin.settings.criticalDistance"),
+          urgentDistance: t("admin.settings.urgentDistance"),
+          campaignDistance: t("admin.settings.campaignDistance"),
+          proximityWeight: t("admin.settings.proximityWeight"),
+          recencyWeight: t("admin.settings.recencyWeight"),
+          weightsHint: t("admin.settings.weightsHint"),
+          recencyCap: t("admin.settings.recencyCap"),
+          minInterval: t("admin.settings.minInterval"),
+          urgentHours: t("admin.settings.urgentHours"),
+          urgentBatch: t("admin.settings.urgentBatch"),
+          criticalMinutes: t("admin.settings.criticalMinutes"),
+          distanceExtension: t("admin.settings.distanceExtension"),
+          holdHours: t("admin.settings.holdHours"),
+          monitoring: t("admin.settings.monitoring"),
+          lowStockThreshold: t("admin.settings.lowStockThreshold"),
+          expiryWindows: t("admin.settings.expiryWindows"),
+          alertRepeat: t("admin.settings.alertRepeat"),
+          evaluationInterval: t("admin.settings.evaluationInterval"),
+          compatibility: t("admin.settings.compatibility"),
+          compatibilityHint: t("admin.settings.compatibilityHint"),
+          sameGroup: t("admin.settings.sameGroup"),
+          areas: t("admin.settings.areas"),
+          areaNameEn: t("admin.settings.areaNameEn"),
+          areaNameUr: t("admin.settings.areaNameUr"),
+          areaLat: t("admin.settings.areaLat"),
+          areaLng: t("admin.settings.areaLng"),
+          addArea: t("admin.settings.addArea"),
+          removeArea: t("admin.settings.removeArea"),
+          save: t("admin.settings.save"),
+          saving: t("admin.settings.saving"),
+          saved: t("admin.settings.saved"),
+          error: t("admin.settings.error"),
+          invalid: t("admin.settings.invalid"),
+          days: t("admin.settings.days"),
+          hours: t("admin.settings.hours"),
+          km: t("admin.settings.km"),
+        }}
       />
     </div>
   );

@@ -195,6 +195,16 @@ Demo login: `admin@wasl.pk` / `WaslAdmin#2026`.
   cannot log in). You cannot deactivate yourself or the last active administrator.
 * **Campaign review** — see submitted campaigns; **Approve**, **Reject** with a reason, or **Return for changes**.
   An approved campaign becomes visible to donors, and nearby donors of the targeted blood groups are notified.
+* **Inventory** — approved, unexpired stock of every verified blood bank by group and component, with expiring and
+  low-stock badges and a read-only bank drill-down. The top of the page shows how many registrations, campaigns and
+  flags are waiting.
+* **Flags + hide content** — read reports raised by users; **Hide/cancel** the content with a reason or **Dismiss**
+  the report. The affected organization is notified.
+* **Audit log** — every significant action with time, user, action and details; filter by action, role, text or date.
+* **Reports** — aggregate-only request, donation-activity and inventory figures for a chosen Karachi date range.
+  The request tab and request flags wait for the hospital request module (Module 10).
+* **Settings + areas** — matching distances/weights, monitoring thresholds and expiry windows, the blood-group
+  compatibility table and the Karachi area list. Every save is audited.
 
 ![A-02 — administrator verification queue](screenshots/07-A-02-admin-verification-queue.png)
 

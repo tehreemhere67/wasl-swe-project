@@ -1,22 +1,30 @@
-# Member 2 — Implementation notes (Modules 2 and 8)
+# Member 2 — Implementation notes (Modules 2, 8, 15 and 16)
 
 **Module 2 — administrator verification side:** A-02 `/admin/verifications` (Member 1 baseline;
 Member 2 extended the queue)
 **Module 8 — basic administrator functionality:** A-03 `/admin/accounts`, A-04 `/admin/campaigns`
+**Module 15 — consolidated inventory:** A-01 `/admin` and the read-only bank drill-down
+`/admin/banks/[id]`
+**Module 16 — reports and oversight:** A-05 `/admin/flags`, A-06 `/admin/audit`,
+A-07 `/admin/reports`, A-08 `/admin/settings`, and the oversight block on `/admin`
 
 **APIs:** `POST /api/admin/verify` (baseline, Member 1) · `POST /api/admin/accounts/status` ·
-`POST /api/admin/campaigns/decision`
+`POST /api/admin/campaigns/decision` · `POST /api/flags` · `POST /api/admin/flags/resolve` ·
+`POST /api/admin/settings`
 **Requirements touched:** FR-VER-02, FR-VER-04, FR-VER-05, FR-VER-06 · FR-ADM-01, FR-ADM-02,
-FR-ADM-03 (partial), FR-ADM-05 (partial), FR-ADM-09 (partial) · FR-CAM-02 · DR-04 ·
-NFR-SEC-04, NFR-SEC-05 · NFR-LOC-01, NFR-LOC-03
-**Tests and evidence:** [`tests/member-2/`](../../tests/member-2/README.md) — 32 unit tests and
-16 manual cases; screenshots `07`, `08`, `09` in [`docs/screenshots/`](../screenshots/).
+FR-ADM-03 (partial), FR-ADM-04 (partial), FR-ADM-05, FR-ADM-06, FR-ADM-07 (guarded),
+FR-ADM-08, FR-ADM-09, FR-ADM-10 · FR-CAM-02 · DR-04 · NFR-SEC-04, NFR-SEC-05 ·
+NFR-LOC-01, NFR-LOC-03
+**Tests and evidence:** [`tests/member-2/`](../../tests/member-2/README.md) — Sprint 1's 32 unit
+tests + five Sprint 2 unit-test files, manual cases and screenshots `07`–`09` (plus new screenshots
+for A-01/A-05/A-06/A-07/A-08 when captured).
 
-Member 2's Sprint 1 delivery is the administrator's working area. Organization registration
-(2.1/2.2), the verification lifecycle baseline and the applicant status screen are Member 1's;
-Member 2 extended the verification queue (A-02) and built the two Module 8 screens — account
-management (A-03) and campaign review (A-04). A-01 and A-05…A-08 are Sprint 2 and remain
-wireframe placeholders (section 12).
+Member 2's work is the administrator's whole area. Organization registration (2.1/2.2), the
+verification lifecycle baseline and the applicant status screen are Member 1's; Member 2 extended the
+verification queue (A-02), built A-03/A-04 in Sprint 1, and delivered the consolidated inventory,
+flags, audit viewer, reports, settings and oversight in Sprint 2. Request-dependent parts (the
+request report and request flags) are implemented behind a guard until Member 5's Module 10 request
+table is merged.
 
 ## 1. Where the code lives
 
@@ -33,7 +41,14 @@ wireframe placeholders (section 12).
 | Database | Migration `003_campaigns` in `src/lib/db/migrations.ts` | New `campaigns` table — see [`DATA-MODEL.md`](DATA-MODEL.md) |
 | Audit | `src/lib/audit.ts` | `organization_*`, `account_deactivated` / `account_reactivated`, `campaign_approved` / `campaign_rejected` / `campaign_returned` |
 | Demo data | `scripts/seed.ts` (`ensureCampaign`) | One Pending Approval campaign for A-04; the pending/rejected organizations for A-02 are Member 1's seed |
-| Tests | `tests/member-2/` | `admin.test.ts` (32), `MANUAL-TEST-CASES.md` (16), `TEST-RESULTS.md`, `results/` |
+| Tests | `tests/member-2/` | `admin.test.ts` (32) plus `inventory`, `settings`, `flags`, `audit`, `reports` tests; manual cases and results |
+| **Sprint 2 rules (pure)** | `src/lib/admin/inventory.ts`, `settings.ts`, `flags.ts`, `audit.ts`, `reports.ts` | Aggregation, settings validation, flag validation, audit filters, PKT report range |
+| **Sprint 2 data** | `src/lib/admin/inventory-data.ts`, `settings-data.ts`, `flags-data.ts`, `audit-data.ts`, `reports-data.ts`, `db-utils.ts` | SQL, feature guard for Module 10's request table, filtered audit query |
+| **Sprint 2 pages** | `src/app/admin/page.tsx` (A-01), `src/app/admin/banks/[id]/page.tsx`, `flags/page.tsx`, `audit/page.tsx`, `reports/page.tsx`, `settings/page.tsx` | The five delivered Sprint 2 screens |
+| **Sprint 2 client forms** | `src/components/forms/admin-settings-form.tsx`, `admin-flag-resolve.tsx`, `flag-button.tsx` | Settings editor, admin hide/dismiss panel, user report control |
+| **Sprint 2 APIs** | `src/app/api/flags/route.ts`, `src/app/api/admin/flags/resolve/route.ts`, `src/app/api/admin/settings/route.ts` | See [`API.md`](API.md) |
+| **Sprint 2 database** | Migration `010_admin_oversight` | `flags` table + default compatibility setting — see [`DATA-MODEL.md`](DATA-MODEL.md) |
+| **Sprint 2 demo data** | `scripts/seed.ts` (`ensureMember2Demo`) | Inventory batches for both verified banks and demo flags |
 
 The decisions (which status change is allowed, which campaign state may be reviewed) live in
 `src/lib/admin/rules.ts`. That file imports nothing — no database, no React, no `server-only` —
@@ -49,11 +64,15 @@ so plain `node` can unit-test it.
   Member 2 introduced the `campaigns` table in `003_campaigns`; Member 4's migration
   `007_donor_campaign_m4` extends the same table and owns the organizer/donor screens. After an
   approval, the admin decision route calls Member 4's `notifyDonorsOfApproval` (FR-CAM-06).
-* **Member 3 (inventory):** the Sprint 2 consolidated dashboard (A-01, Module 15) will read
-  Member 3's inventory tables; no Sprint 1 administrator inventory screen was built.
+* **Member 3 (inventory):** A-01 reads Member 3's `inventory_batches` and `inventory_reservations`
+  tables, and uses the same "approved, unexpired, minus active holds" rule as B-02. No inventory
+  write route is added for the administrator (Module 8.5).
+* **Member 5 (requests, Module 10):** the request report and request flags are implemented behind a
+  `relationExists("requests")` guard. They activate when the request table and its statuses land;
+  Member 2 does not create that schema.
 * **Who depends on Member 2:** Member 4's approval effects hang off
-  `/api/admin/campaigns/decision` (it calls Member 4's `notifyDonorsOfApproval` after an approve);
-  nothing else imports Member 2's code.
+  `/api/admin/campaigns/decision`; A-05's `FlagButton` is placed on the donor campaign detail page.
+  A-08's `settings.matching` / `compatibility` are the contract Member 4 reads for matching.
 
 ## 3. Rules (one place, no copies)
 
@@ -191,64 +210,137 @@ read as they are. Full column list, constraints and indexes: [`DATA-MODEL.md`](D
 * A-04 decisions write a bilingual in-platform notification for every active user of the organizer
   organization, linked to `/organizer/campaigns`. On approval, Member 4's donor notification runs
   afterwards.
-* The audit entries are written; the A-06 viewer is Sprint 2, so the administrator reads them
-  through the database until then (FR-ADM-05 is partial for that reason).
+* The audit entries are written by every module; the A-06 viewer (`/admin/audit`) now displays them
+  with action/role/text/date filters and pagination.
 
 ## 11. Tests and evidence
 
 | Activity | Command | Result |
 | --- | --- | --- |
-| Member 2 unit tests | `node tests/member-2/admin.test.ts` | **32 / 32 pass** |
-| Whole suite | `pnpm test` | **370 / 370 pass** across 13 files (Member 2's 32 included) |
-| Manual cases | [`MANUAL-TEST-CASES.md`](../../tests/member-2/MANUAL-TEST-CASES.md) | **16 / 16 pass** |
-| Type check / build | `pnpm typecheck`, `pnpm build` | clean |
+| Member 2 unit tests | `pnpm test` (auto-discovered) | Sprint 1's 32 plus five Sprint 2 files (`inventory`, `settings`, `flags`, `audit`, `reports`) |
+| Whole suite | `pnpm test` | **408 / 408 pass** across 18 files |
+| Manual cases | [`MANUAL-TEST-CASES.md`](../../tests/member-2/MANUAL-TEST-CASES.md) and [`SPRINT-2-MANUAL-TEST-CASES.md`](../../tests/member-2/SPRINT-2-MANUAL-TEST-CASES.md) | Sprint 1: 16/16; Sprint 2 HTTP/browser cases in `tests/member-2/` |
+| Type check / build | `pnpm typecheck`, `pnpm build` | clean; all new routes compiled |
 
-The 32 unit tests cover account search and normalization, account-action validation, the
-self/last-admin rules, campaign decision validation, status mapping, reviewable states and the
-type guards. The database-backed flows were verified manually against the running app; the evidence
-and reproduction steps are in [`tests/member-2/TEST-RESULTS.md`](../../tests/member-2/TEST-RESULTS.md).
+The 32 Sprint 1 tests cover account search and normalization, account-action validation, the
+self/last-admin rules, campaign decision validation, status mapping, reviewable states and the type
+guards. The five Sprint 2 files cover inventory aggregation, settings validation, flag rules, audit
+filters and PKT report ranges. The database-backed flows were verified against the running app; the
+evidence and reproduction steps are in [`tests/member-2/TEST-RESULTS.md`](../../tests/member-2/TEST-RESULTS.md)
+and [`tests/member-2/SPRINT-2-RESULTS.md`](../../tests/member-2/SPRINT-2-RESULTS.md).
 
-## 12. Sprint 2 and known limits
+## 12. Sprint 2 delivery — Modules 15 and 16
 
-Reserved for Sprint 2 (still wireframe placeholders):
+### 12.1 A-01 consolidated inventory (15.1–15.4)
 
-* **A-01** `/admin` — consolidated inventory dashboard (Module 15), reads Member 3's inventory.
-* **A-05** `/admin/flags` — flag queue and content hiding (Module 16).
-* **A-06** `/admin/audit` — audit-log viewer (Module 16).
-* **A-07** `/admin/reports` — request and donation-activity reports (Module 16).
-* **A-08** `/admin/settings` — administrator-maintained settings and Karachi areas (Module 16).
+* One SQL pass over approved, unexpired, non-archived batches of verified banks, with active
+  reservations subtracted and aggregated by blood group + component (`inventory.ts` pure totals) and
+  by bank (`summarizeBanks`).
+* Expiring units use the **administrator's** `monitoring.expiry_warning_days` (A-08), so changing a
+  window immediately changes the dashboard; low stock uses
+  `monitoring.default_low_stock_threshold`.
+* The bank table and the group/component bank list link to `/admin/banks/[id]`, which shows the
+  bank's area, address, phone, totals and every batch (units, reserved, available, testing status,
+  expiry). The page has no write control (Module 8.5).
+* Empty database / no approved stock shows the standard empty state.
 
-Consequently FR-ADM-04 is not delivered, and FR-ADM-03, FR-ADM-05 and FR-ADM-09 are partial; the
-current status is recorded in [`docs/TRACEABILITY.md`](../TRACEABILITY.md).
+### 12.2 A-05 flags and content hiding (16.3)
 
-Known limits of the delivered Sprint 1 screens:
+* Any signed-in user can report a **campaign**, an **organization** or (after Module 10) a
+  **request** through `POST /api/flags`; the label is stored on the flag, so the queue does not join
+  another module's table.
+* One open report per user per item is enforced by a partial unique index; duplicate reports return
+  `409 already_flagged`.
+* The admin queue shows the item, type, reason, reporter and age. **Hide/cancel** requires a reason:
+  a campaign is cancelled, an organization is suspended (with a `verification_history` row), the
+  affected organization is notified, and every open flag on that content is closed. **Dismiss**
+  closes only the report. Request hiding is guarded until Module 10's cancel transition exists.
+* Audit: `flag_created`, `flag_resolved` + `content_hidden`, or `flag_dismissed`.
+* The report control (`FlagButton`) is placed on the donor campaign detail page for the campaign and
+  its organizer; H-05 can call the same component for a request after Module 10.
 
-* Account and campaign lists are capped at 100 rows; the account count still shows the full total.
-* Search is a *contains* search. `0300` matches every account whose number starts `0300` (all the
-  seeded demo accounts), which is expected; type more digits or the full number to narrow it.
-* There are no bulk actions; accounts are changed one row at a time.
-* The audit log has data but no viewer until A-06.
-* There is no separate administrator inventory screen in Sprint 1; the consolidated inventory
-  visibility required by 8.3 is delivered by the Sprint 2 A-01 dashboard, which reads Member 3's
-  inventory tables.
+### 12.3 A-06 audit viewer (16.4)
+
+`/admin/audit` reads `audit_log` with `count(*) OVER ()` paging (50 per page), filters by action,
+role, free text (user, action, entity, details) and a PKT date range. Each row shows time, actor and
+role, translated action, details and IP. Actions are translated through
+`admin.audit.action.<action>` with a readable fallback.
+
+### 12.4 A-07 reports (16.1/16.2)
+
+`/admin/reports` has a PKT date range (default last 30 days) and three tabs:
+
+* **Requests** — guarded by `relationExists("requests")`; until Module 10 the tab shows a clear
+  "available when the hospital request module is merged" state. Once present it reports created,
+  fulfilled, average hours to fulfil, by status/urgency/hospital.
+* **Donation activity** — registered donors total/by group (excluding deleted accounts), donations in
+  range, campaigns by status and campaign interest. Donor responses (Module 13) are shown when the
+  responses table exists; otherwise the page says so.
+* **Inventory** — batches, units, expiring units, low-stock rows and batches by status, reusing the
+  A-01 availability rules.
+* Aggregate only; no donor names or phone numbers are selected or rendered.
+
+### 12.5 A-08 settings (16.5)
+
+`/admin/settings` edits four `settings` rows in one transaction:
+
+* `matching` — distances, 60/40 weights, recency cap, notification interval, escalation timings,
+  distance extension, reservation hold;
+* `monitoring` — default low-stock threshold, four expiry windows, alert repeat, evaluation interval;
+* `compatibility` — the donor→recipient matrix for whole blood/red cells, with the same-group rule
+  for platelets/plasma;
+* `karachi_areas` — English/Urdu names and coordinates.
+
+Validation rejects out-of-range values, weights that do not total 1.00, duplicate/empty areas, bad
+coordinates and an incomplete compatibility matrix. The save stamps `updated_by`/`updated_at` and
+writes `settings_updated`.
+
+### 12.6 Oversight (16.6) and demo data (15.5/16.7)
+
+* `/admin` starts with three **Waiting for you** cards (pending registrations, pending campaigns,
+  open flags) showing counts, the oldest waiting time and links to A-02/A-04/A-05.
+* `ensureMember2Demo` seeds approved/awaiting batches for both verified demo banks (including
+  expiring and low-stock rows) and demo campaign/organization flags. It is check-then-insert, so
+  `pnpm db:seed` remains safe to run twice.
+
+### 12.7 Known limits
+
+* Request report and request flags are **implemented but inactive** until Module 10 is merged; the
+  request table is never created by Member 2.
+* Donor-response figures in the donation report wait for Module 13.
+* The compatibility matrix is stored and validated; Member 4's matching must read it for the values
+  to affect matching.
+* Consolidated low stock uses the global default threshold; per-bank B-05 thresholds remain
+  per-bank.
+* Lists are capped (100 accounts, 100 flags, 50 audit rows per page); the counts show the full set
+  where applicable.
+* The administrator inventory view is intentionally read-only.
 
 ## 13. How to verify
 
 ```powershell
-pnpm db:seed      # pending + rejected organizations (A-02), one pending campaign (A-04)
-pnpm test         # 370 tests; Member 2's 32 included
+pnpm db:seed      # applies 010_admin_oversight, inventory batches and demo flags
+pnpm test         # 408 tests
 pnpm dev          # http://localhost:3000, administrator: admin@wasl.pk / WaslAdmin#2026
 ```
 
 Then:
 
-1. `/admin/verifications` — pending/all tabs; search `Jinnah`, type `Hospital`; open the document;
+1. `/admin` — check the oversight counts, consolidated totals, expiring/low-stock badges and bank
+   drill-down (read-only).
+2. `/admin/verifications` — pending/all tabs; search `Jinnah`, type `Hospital`; open the document;
    reject with a reason, then approve another registration.
-2. `/admin/accounts` — search `Ali`, `Aga`, then `03009876543`; deactivate the donor and check that
+3. `/admin/accounts` — search `Ali`, `Aga`, then `03009876543`; deactivate the donor and check that
    its login is refused; reactivate it. Check that your own row has no button.
-3. `/admin/campaigns` — open the seeded campaign; reject with an empty reason (refused), then with
+4. `/admin/campaigns` — open the seeded campaign; reject with an empty reason (refused), then with
    a reason; re-seed (`pnpm db:reset` + `pnpm db:seed`) to test Return and Approve.
-4. Switch to اردو and repeat one check on each screen; the layout must mirror.
+5. `/admin/flags` — open the seeded reports, dismiss one and hide another; check the organizer
+   notification.
+6. `/admin/audit` — filter the new flag/settings actions; check PKT times and paging.
+7. `/admin/reports` — change the date range and switch all tabs; the request tab shows the Module 10
+   guard message.
+8. `/admin/settings` — change a value, save; confirm the audit row and the A-01 thresholds.
+9. Switch to اردو and repeat one check on each screen; the layout must mirror.
 
 The exact API payloads and status codes are in [`API.md`](API.md); the end-user steps are in
 [`USER-MANUAL-ADMIN.md`](USER-MANUAL-ADMIN.md).

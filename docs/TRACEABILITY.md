@@ -6,7 +6,7 @@ their owner module and honest status.
 
 Evidence types used below:
 
-- **Unit test** — an automated `node:test` file in `tests/` (189 tests, all passing).
+- **Unit test** — an automated `node:test` file in `tests/` (408 tests, all passing).
 - **Code review** — the implementation is present; it imports `server-only`/the database, so it is
   excluded from the plain-Node suite (see [`README.md`](../README.md#tests)).
 - **Manual** — a scripted click-through using the seeded accounts; steps are in §3.
@@ -85,14 +85,14 @@ Status legend:
 | --- | --- | --- | --- |
 | FR-ADM-01 | Login required, role-scoped access | M1 (Member 1) | **Implemented** |
 | FR-ADM-02 | Administrator views/searches/deactivates/reactivates accounts; each action recorded | M2 (Member 2) | **Implemented** — A-03/admin/accounts: search, deactivate/reactivate with session invalidation, changes audited; self- and last-admin protection |
-| FR-ADM-03 | Administrator cancels/hides false or harmful content, notifies organization | M2 (Member 2) | **Partial** — A-04 rejects/returns a campaign with a reason and notifies the organizer; the A-05 flags/hide queue is Sprint 2 |
-| FR-ADM-04 | Users flag suspicious content; administrator flag queue | M2 (Member 2) | **Placeholder** — the A-05 flag queue is Sprint 2 reserved; users cannot flag content yet |
-| FR-ADM-05 | Audit log of significant actions, viewable by administrators | M2 + M8 (Member 2) | **Partial** — Member 1 writes login/verification/registration/password/language entries; Member 2 adds account and campaign decisions; the A-06 viewer is a Sprint 2 placeholder |
-| FR-ADM-06 | Inventory dashboard across verified blood banks | M8 (Member 2) | **Placeholder** — A-01 is Sprint 2 reserved |
-| FR-ADM-07 | Request report by date range | M8 (Member 2) | **Placeholder** — A-07 is Sprint 2 reserved |
-| FR-ADM-08 | Donation activity report, aggregate only | M8 (Member 2) | **Placeholder** — A-07 is Sprint 2 reserved |
-| FR-ADM-09 | Administrators see pending registrations, campaigns and unreviewed flags with waiting time | M2 + M8 (Member 2) | **Partial** — pending registrations (A-02) and pending campaigns (A-04) with waiting time; unreviewed flags remain Sprint 2 |
-| FR-ADM-10 | Administrator-maintained values changeable without software changes | M8 (Member 2) | **Partial** — values seeded in the `settings` table (matching distances, expiry windows, Karachi areas); the A-08 editor is a Sprint 2 placeholder |
+| FR-ADM-03 | Administrator cancels/hides false or harmful content, notifies organization | M2 (Member 2) | **Partial** — A-05 hides/cancels a flagged campaign or suspends an organization with a reason and notifies it; hiding a **request** waits for Module 10's cancel transition |
+| FR-ADM-04 | Users flag suspicious content; administrator flag queue | M2 (Member 2) | **Partial** — `POST /api/flags` and A-05 support campaigns and organizations now; the request target is guarded until Module 10 |
+| FR-ADM-05 | Audit log of significant actions, viewable by administrators | M2 + M8 (Member 2) | **Implemented** — A-06 `/admin/audit` filters by action, role, text and PKT date range; all modules' actions are visible |
+| FR-ADM-06 | Inventory dashboard across verified blood banks | M8 (Member 2) | **Implemented** — A-01 consolidates approved/unexpired/unreserved stock of verified banks; bank drill-down is read-only |
+| FR-ADM-07 | Request report by date range | M8 (Member 2) | **Partial** — A-07 request tab and query are implemented behind `relationExists("requests")`; it activates with Module 10 |
+| FR-ADM-08 | Donation activity report, aggregate only | M8 (Member 2) | **Implemented** — A-07 donation tab: donors/by group, donations, campaign interest and campaign status; no donor PII |
+| FR-ADM-09 | Administrators see pending registrations, campaigns and unreviewed flags with waiting time | M2 + M8 (Member 2) | **Implemented** — the **Waiting for you** block on A-01 shows all three counts and the oldest waiting time |
+| FR-ADM-10 | Administrator-maintained values changeable without software changes | M8 (Member 2) | **Implemented** — A-08 edits matching, monitoring, compatibility and Karachi areas; writes are audited |
 | FR-INV-01..03 | Record/update inventory batches with testing status and movements | M4 (Member 3) | **Implemented** — B-02/B-03/B-04, `src/lib/inventory/{rules,data}.ts`, migration `004_inventory`; proved by `tests/member-3/unit/inventory-rules.test.ts` and `scripts/verify-inventory.mjs` (4.1–4.3) |
 | FR-INV-04..09 | Reservations, issuance, transfers, cross-bank search and exclusions | M4 (Member 3) | **Implemented** for inventory (FR-INV-04/05/06/08); FR-INV-07 (search screen H-02) and FR-INV-09 (hospital-facing last-updated + disclaimer) are **Implemented** by Member 5 (`src/lib/search/*`, `/hospital/search`, `/api/hospital/search`; tests in `tests/member-5/`) and read these tables. The exclusion rule lives in `rules.countsAsAvailable` and is proved by the availability unit tests (4.8) |
 | FR-REQ-01..09 | Hospital requests: create, statuses, history, auto-expiry, matching banks, offers, edits, listing | M5 (Member 5) | **Placeholder** — H-03/H-04/H-05/H-06/H-07 are Sprint 2 reserved; H-01/H-02 (dashboard, search) are Sprint 1 targets |

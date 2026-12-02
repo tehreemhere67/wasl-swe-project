@@ -154,14 +154,15 @@ One card per numbered sub-item of the modules a member owns, plus **one tests ca
 | Member | To Do | In Progress | Done | Total |
 | --- | ---: | ---: | ---: | ---: |
 | Member 1 | 14 | 0 | 0 | 14 |
-| Member 2 | 14 | 0 | 0 | 14 |
+| Member 2 | 2 | 0 | 12 | 14 |
 | Member 3 | 14 | 0 | 0 | 14 |
 | Member 4 | 14 | 0 | 0 | 14 |
 | Member 5 | 14 | 0 | 0 | 14 |
 | All members | 1 | 0 | 0 | 1 |
-| **Total** | **71** | **0** | **0** | **71** |
+| **Total** | **59** | **0** | **12** | **71** |
 
-> All 71 cards start in **To Do**.
+> Member 2 progress was updated on 2 December 2026: 12 cards done, 2 blocked on Module 10's request
+> table (16.1 and the request half of 16.3). The other rows still show the original plan.
 
 ## 5. Board: To Do
 
@@ -186,20 +187,20 @@ The complete Sprint 2 board, grouped by member.
 
 ### Member 2
 
-- [ ] Module 15 — 15.1 Aggregate inventory across verified banks
-- [ ] Module 15 — 15.2 A-01 dashboard page
-- [ ] Module 15 — 15.3 Bank drill-down
-- [ ] Module 15 — 15.4 Expiring and low-stock indicators
-- [ ] Module 15 — 15.5 Dashboard demo data and integration checks
-- [ ] Module 16 — 16.1 Request report (A-07)
-- [ ] Module 16 — 16.2 Donation activity report (A-07)
-- [ ] Module 16 — 16.3 Flags and content hiding (A-05)
-- [ ] Module 16 — 16.4 Audit log viewer (A-06)
-- [ ] Module 16 — 16.5 Administrator settings (A-08)
-- [ ] Module 16 — 16.6 Oversight queue (FR-ADM-09)
-- [ ] Module 16 — 16.7 Admin demo data and walkthrough
-- [ ] Tests and results for Modules 15 and 16
-- [ ] Documentation update for Modules 15 and 16
+- [x] Module 15 — 15.1 Aggregate inventory across verified banks
+- [x] Module 15 — 15.2 A-01 dashboard page
+- [x] Module 15 — 15.3 Bank drill-down
+- [x] Module 15 — 15.4 Expiring and low-stock indicators
+- [x] Module 15 — 15.5 Dashboard demo data and integration checks
+- [ ] Module 16 — 16.1 Request report (A-07) — implemented behind the Module 10 request-table guard; blocked until Member 5 merges the request table
+- [x] Module 16 — 16.2 Donation activity report (A-07)
+- [ ] Module 16 — 16.3 Flags and content hiding (A-05) — campaigns and organizations delivered; request hiding blocked on Module 10
+- [x] Module 16 — 16.4 Audit log viewer (A-06)
+- [x] Module 16 — 16.5 Administrator settings (A-08)
+- [x] Module 16 — 16.6 Oversight queue (FR-ADM-09)
+- [x] Module 16 — 16.7 Admin demo data and walkthrough
+- [x] Tests and results for Modules 15 and 16
+- [x] Documentation update for Modules 15 and 16
 
 ### Member 3
 

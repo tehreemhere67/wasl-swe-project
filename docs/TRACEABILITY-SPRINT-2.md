@@ -1,10 +1,11 @@
 # Wasl — Sprint 2 traceability (in progress)
 
-Maps the Sprint 2 requirements worked on so far (Modules 14 and 17) to implementation, documentation
-and evidence. Sprint 1 traceability remains in [`TRACEABILITY.md`](TRACEABILITY.md).
+Maps the Sprint 2 requirements worked on so far (Modules 14, 15, 16 and 17) to implementation,
+documentation and evidence. Sprint 1 traceability remains in [`TRACEABILITY.md`](TRACEABILITY.md).
 
 **Status:** Module 14 foundation implemented; Module 17 documentation updated, implementation pending
-cards 17.3–17.6. Last verified: 28 November 2026.
+cards 17.3–17.6; **Modules 15 and 16 delivered by Member 2** (request report and request hiding
+guarded until Module 10's request table exists). Last verified: 2 December 2026.
 
 ## Module 14 — request-related notification workflows (Member 1)
 
@@ -36,11 +37,36 @@ Module 14 integration contract: [`member-1/MODULE-14-NOTIFICATIONS.md`](member-1
 | Wireframes | H-03/H-04/H-05/H-06 revised | [`Wasl-Wireframes-Sprint2-Amendment.pdf`](source/Wasl-Wireframes-Sprint2-Amendment.pdf); [`WIREFRAMES.md`](WIREFRAMES.md) | Documented |
 | Manual tests | Delivery-date cases | [`tests/member-1/SPRINT-2-MANUAL-TEST-CASES.md`](../tests/member-1/SPRINT-2-MANUAL-TEST-CASES.md) | Documentation cases pass; UI/API cases pending |
 
+## Module 15 — consolidated administrator inventory dashboard (Member 2)
+
+| Requirement | Implementation | Tests / evidence | Status |
+| --- | --- | --- | --- |
+| **FR-ADM-06** — inventory dashboard across verified blood banks | `src/lib/admin/inventory.ts` (pure aggregation) + `inventory-data.ts` (one query over approved/unexpired/unarchived batches of verified banks, active reservations subtracted); A-01 `/admin` | `tests/member-2/inventory.test.ts`; live `/admin` 200 with seeded batches | Implemented |
+| 15.3 — bank drill-down | `/admin/banks/[id]` + `loadBankInventory`; read-only, no inventory write route | live bank page 200; module 8.5 by absence of write endpoints | Implemented |
+| 15.4 — expiring / low-stock indicators | warning windows from `settings.monitoring`; `monitoring.default_low_stock_threshold`; badges in A-01 | `inventory.test.ts` (windows, threshold) | Implemented |
+| 15.5 — demo data and integration checks | `scripts/seed.ts` (`ensureMember2Demo`) seeds both verified banks with mixed approved/awaiting stock | `pnpm db:seed` applied; A-01 renders the rows | Implemented |
+
+## Module 16 — administrator reports and oversight (Member 2)
+
+| Requirement | Implementation | Tests / evidence | Status |
+| --- | --- | --- | --- |
+| **FR-ADM-04** — users flag content; administrator flag queue | `flags` table (`010_admin_oversight`), `POST /api/flags`, `/admin/flags`; one open flag per reporter/item | `tests/member-2/flags.test.ts`; live create/duplicate/dismiss checks | Implemented for campaign/organization; request target guarded until Module 10 |
+| **FR-ADM-03** — cancel/hide content with reason, notify organization | `POST /api/admin/flags/resolve`: campaign → cancelled, organization → suspended + verification history; bilingual notification | live dismiss; hide validation; code review | Partial — request hiding waits for Module 10's cancel transition |
+| **FR-ADM-05** — audit log viewable by administrators | `/admin/audit`, `listAuditEntries` (action/role/text/PKT date filters, paging), translated actions | `tests/member-2/audit.test.ts`; live filters and audit rows | Implemented |
+| **FR-ADM-07** — request report by date range | `loadRequestReport` behind `relationExists("requests")`; A-07 Requests tab | guarded live state 200; SQL prepared for the agreed request schema | Implemented but inactive until Module 10 |
+| **FR-ADM-08** — donation activity report, aggregate only | `loadDonationReport`: donors/by group, donations, campaign interest, campaigns by status; responses guarded | live donation tab 200; no donor PII selected | Implemented; responses wait for Module 13 |
+| **FR-ADM-09** — pending registrations/campaigns/flags with waiting time | `loadOversight` + three **Waiting for you** cards on A-01 | live `/admin` 200 with counts and oldest wait | Implemented |
+| **FR-ADM-10 / NFR-MAIN-01** — administrator-maintained values without code change | `/admin/settings` + `POST /api/admin/settings`, four settings rows in one transaction, `settings_updated` audit | `tests/member-2/settings.test.ts`; live valid 200 / invalid 400 | Implemented |
+| Aggregate-only privacy (A-07) | report queries never select donor names/phones; privacy note on the page | live page; code review | Implemented |
+
+Member 2 implementation notes: [`member-2/MODULE-15-16-ADMIN.md`](member-2/MODULE-15-16-ADMIN.md).
+
 ## Verification snapshot
 
-| Check | Result (28 Nov 2026) |
+| Check | Result (2 Dec 2026) |
 | --- | --- |
-| Unit suite | 370 / 370 pass (25 new Module 14 tests) |
+| Unit suite | **408 / 408 pass** across 18 files (five new Member 2 files) |
 | TypeScript | `tsc --noEmit` clean |
-| Production build | compiled successfully |
-| Migration | `009_request_notifications` applied; `request_id`, `dedupe_key`, `notification_deliveries` present |
+| Production build | compiled successfully; 59 pages; A-01/A-05/A-06/A-07/A-08 routes present |
+| Migration | `010_admin_oversight` applied; `flags` and `settings.compatibility` present |
+| Live checks | admin pages 200; bank drill-down 200; settings save 200; flag create/dismiss 200; invalid/duplicate/non-admin/request-guard statuses correct |

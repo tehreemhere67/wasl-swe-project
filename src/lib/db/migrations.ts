@@ -598,4 +598,54 @@ CREATE INDEX IF NOT EXISTS idx_notification_deliveries_retry
   ON notification_deliveries (status, last_attempt_at);
 `,
   },
+
+  // Member 2, Sprint 2: Module 16.3 / A-05 flags queue and Module 16.5 / A-08
+  // default compatibility table. Additive only.
+  {
+    id: "010_admin_oversight",
+    name: "User flags and the default compatibility table for administrator oversight (M15/M16)",
+    sql: `
+-- M16.3 / A-05: any signed-in user can report a request, campaign or organization.
+-- entity_id is TEXT because the request table (Module 10) does not exist yet; the
+-- label is stored with the flag so the administrator queue does not depend on it.
+CREATE TABLE IF NOT EXISTS flags (
+  id                UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  reporter_user_id  UUID REFERENCES users (id) ON DELETE SET NULL,
+  entity_type       TEXT NOT NULL CHECK (entity_type IN ('request', 'campaign', 'organization')),
+  entity_id         TEXT NOT NULL,
+  entity_label      TEXT NOT NULL,
+  reason            TEXT NOT NULL CHECK (char_length(reason) BETWEEN 3 AND 500),
+  status            TEXT NOT NULL DEFAULT 'open'
+                    CHECK (status IN ('open', 'hidden', 'dismissed')),
+  reviewed_by       UUID REFERENCES users (id) ON DELETE SET NULL,
+  reviewed_at       TIMESTAMPTZ,
+  resolution_reason TEXT,
+  created_at        TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_flags_status ON flags (status, created_at ASC);
+CREATE INDEX IF NOT EXISTS idx_flags_entity ON flags (entity_type, entity_id);
+CREATE UNIQUE INDEX IF NOT EXISTS uq_flags_open_reporter
+  ON flags (reporter_user_id, entity_type, entity_id)
+  WHERE status = 'open';
+
+-- M16.5 / A-08: administrator-maintained blood-group compatibility.
+-- Whole blood and red blood cells use donor_to_recipient (the standard ABO/Rh
+-- table); platelets and plasma require the same group (SRS 4.2 / Module 13.2).
+INSERT INTO settings (key, value) VALUES ('compatibility', '{
+  "donor_to_recipient": {
+    "O-":  ["O-", "O+", "A-", "A+", "B-", "B+", "AB-", "AB+"],
+    "O+":  ["O+", "A+", "B+", "AB+"],
+    "A-":  ["A-", "A+", "AB-", "AB+"],
+    "A+":  ["A+", "AB+"],
+    "B-":  ["B-", "B+", "AB-", "AB+"],
+    "B+":  ["B+", "AB+"],
+    "AB-": ["AB-", "AB+"],
+    "AB+": ["AB+"]
+  },
+  "same_group_components": ["Platelets", "Plasma"]
+}'::jsonb)
+ON CONFLICT (key) DO NOTHING;
+`,
+  },
 ];

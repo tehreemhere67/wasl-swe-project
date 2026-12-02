@@ -423,6 +423,94 @@ async function ensureMember4Demo(db: Awaited<ReturnType<typeof connect>>): Promi
   console.log("  + donor history (2 donations)");
 }
 
+//Member 2 Sprint 2: A-01 inventory dashboard, 15.5 dashboard demo data, 16.7 demo flags.
+//Idempotent: existing batches/flags are left alone so re-seeding does not duplicate them.
+async function ensureMember2Demo(db: Awaited<ReturnType<typeof connect>>): Promise<void> {
+  const admin = await db.query<{ id: string }>("SELECT id FROM users WHERE role = 'admin' LIMIT 1");
+  const adminId = admin.rows[0]?.id ?? null;
+
+  const banks = await db.query<{ id: string }>(
+    `SELECT id FROM organizations
+      WHERE type = 'blood_bank' AND verification_status = 'verified'
+      ORDER BY lower(official_email)`,
+  );
+
+  const demoBatches = [
+    { group: "O-", component: "Red blood cells", units: 40, days: 5, status: "approved" },
+    { group: "O+", component: "Red blood cells", units: 30, days: 20, status: "approved" },
+    { group: "A+", component: "Whole blood", units: 12, days: 3, status: "approved" },
+    { group: "B+", component: "Platelets", units: 4, days: 1, status: "approved" },
+    { group: "AB-", component: "Plasma", units: 20, days: 25, status: "approved" },
+    { group: "O-", component: "Whole blood", units: 8, days: 10, status: "awaiting_testing" },
+  ];
+
+  for (const [bankIndex, bank] of banks.rows.entries()) {
+    const existing = await db.query<{ count: string }>(
+      "SELECT count(*)::text AS count FROM inventory_batches WHERE organization_id = $1",
+      [bank.id],
+    );
+    if (Number(existing.rows[0]?.count ?? 0) > 0) {
+      console.log("  = inventory batches already exist");
+      continue;
+    }
+
+    for (const [batchIndex, batch] of demoBatches.entries()) {
+      const expiresAt = new Date(Date.now() + (batch.days + bankIndex + batchIndex) * 86_400_000);
+      const inserted = await db.query<{ id: string }>(
+        `INSERT INTO inventory_batches
+           (organization_id, blood_group, component, units, status, expires_at, created_by)
+         VALUES ($1, $2, $3, $4, $5, $6, $7)
+         RETURNING id`,
+        [bank.id, batch.group, batch.component, batch.units, batch.status, expiresAt.toISOString(), adminId],
+      );
+      await db.query(
+        `INSERT INTO inventory_movements
+           (batch_id, organization_id, movement_type, quantity, actor_user_id)
+         VALUES ($1, $2, 'added', $3, $4)`,
+        [inserted.rows[0].id, bank.id, batch.units, adminId],
+      );
+    }
+    console.log("  + inventory batches for the administrator dashboard");
+  }
+
+  const donor = await db.query<{ id: string }>("SELECT id FROM users WHERE role = 'donor' LIMIT 1");
+  const reporterId = donor.rows[0]?.id ?? null;
+  if (!reporterId) return;
+
+  const flagCount = await db.query<{ count: string }>("SELECT count(*)::text AS count FROM flags");
+  if (Number(flagCount.rows[0]?.count ?? 0) > 0) {
+    console.log("  = flags already exist");
+    return;
+  }
+
+  const campaign = await db.query<{ id: string; title_en: string }>(
+    `SELECT id, title_en
+       FROM campaigns
+      WHERE status = 'approved' AND starts_at > now()
+      ORDER BY starts_at ASC
+      LIMIT 1`,
+  );
+  if (campaign.rows[0]) {
+    await db.query(
+      `INSERT INTO flags (reporter_user_id, entity_type, entity_id, entity_label, reason)
+       VALUES ($1, 'campaign', $2, $3, $4)`,
+      [reporterId, campaign.rows[0].id, campaign.rows[0].title_en, "The venue details look wrong."],
+    );
+  }
+
+  const organization = await db.query<{ id: string; name: string }>(
+    "SELECT id, name FROM organizations WHERE type = 'donation_org' AND verification_status = 'verified' LIMIT 1",
+  );
+  if (organization.rows[0]) {
+    await db.query(
+      `INSERT INTO flags (reporter_user_id, entity_type, entity_id, entity_label, reason)
+       VALUES ($1, 'organization', $2, $3, $4)`,
+      [reporterId, organization.rows[0].id, organization.rows[0].name, "The organizer did not answer my call."],
+    );
+  }
+  console.log("  + demo flags for the administrator queue");
+}
+
 async function main() {
   const db = await connect();
   try {
@@ -439,6 +527,7 @@ async function main() {
     await ensureCampaign(db); //Member 2 Sprint 1: A-04 campaign review
     await ensureDonor(db, passwordHash);
     await ensureMember4Demo(db); //Member 4 Sprint 1: D-04..D-06, O-02, O-03
+    await ensureMember2Demo(db); //Member 2 Sprint 2: A-01 dashboard batches and A-05 demo flags
     await adminQueueNotification(db);
 
     console.log("");

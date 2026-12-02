@@ -153,7 +153,7 @@ under `tests/member-N/`. `pnpm test` discovers every `*.test.ts` file automatica
 conventions and per-member templates: [`tests/README.md`](tests/README.md).
 
 ```bash
-pnpm test          # unit suite, no server needed (345 tests across all members)
+pnpm test          # unit suite, no server needed (408 tests across all members)
 pnpm verify:api    # 29-check end-to-end API lifecycle; run `pnpm dev` in another window first
 pnpm typecheck     # strict TypeScript check
 pnpm build         # production build
@@ -161,7 +161,7 @@ pnpm build         # production build
 
 **Evidence per member:** Member 1 — [TEST-RESULTS](tests/member-1/TEST-RESULTS.md), [MANUAL-TEST-CASES](tests/member-1/MANUAL-TEST-CASES.md), `tests/member-1/results/`; Member 2 — [TEST-RESULTS](tests/member-2/TEST-RESULTS.md), [MANUAL-TEST-CASES](tests/member-2/MANUAL-TEST-CASES.md); Member 3 — [TEST-RESULTS](tests/member-3/TEST-RESULTS.md); Member 4 — [TEST-RESULTS](tests/member-4/TEST-RESULTS.md); Member 5 — [TEST-RESULTS](tests/member-5/TEST-RESULTS.md).
 
-**Suite total: 345/345 passing** — Member 1: 157 (six files under `tests/member-1/unit/`), Member 2: 32, Members 3–5: 156 (inventory, monitoring, donor, campaign and search rules). Member 1 also has 29/29 API lifecycle checks, Member 3 38/38 inventory checks, Member 4 109/109 campaign checks and Member 5 34/34 search checks (all `scripts/verify-*.mjs`).
+**Suite total: 408/408 passing** — Member 1: 157, Member 2: 70 (Sprint 1 + five Sprint 2 files), Members 3–5: 156, plus Module 14's 25. Member 1 also has 29/29 API lifecycle checks, Member 3 38/38 inventory checks, Member 4 109/109 campaign checks and Member 5 34/34 search checks (all `scripts/verify-*.mjs`).
 
 | File (under `tests/member-1/unit/`) | Covers |
 | --- | --- |
@@ -172,6 +172,11 @@ pnpm build         # production build
 | `format.test.ts` | `src/lib/format.ts` — PKT dates, relative time, file sizes (**NFR-LOC-05**) |
 | `csrf.test.ts` | `src/lib/csrf.ts` — same-origin check (**NFR-SEC-04**) |
 | `tests/member-2/admin.test.ts` | `src/lib/admin/rules.ts` — account search and status changes, campaign decisions, type guards (**FR-ADM-02**, **FR-ADM-03/04**, **FR-CAM-02**) |
+| `tests/member-2/inventory.test.ts` | `src/lib/admin/inventory.ts` — consolidated aggregation, expiring windows, low stock, bank summaries (**FR-ADM-06**) |
+| `tests/member-2/settings.test.ts` | `src/lib/admin/settings.ts` — ranges, weights, areas, compatibility matrix (**FR-ADM-10**) |
+| `tests/member-2/flags.test.ts` | `src/lib/admin/flags.ts` — flag validation and hide/dismiss rules (**FR-ADM-03/04**) |
+| `tests/member-2/audit.test.ts` | `src/lib/admin/audit.ts` — filters, paging and action labels (**FR-ADM-05**) |
+| `tests/member-2/reports.test.ts` | `src/lib/admin/reports.ts` — PKT date range and report tabs (**FR-ADM-07/08**) |
 | `tests/member-3/unit/inventory-rules.test.ts` | `src/lib/inventory/rules.ts` — batch validation, availability, movements, reservations, transfers (**FR-INV-01…FR-INV-06**) |
 | `tests/member-3/unit/monitoring-rules.test.ts` | `src/lib/inventory/monitoring.ts` — expiry windows, low-stock threshold, 24-hour alert rule, sweep timing (**FR-MON-01…FR-MON-06**) |
 | `tests/member-4/unit/donor-rules.test.ts` | `src/lib/donor/rules.ts` — donor profile, history, reminders, campaign notices (**FR-DON-02…FR-DON-06**) |
@@ -231,14 +236,20 @@ password / reset password, the notification centre shell with unread count, Engl
 the global header (language switch, notification bell, profile menu), role-based access and route
 guards, and the audit log.
 
-**Implemented (Member 2 — Modules 2 and 8):** the verification queue (A-02) with text search,
+**Implemented (Member 2 — Modules 2, 8, 15 and 16):** the verification queue (A-02) with text search,
 organisation-type filter, waiting time and the supporting document; administrator account
 management (A-03) with search over users and organisations, deactivate/reactivate, protection
 against deactivating yourself or the last active administrator, and audited changes; campaign
 review (A-04) with approve / reject-with-reason / return-for-changes and an organiser
-notification. Docs: [`docs/member-2/`](docs/member-2/IMPLEMENTATION-NOTES.md) ·
+notification; the consolidated **inventory dashboard** (A-01) with expiring/low-stock indicators and
+a read-only bank drill-down; the **flags queue** (A-05) with hide/cancel/dismiss; the **audit
+viewer** (A-06); **reports** (A-07) for requests, donation activity and inventory; **platform
+settings** (A-08) for matching, monitoring, compatibility and Karachi areas; and the
+**waiting-for-you** oversight block. The request report and request flags are guarded until
+Module 10's request table lands. Docs: [`docs/member-2/`](docs/member-2/IMPLEMENTATION-NOTES.md) ·
 tests: [`tests/member-2/`](tests/member-2/MANUAL-TEST-CASES.md) · results:
-[`TEST-RESULTS.md`](tests/member-2/TEST-RESULTS.md).
+[`TEST-RESULTS.md`](tests/member-2/TEST-RESULTS.md),
+[`SPRINT-2-RESULTS.md`](tests/member-2/SPRINT-2-RESULTS.md).
 
 **Member 3 — Modules 4 and 7 (blood-bank inventory and monitoring) are implemented:** B-01
 dashboard with expiry and low-stock alerts, B-02 inventory list with the batch reference, B-03

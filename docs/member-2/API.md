@@ -1,8 +1,8 @@
 # Member 2 — API reference (Modules 2 and 8)
 
 The administrator screens are server-rendered pages; they do not have JSON `GET` endpoints. The
-three state-changing endpoints below are the whole administrator API, and they are all
-**administrator-only**.
+state-changing endpoints below are the administrator API, plus `POST /api/flags` for any signed-in
+user. All administrator routes are **administrator-only**.
 
 Shared behaviour:
 
@@ -23,6 +23,9 @@ Shared behaviour:
 | `POST /api/admin/verify` | Approve / reject / suspend / reinstate an organization (baseline, Member 1) | A-02 |
 | `POST /api/admin/accounts/status` | Deactivate / reactivate an account (Member 2) | A-03 |
 | `POST /api/admin/campaigns/decision` | Approve / reject / return a campaign (Member 2) | A-04 |
+| `POST /api/flags` | Any signed-in user reports a campaign, organization or request | A-05 |
+| `POST /api/admin/flags/resolve` | Hide/cancel the flagged content or dismiss the flag | A-05 |
+| `POST /api/admin/settings` | Save the matching, monitoring, compatibility and area settings | A-08 |
 
 ---
 
@@ -174,8 +177,13 @@ Member 1's endpoint, documented here because the verification queue opens docume
 | `campaign_approved` | `/api/admin/campaigns/decision` | `campaign` |
 | `campaign_rejected` | `/api/admin/campaigns/decision` | `campaign` |
 | `campaign_returned` | `/api/admin/campaigns/decision` | `campaign` |
+| `flag_created` | `/api/flags` | `flag` |
+| `flag_resolved` | `/api/admin/flags/resolve` | `flag` |
+| `flag_dismissed` | `/api/admin/flags/resolve` | `flag` |
+| `content_hidden` | `/api/admin/flags/resolve` | `campaign` / `organization` |
+| `settings_updated` | `/api/admin/settings` | `settings` |
 
-The A-06 viewer is Sprint 2; until it lands the rows are visible through the `audit_log` table.
+The A-06 viewer reads this table (`/admin/audit`); all actions above are visible there.
 
 ## 6. Quick checks from a browser session
 
@@ -198,3 +206,75 @@ fetch("/api/admin/campaigns/decision", {
 
 A `404` with a JSON body means the route exists and the id was not found. A `404` HTML page would
 mean the route is in the wrong folder.
+
+---
+
+## 7. Flag routes (A-05)
+
+### `POST /api/flags` — any signed-in user
+
+```json
+{ "entityType": "campaign", "entityId": "uuid", "reason": "The venue details look wrong." }
+```
+
+| Field | Values | Rules |
+| --- | --- | --- |
+| `entityType` | `request` · `campaign` · `organization` | required |
+| `entityId` | target UUID (text in the table) | required; the target must exist and be visible |
+| `reason` | text | 3–500 characters |
+
+The target label is resolved and stored with the flag, so the admin queue does not depend on another
+module's table. The request target returns `409 request_module_unavailable` until Member 5's request
+table is merged. A second open flag by the same user on the same content returns
+`409 already_flagged`.
+
+| Status | Meaning |
+| --- | --- |
+| `200` | `{ "ok": true, "id": "flag-uuid" }` |
+| `400` | validation errors |
+| `401` / `403` | not signed in / cross-origin |
+| `404` | target not found |
+| `409` | `not_visible`, `already_flagged` or `request_module_unavailable` |
+
+### `POST /api/admin/flags/resolve` — administrator
+
+```json
+{ "flagId": "uuid", "action": "hide", "reason": "Confirmed misleading venue." }
+```
+
+| Action | Effect |
+| --- | --- |
+| `hide` | A **campaign** is cancelled (`status = cancelled`, `cancelled_at`), an **organization** is suspended (`verification_status = suspended`, `status_reason`, a `verification_history` row), and all open flags on that content become `hidden`. A reason (≥ 3 characters) is required. The affected organizer/organization is notified. Request hiding is wired after Module 10. |
+| `dismiss` | The flag becomes `dismissed`; the content is unchanged. Reason optional. |
+
+Errors: `400` validation, `401`, `403`, `404`, `409` (`already_resolved`, `not_hideable`,
+`request_module_unavailable`). Audit: `flag_created`, `flag_resolved` + `content_hidden`, or
+`flag_dismissed`.
+
+---
+
+## 8. `POST /api/admin/settings` — A-08
+
+```json
+{
+  "matching": { "...": 0 },
+  "monitoring": { "...": 0 },
+  "areas": [{ "name_en": "Saddar", "name_ur": "صدر", "lat": 24.8607, "lng": 67.0011 }],
+  "compatibility": { "donor_to_recipient": {}, "same_group_components": ["Platelets", "Plasma"] }
+}
+```
+
+Administrator only. Validates distances (1–100 km), weights (0–1, together 1.00), recency/interval/
+escalation ranges, low-stock and expiry windows, 1–100 unique areas with valid coordinates, and the
+8-group compatibility matrix. All four `settings` rows are written in one transaction; `updated_by`/
+`updated_at` are stamped and `settings_updated` is audited.
+
+| Status | Body |
+| --- | --- |
+| `200` | `{ "ok": true }` |
+| `400` | `{ "ok": false, "errors": [{ "field", "message" }] }` |
+| `401` / `403` | not signed in / not an administrator / cross-origin |
+
+The full JSON schema and validation ranges are in
+[`src/lib/admin/settings.ts`](../../src/lib/admin/settings.ts); the form is
+`src/components/forms/admin-settings-form.tsx`.
