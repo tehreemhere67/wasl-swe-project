@@ -110,7 +110,7 @@ No messaging provider is configured by default, so `sendSms()` writes the messag
 
 ## Screens
 
-Captured from the running Sprint 1 app with a headless browser (Playwright) at 1280 px and 390 px
+Captured from the running app (rows 1–24 Sprint 1, rows 25–29 Sprint 2) with a headless browser (Playwright) at 1280 px and 390 px
 widths, as the seeded demo accounts. They are the verification evidence that the delivered
 screens follow the wireframes. The full set is in `docs/screenshots/`.
 
@@ -140,12 +140,18 @@ screens follow the wireframes. The full set is in `docs/screenshots/`.
 | 22 | **D-06** Campaign detail | ![D-06](docs/screenshots/20-D-06-campaign-detail.png) |
 | 23 | **O-01** Create campaign | ![O-01](docs/screenshots/21-O-01-create-campaign.png) |
 | 24 | **O-02** My campaigns | ![O-02](docs/screenshots/22-O-02-my-campaigns.png) |
+| 25 | **H-03** Create request | ![H-03](docs/screenshots/25-H-03-create-request.png) |
+| 26 | **H-04** Confirmation and matching banks | ![H-04](docs/screenshots/26-H-04-request-confirmation.png) |
+| 27 | **H-05** Request detail | ![H-05](docs/screenshots/27-H-05-request-detail.png) |
+| 28 | **H-06** Edit request | ![H-06](docs/screenshots/28-H-06-edit-request.png) |
+| 29 | **H-07** My requests | ![H-07](docs/screenshots/29-H-07-my-requests.png) |
 
 Every implemented route area was loaded in a real browser as each seeded account; cross-role
 access is refused (a hospital opening `/bank/inventory` is redirected home, a donor opening
 `/hospital` is redirected to `/donor`), a Pending organisation is held on `/status`, and the Urdu
-switch sets `<html lang="ur" dir="rtl">` on the whole app. The only remaining placeholder
-screens are the ones reserved for Sprint 2.
+switch sets `<html lang="ur" dir="rtl">` on the whole app. The remaining placeholder
+screens are the Sprint 2 ones not yet built (B-06, D-01, D-02).
+
 ## Tests
 
 Tests are grouped **by team member**: Member 1's are in `tests/member-1/`, and Members 2–5 add theirs
@@ -161,7 +167,7 @@ pnpm build         # production build
 
 **Evidence per member:** Member 1 — [TEST-RESULTS](tests/member-1/TEST-RESULTS.md), [MANUAL-TEST-CASES](tests/member-1/MANUAL-TEST-CASES.md), `tests/member-1/results/`; Member 2 — [TEST-RESULTS](tests/member-2/TEST-RESULTS.md), [MANUAL-TEST-CASES](tests/member-2/MANUAL-TEST-CASES.md); Member 3 — [TEST-RESULTS](tests/member-3/TEST-RESULTS.md); Member 4 — [TEST-RESULTS](tests/member-4/TEST-RESULTS.md); Member 5 — [TEST-RESULTS](tests/member-5/TEST-RESULTS.md).
 
-**Suite total: 474/474 passing** — Member 1: 157, Member 2: 70 (Sprint 1 + five Sprint 2 files), Members 3–5: 222 (Member 5 has 66 new Module 10 tests), plus Module 14's 25. Member 1 also has 29/29 API lifecycle checks, Member 3 38/38 inventory checks, Member 4 109/109 campaign checks and Member 5 34/34 search checks (all `scripts/verify-*.mjs`).
+**Suite total: 474/474 passing** — Member 1: 157, Member 2: 70 (Sprint 1 + five Sprint 2 files), Members 3–5: 222 (Member 5 has 66 new Module 10 tests), plus Module 14's 25. Member 1 also has 29/29 API lifecycle checks, Member 3 38/38 inventory checks, Member 4 109/109 campaign checks and Member 5 34/34 search checks and 131/131 hospital request checks (all `scripts/verify-*.mjs`).
 
 | File (under `tests/member-1/unit/`) | Covers |
 | --- | --- |
