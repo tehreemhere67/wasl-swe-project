@@ -110,7 +110,7 @@ No messaging provider is configured by default, so `sendSms()` writes the messag
 
 ## Screens
 
-Captured from the running app (rows 1–24 Sprint 1, rows 25–29 Sprint 2) with a headless browser (Playwright) at 1280 px and 390 px
+Captured from the running app (rows 1–24 Sprint 1, rows 25–31 Sprint 2) with a headless browser (Playwright) at 1280 px and 390 px
 widths, as the seeded demo accounts. They are the verification evidence that the delivered
 screens follow the wireframes. The full set is in `docs/screenshots/`.
 
@@ -145,6 +145,8 @@ screens follow the wireframes. The full set is in `docs/screenshots/`.
 | 27 | **H-05** Request detail | ![H-05](docs/screenshots/27-H-05-request-detail.png) |
 | 28 | **H-06** Edit request | ![H-06](docs/screenshots/28-H-06-edit-request.png) |
 | 29 | **H-07** My requests | ![H-07](docs/screenshots/29-H-07-my-requests.png) |
+| 30 | **D-01** Donor home (matching requests) | ![D-01](docs/screenshots/30-D-01-donor-home.png) |
+| 31 | **D-02** Request detail and respond | ![D-02](docs/screenshots/31-D-02-request-respond.png) |
 
 Every implemented route area was loaded in a real browser as each seeded account; cross-role
 access is refused (a hospital opening `/bank/inventory` is redirected home, a donor opening
@@ -159,7 +161,7 @@ under `tests/member-N/`. `pnpm test` discovers every `*.test.ts` file automatica
 conventions and per-member templates: [`tests/README.md`](tests/README.md).
 
 ```bash
-pnpm test          # unit suite, no server needed (474 tests across all members)
+pnpm test          # unit suite, no server needed (542 tests across all members)
 pnpm verify:api    # 29-check end-to-end API lifecycle; run `pnpm dev` in another window first
 pnpm typecheck     # strict TypeScript check
 pnpm build         # production build
@@ -188,6 +190,7 @@ pnpm build         # production build
 | `tests/member-4/unit/donor-rules.test.ts` | `src/lib/donor/rules.ts` — donor profile, history, reminders, campaign notices (**FR-DON-02…FR-DON-06**) |
 | `tests/member-4/unit/campaign-rules.test.ts` | `src/lib/campaigns/rules.ts` — campaign status rules, approval visibility, filters, outcomes (**FR-CAM-01…FR-CAM-09**) |
 | `tests/member-5/unit/search-rules.test.ts` | `src/lib/search/rules.ts` — search validation, grouping, exclusions (**FR-INV-07**, **FR-INV-08**) |
+| `tests/member-4/unit/matching-rules.test.ts` | `src/lib/matching/rules.ts` — compatibility, 30/15 km distance, ranking, 90-day interval, waves, escalation timing, responses, privacy (**FR-DON-07…FR-DON-13**, **FR-NOT-01**, **FR-NOT-11**) |
 
 `tests/ts-loader.mjs` is a test-only resolver shim: the i18n module imports its dictionary parts
 without file extensions (correct for Next.js/TypeScript, but plain Node needs the extension).
