@@ -726,4 +726,78 @@ CREATE TABLE IF NOT EXISTS request_donor_outcomes (
 );
 `,
   },
+
+  // Member 4, Sprint 2: Module 13 donor matching and responses. Matches are stored with their rank and
+  // score (FR-DON-10); the hospital only ever sees how many were notified (FR-DON-12). Responses keep the
+  // current answer in one row per donor and every answer in a log so each response and withdrawal is
+  // time-stamped (FR-NOT-01). Escalations are recorded so each one runs once (FR-NOT-11).
+  {
+    id: "012_donor_matching",
+    name: "Donor matches, responses, response log and escalations for hospital requests (M13)",
+    sql: `
+CREATE TABLE IF NOT EXISTS request_matches (
+  id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  request_id  UUID NOT NULL REFERENCES requests (id) ON DELETE CASCADE,
+  donor_id    UUID NOT NULL REFERENCES donors (id) ON DELETE CASCADE,
+  rank        INTEGER NOT NULL DEFAULT 0,
+  score       NUMERIC(6, 4) NOT NULL DEFAULT 0,
+  proximity   NUMERIC(6, 4) NOT NULL DEFAULT 0,
+  recency     NUMERIC(6, 4) NOT NULL DEFAULT 0,
+  distance_km NUMERIC(6, 1) NOT NULL DEFAULT 0,
+  -- True when the donor was actually told. A donor held back by the minimum interval (A-23), or waiting
+  -- for the next Urgent batch (FR-NOT-11), is a potential match that is not notified yet.
+  notified    BOOLEAN NOT NULL DEFAULT false,
+  notified_at TIMESTAMPTZ,
+  wave        SMALLINT,
+  suppressed  BOOLEAN NOT NULL DEFAULT false,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (request_id, donor_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_request_matches_request ON request_matches (request_id, rank);
+CREATE INDEX IF NOT EXISTS idx_request_matches_donor ON request_matches (donor_id);
+
+-- One row per donor and request holding the CURRENT response; responded_at is when it last changed.
+CREATE TABLE IF NOT EXISTS request_responses (
+  id           UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  request_id   UUID NOT NULL REFERENCES requests (id) ON DELETE CASCADE,
+  donor_id     UUID NOT NULL REFERENCES donors (id) ON DELETE CASCADE,
+  response     TEXT NOT NULL CHECK (response IN ('willing', 'declined', 'withdrawn')),
+  responded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  created_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (request_id, donor_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_request_responses_request ON request_responses (request_id, response);
+
+-- FR-NOT-01: every response and every withdrawal, time-stamped.
+CREATE TABLE IF NOT EXISTS request_response_log (
+  id         UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  request_id UUID NOT NULL REFERENCES requests (id) ON DELETE CASCADE,
+  donor_id   UUID NOT NULL REFERENCES donors (id) ON DELETE CASCADE,
+  response   TEXT NOT NULL CHECK (response IN ('willing', 'declined', 'withdrawn')),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_request_response_log_request ON request_response_log (request_id, created_at);
+
+-- FR-NOT-11: each escalation runs once per request.
+CREATE TABLE IF NOT EXISTS request_escalations (
+  id         UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  request_id UUID NOT NULL REFERENCES requests (id) ON DELETE CASCADE,
+  kind       TEXT NOT NULL CHECK (kind IN ('urgent_next_batch', 'critical_extended_distance')),
+  notified   INTEGER NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (request_id, kind)
+);
+
+-- FR-NOT-03 / FR-DON-04: a "Donation completed" outcome on a request is added to the donor's history
+-- (Recorded by org). The request id makes it idempotent: changing the outcome back and forth never
+-- creates a second entry.
+ALTER TABLE donation_history ADD COLUMN IF NOT EXISTS request_id UUID REFERENCES requests (id) ON DELETE SET NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS uq_donation_history_request_donor
+  ON donation_history (request_id, donor_id)
+  WHERE request_id IS NOT NULL AND donor_id IS NOT NULL;
+`,
+  },
 ];

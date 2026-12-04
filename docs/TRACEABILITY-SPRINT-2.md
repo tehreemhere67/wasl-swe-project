@@ -18,7 +18,7 @@ report and request hiding are now active). Last verified: 4 December 2026.
 | **FR-NOT-08** — request notification content | Bilingual templates in `buildRequestNotification()` with group, component, hospital + verified badge, urgency, needed-by, delivery date (when present), area, link; no patient information | Content unit tests + no-patient assertions | Foundation implemented |
 | **FR-NOT-09** — edited / closed notices | `notifyRequestChanged()` service function | Unit tests for updated/closed content | Foundation implemented; trigger from Module 10 pending |
 | **FR-NOT-10** — delivery status, retry, dedupe | `notification_deliveries` table (migration `009_request_notifications`); `dedupeKeyFor()`; `shouldRetryDelivery()` 3×/5 min; `retryFailedRequestDeliveries()` | Dedupe and retry unit tests | Foundation implemented |
-| **FR-NOT-11** — escalation support | Transport/dedupe hooks documented for Module 13's escalation sweep (`docs/member-1/MODULE-14-NOTIFICATIONS.md`) | Policy tests; live escalation pending Module 13 | Partially covered (transport only) |
+| **FR-NOT-11** — escalation support | Transport/dedupe hooks documented for Module 13's escalation sweep (`docs/member-1/MODULE-14-NOTIFICATIONS.md`) | Policy tests; `matching-rules.test.ts` (timing, once-only, willing count) | Implemented: Urgent next 50 after 2 h, Critical +10 km after 30 min (run when pages load, no background scheduler) |
 | **FR-NOT-02** — response / offer notices to hospital | `notifyHospitalOfResponse()`, `notifyHospitalOfOffer()` | Content tests | Foundation implemented; triggers pending Modules 12/13 |
 | **FR-NOT-01 / FR-DON-12** — privacy | Willing response reveals donor contact; declined/withdrawn do not | Response-content unit tests | Foundation implemented |
 
@@ -80,12 +80,29 @@ Member 2 implementation notes: [`member-2/MODULE-15-16-ADMIN.md`](member-2/MODUL
 | **FR-REQ-02** — request number `REQ-YYYY-NNNN`, status Open | `request_counters` (per Karachi year), `createRequest` | unit (`formatRequestNumber`); live "numbers increase by one" | Implemented |
 | **FR-REQ-03** — statuses and transitions (A-14), cancel with reason | `canTransition`, `markPartial`, `markFulfilled`, `cancelRequest`; `POST .../status` | unit (transitions, partial units, reason); live §5 | Implemented |
 | **FR-REQ-04** — auto-expiry at needed-by | `sweepExpiredRequests` (hospital layout, list API, H-07), history + closure notice | unit (`isDueForExpiry`); seed has an expired request | Implemented |
-| **FR-REQ-05 / 06** — matching banks and potential donors on H-04 | `findMatchingBanks` (reuses Module 5 search), `countNotifiedDonors`; Module 14 `notifyBanksOfNewRequest` | live H-04 page; empty-state when Module 13 tables are absent | Implemented (donor count activates with Module 13) |
+| **FR-REQ-05 / 06** — matching banks and potential donors on H-04 | `findMatchingBanks` (reuses Module 5 search), `countNotifiedDonors`; Module 14 `notifyBanksOfNewRequest` | live H-04 page; empty-state when Module 13 tables are absent | Implemented; the donor count is now live (donors with `notified = true`) |
 | **FR-REQ-07** — banks see only active requests | `isVisibleToBanks` | unit | Implemented (rule); bank screens are Module 11 |
 | **FR-REQ-08** — edit quantity, urgency, needed-by, delivery date | H-06; `validateEditInput`, `editRequest`, `PATCH /api/hospital/requests/[id]`; responders notified via `notifyRequestChanged` | unit (edit rules); live §4 | Implemented |
 | **FR-REQ-09** — My requests: active vs history, filter pills | H-07 `/hospital/requests`; `splitRequests`, `normalizeFilter` | unit (lists); live filter checks | Implemented |
 | **FR-REQ-10** — delivery date | see Module 17 table; `checkDeliveryDate` | unit (today / yesterday / after needed-by / equal / Karachi midnight) | Implemented |
-| **FR-DON-13** — donor contact only for Willing donors | `visibleDonorContact`; H-05 donors card | unit | Implemented (rows appear with Module 13) |
+| **FR-DON-13** — donor contact only for Willing donors | `visibleDonorContact`; H-05 donors card | unit | Implemented; rows appear when a donor answers Willing (Module 13) |
 | **FR-ADM-03/04/07 integration** | `resolveFlag` request branch, `notifyRequestHidden`, `FlagButton` on H-05, A-07 request tab | `scripts/verify-requests.mjs` §7 | Implemented |
 
 Full contract and screen-by-screen notes: [`member-5/MODULE-10-HOSPITAL-REQUESTS.md`](member-5/MODULE-10-HOSPITAL-REQUESTS.md).
+
+
+## Module 13 — Donor matching and responses (Member 4)
+
+| Requirement | Where | Proof | Status |
+| --- | --- | --- | --- |
+| **FR-DON-07** potential matches (Available, compatible, in range, urgent notices on, no response; Planned never) | `findPotentialMatches`, `runMatching` | `matching-rules.test.ts`; `verify-matching.mjs` | Implemented |
+| **FR-DON-08** compatibility table (A-08) | `isCompatible` reads the administrator table | unit (all 8 groups, platelets/plasma same group, edited table) | Implemented |
+| **FR-DON-09** 30 km Critical, 15 km Urgent from area centres | `matchingDistanceKm`, `areaDistanceKm` | unit; live | Implemented |
+| **FR-DON-10** score 60% proximity + 40% recency, 180-day cap, 90-day interval | `scoreMatch`, `isWithinNotificationInterval` | unit; live (recent donor not notified but may respond) | Implemented |
+| **FR-DON-11** "potential matches", eligibility sentence on every screen where a donor can respond | D-01, D-02 (all states), `notice.eligibility` | live wording checks; `impliesEligibility` | Implemented |
+| **FR-DON-12** no donor details before Willing; hospital sees a count only | `countNotifiedMatches`, `loadWillingDonors` | live: no name/phone before Willing, shown after, hidden after Withdraw | Implemented (collection-bank view: see Module 13 doc, section 9) |
+| **FR-DON-13** donor home list of relevant Open requests with hospital verification | `listRelevantRequests`, D-01 | live | Implemented |
+| **FR-NOT-01** Willing / Declined / Withdraw, time-stamped | `respondToRequest`, `request_response_log` | unit transitions; live | Implemented |
+| **FR-NOT-02** hospital notified of a response | `notifyHospitalOfResponse` (Willing, Withdrawn) | live | Implemented |
+| **FR-NOT-03** "Donation completed" added to the donor's history (Recorded by org) | `recordDonorOutcome` | live outcome flow | Implemented |
+| **FR-NOT-11** escalation | `sweepEscalations` | unit; live (matching runs on seeded requests) | Implemented |

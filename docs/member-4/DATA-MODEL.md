@@ -31,3 +31,20 @@ The migration only **adds**; nothing is dropped or renamed, so earlier members' 
 `karachi_areas` (A-18, names + coordinates) and `matching.campaign_notice_distance_km` (15 km, A-21) — both already existed.
 
 To start again from nothing: `pnpm db:reset && pnpm db:seed`.
+
+
+---
+
+# Module 13 — migration `012_donor_matching` (Sprint 2)
+
+Adds tables only (plus one nullable column). Nothing existing is dropped or renamed.
+
+| Table | Purpose |
+| --- | --- |
+| `request_matches` | one row per potential match: `rank`, `score`, `proximity`, `recency`, `distance_km`, `notified`, `notified_at`, `wave` (1 first, 2 escalation), `suppressed` (donated within the minimum interval, so stored but not notified). Unique on (request, donor) |
+| `request_responses` | the donor's **current** response: `willing` / `declined` / `withdrawn`, `responded_at`. Unique on (request, donor) |
+| `request_response_log` | every response and withdrawal, time-stamped (FR-NOT-01) |
+| `request_escalations` | one row per escalation that has run (`urgent_next_batch`, `critical_extended_distance`), unique per request, so an escalation runs once |
+| `donation_history.request_id` | nullable link used when a hospital records "Donation completed" (FR-NOT-03); unique per (request, donor) |
+
+Settings used (A-08, no new settings): `matching.*` distances, weights, recency cap, minimum interval, escalation times and batch; `compatibility`; `areas`.

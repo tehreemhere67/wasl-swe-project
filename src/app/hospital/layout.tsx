@@ -3,6 +3,7 @@ import { AppShell } from "@/components/shell/app-shell";
 import { requireRole, requireVerifiedOrganization } from "@/lib/auth/guards";
 import { getLocale } from "@/lib/i18n/server";
 import { createTranslator } from "@/lib/i18n";
+import { sweepEscalations } from "@/lib/matching/data";
 import { sweepExpiredRequests } from "@/lib/requests/data";
 
 /** Hospital area (H-01..H-07). Only verified hospitals get past the guard. */
@@ -19,6 +20,12 @@ export default async function HospitalLayout({ children }: { children: ReactNode
     await sweepExpiredRequests();
   } catch (error) {
     console.error("[hospital layout] expiry sweep failed", error);
+  }
+  // FR-NOT-11: escalations that have come due (Urgent next batch, Critical wider distance).
+  try {
+    await sweepEscalations();
+  } catch (error) {
+    console.error("[hospital layout] escalation sweep failed", error);
   }
 
   const nav = [

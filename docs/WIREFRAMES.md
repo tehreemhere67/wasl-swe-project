@@ -57,7 +57,7 @@ coming. That keeps the demo walkable and fixes the integration points for the ow
 | **G-03** | Donor signup + OTP | `/register/donor` | **Delivered** | M1 | Name, mobile, "Send code", 6-digit code, DR-03 consent box, password; FR-DON-01 |
 | **G-04** | Pending / rejected / suspended / verified | `/status` | **Delivered** | M1 | Status + blocked-features message, decision history (administrator, date, time, reason), "Reapply (if rejected)"; FR-VER-02/03 |
 | **G-05** | Notification centre | `/notifications` | **Delivered** | M9 | Unread count, categories, delivery status, mark one/all read; FR-NOT-04 |
-| **G-06** | Urdu RTL donor response | — (cross-cutting) | **Delivered capability** | M9 | Not a separate route. `dir="rtl"` is set on `<html>` for the whole app and every string is in the Urdu dictionary, so the donor-response screen D-02 and all other screens mirror. The D-02 route itself is Sprint 2 reserved. |
+| **G-06** | Urdu RTL donor response | — (cross-cutting) | **Delivered capability** | M9 | Not a separate route. `dir="rtl"` is set on `<html>` for the whole app and every string is in the Urdu dictionary, so the donor-response screen D-02 and all other screens mirror. D-02 is delivered in Sprint 2 (Module 13). |
 | **G-07** | SMS / WhatsApp message | — (cross-cutting) | **Partial** | M1 (channel) + M3/M5 (content) | The channel exists: bilingual OTP and registration-decision SMS through the Twilio adapter or the Dev Outbox. The request-alert message format (FR-NOT-05/08) is Sprint 2; WhatsApp (IR-06) is not implemented. |
 
 ## Hospital area (H)
@@ -88,8 +88,8 @@ coming. That keeps the demo walkable and fixes the integration points for the ow
 
 | ID | Screen | Route | Status | Owner | Notes |
 | --- | --- | --- | --- | --- | --- |
-| **D-01** | Home — relevant requests | `/donor` | Sprint 2 reserved | M3 | "Available" toggle, matching requests with distance, Campaigns button, Profile/History links |
-| **D-02** | Request detail + respond | `/donor/requests/[id]` | Sprint 2 reserved | M3 | Request summary, eligibility statement, "I'm willing" / "Decline". This is the screen shown in G-06 (Urdu RTL); its layout already mirrors under `dir="rtl"` |
+| **D-01** | Home — relevant requests | `/donor` | **Delivered (Sprint 2)** | M3 | "Available" toggle, matching requests with distance, Campaigns button, Profile/History links |
+| **D-02** | Request detail + respond | `/donor/requests/[id]` | **Delivered (Sprint 2)** | M3 | Request summary, eligibility statement, "I'm willing" / "Decline". This is the screen shown in G-06 (Urdu RTL); its layout already mirrors under `dir="rtl"` |
 | **D-03** | Profile | `/donor/profile` | **Delivered (Member 4)** | M3 | Blood group, area, SMS/WhatsApp/Platform channels, urgent/campaign notices, language, Save, Delete account |
 | **D-04** | History + reminder | `/donor/history` | **Delivered (Member 4)** | M3 | Donations total, self-reported and organization-recorded rows, "+ Add past donation", "Remind me after N days" |
 | **D-05** | Campaigns browse | `/donor/campaigns` | **Delivered (Member 4)** | M6 | Area / Date / Group filters, verified campaign cards with dates |

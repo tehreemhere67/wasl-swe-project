@@ -103,6 +103,8 @@ checked against today again, so a quantity-only edit is never blocked by an old 
 
 ## 8. Data contract for Modules 11, 12 and 13 (Members 3 and 4)
 
+> **Update, Sprint 2:** Module 13 (Member 4) now creates `request_responses` and `request_matches` (migration `012_donor_matching`). `request_matches.notified = true` is what H-04 counts. A-07's "responses" figure counts every row of `request_responses`, including Declined and Withdrawn.
+
 H-05 and H-04 already read these tables **if they exist** (`relationExists` guard; empty state otherwise). When
 you create them, use these names so the screens light up with no change on Member 5's side.
 

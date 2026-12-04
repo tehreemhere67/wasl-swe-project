@@ -7,6 +7,7 @@
 tests/member-4/
 ├── unit/
 │   ├── donor-rules.test.ts      # profile, history, reminder, notice targeting, account deletion (pure logic)
+│   ├── matching-rules.test.ts   # Module 13: compatibility, distance, ranking, waves, escalation, responses, privacy, wording
 │   └── campaign-rules.test.ts   # validation, statuses, visibility, filters, outcomes, notices (pure logic)
 ├── MANUAL-TEST-CASES.md         # TC-M4-001 … with expected results
 ├── TEST-RESULTS.md              # what was run and the numbers

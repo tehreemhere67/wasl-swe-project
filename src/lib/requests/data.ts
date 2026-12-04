@@ -549,7 +549,7 @@ export async function countNotifiedDonors(requestId: string): Promise<number> {
   try {
     if (await relationExists("request_matches")) {
       const { rows } = await query<{ count: string }>(
-        "SELECT count(*)::text AS count FROM request_matches WHERE request_id = $1",
+        "SELECT count(*)::text AS count FROM request_matches WHERE request_id = $1 AND notified = true",
         [requestId],
       );
       return Number(rows[0]?.count ?? 0);
@@ -947,6 +947,22 @@ export async function recordDonorOutcome(input: {
      DO UPDATE SET outcome = EXCLUDED.outcome, recorded_by = EXCLUDED.recorded_by, recorded_at = now()`,
     [input.requestId, input.donorId, input.outcome, input.userId],
   );
+
+  // FR-NOT-03: "Donation completed" is added to the donor's history as an entry recorded by the
+  // organization (one per request and donor); any other outcome removes it again.
+  if (input.outcome === "donated") {
+    await query(
+      `INSERT INTO donation_history (donor_id, donated_on, place, source, recorded_by_organization_id, request_id)
+       VALUES ($1, $2::date, $3, 'recorded_by_org', $4, $5)
+       ON CONFLICT (request_id, donor_id) WHERE request_id IS NOT NULL AND donor_id IS NOT NULL DO NOTHING`,
+      [input.donorId, pktDate(new Date()), own.hospitalName, input.hospitalOrganizationId, input.requestId],
+    );
+  } else {
+    await query(
+      "DELETE FROM donation_history WHERE request_id = $1 AND donor_id = $2 AND source = 'recorded_by_org'",
+      [input.requestId, input.donorId],
+    );
+  }
   return { ok: true };
 }
 

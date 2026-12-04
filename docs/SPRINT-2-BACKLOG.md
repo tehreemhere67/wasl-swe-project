@@ -86,7 +86,7 @@ Every module below states its owner and its Sprint 2 scope. One card per numbere
 
 ### Module 13 — Donor Matching and Request-Response Coordination (Member 4)
 
-*Sprint 2 status: Sprint 2*
+*Sprint 2 status: Done*
 
 - **13.1 Karachi area distance matching.** Use the administrator-maintained Karachi area list and area centres to calculate distance between the hospital and the donor's area; no live location is used.
 - **13.2 Blood-group compatibility.** Apply the compatibility table maintained by administrators; whole blood and red cells use the standard ABO/Rh table, platelets and plasma require the same blood group.
@@ -156,12 +156,12 @@ One card per numbered sub-item of the modules a member owns, plus **one tests ca
 | Member 1 | 14 | 0 | 0 | 14 |
 | Member 2 | 0 | 0 | 14 | 14 |
 | Member 3 | 14 | 0 | 0 | 14 |
-| Member 4 | 14 | 0 | 0 | 14 |
+| Member 4 | 0 | 0 | 14 | 14 |
 | Member 5 | 0 | 0 | 14 | 14 |
 | All members | 1 | 0 | 0 | 1 |
-| **Total** | **43** | **0** | **28** | **71** |
+| **Total** | **29** | **0** | **42** | **71** |
 
-> Progress updated on 4 December 2026: Member 2 is now 14/14 (the request report 16.1 and request hiding in
+> Progress updated on 4 December 2026: Member 4 is now 14/14 (Module 13). Member 2 is now 14/14 (the request report 16.1 and request hiding in
 > 16.3 became active when Member 5 added the request table) and Member 5 is 14/14 (Module 10). The other
 > rows still show the original plan.
 
@@ -222,20 +222,20 @@ The complete Sprint 2 board, grouped by member.
 
 ### Member 4
 
-- [ ] Module 13 — 13.1 Karachi area distance matching
-- [ ] Module 13 — 13.2 Blood-group compatibility
-- [ ] Module 13 — 13.3 Matching eligibility
-- [ ] Module 13 — 13.4 Ranking and scoring
-- [ ] Module 13 — 13.5 Matching execution and storage
-- [ ] Module 13 — 13.6 Donor home page (D-01)
-- [ ] Module 13 — 13.7 Donor response (D-02)
-- [ ] Module 13 — 13.8 Withdraw response
-- [ ] Module 13 — 13.9 Response privacy and contact reveal
-- [ ] Module 13 — 13.10 Donor availability toggle
-- [ ] Module 13 — 13.11 Escalation of unmatched requests
-- [ ] Module 13 — 13.12 Donor matching demo data
-- [ ] Tests and results for Module 13
-- [ ] Documentation update for Module 13
+- [x] Module 13 — 13.1 Karachi area distance matching
+- [x] Module 13 — 13.2 Blood-group compatibility
+- [x] Module 13 — 13.3 Matching eligibility
+- [x] Module 13 — 13.4 Ranking and scoring
+- [x] Module 13 — 13.5 Matching execution and storage
+- [x] Module 13 — 13.6 Donor home page (D-01)
+- [x] Module 13 — 13.7 Donor response (D-02)
+- [x] Module 13 — 13.8 Withdraw response
+- [x] Module 13 — 13.9 Response privacy and contact reveal
+- [x] Module 13 — 13.10 Donor availability toggle
+- [x] Module 13 — 13.11 Escalation of unmatched requests
+- [x] Module 13 — 13.12 Donor matching demo data
+- [x] Tests and results for Module 13
+- [x] Documentation update for Module 13
 
 ### Member 5
 

@@ -641,6 +641,62 @@ async function ensureMember5Demo(db: Awaited<ReturnType<typeof connect>>): Promi
   console.log(`  + ${n} demo blood requests (open, partially fulfilled, fulfilled, cancelled, expired)`);
 }
 
+/**
+ * Member 4 Sprint 2 (13.12): demo donors for matching. Different blood groups, areas, availability,
+ * contact choices and last-donation dates, so every matching rule can be seen on screen:
+ * compatible and incompatible groups, near and far areas, an Unavailable donor, a donor with urgent
+ * notices off, and a donor who gave blood recently (inside the 90-day interval: visible, not notified).
+ * The match rows themselves are created by the app the first time a donor or hospital page loads.
+ */
+async function ensureMember4Matching(db: Awaited<ReturnType<typeof connect>>, passwordHash: string): Promise<void> {
+  type Demo = {
+    phone: string;
+    name: string;
+    group: string;
+    area: string;
+    availability: "available" | "not_available";
+    urgent: boolean;
+    lastDonationDaysAgo: number | null;
+  };
+  const donors: Demo[] = [
+    { phone: "+923001110001", name: "Sara Ahmed", group: "O-", area: "Clifton", availability: "available", urgent: true, lastDonationDaysAgo: 200 },
+    { phone: "+923001110002", name: "Bilal Khan", group: "O+", area: "Gulshan-e-Iqbal", availability: "available", urgent: true, lastDonationDaysAgo: 120 },
+    { phone: "+923001110003", name: "Hina Siddiqui", group: "A+", area: "DHA", availability: "available", urgent: true, lastDonationDaysAgo: null },
+    { phone: "+923001110004", name: "Omar Farooq", group: "O-", area: "Malir", availability: "available", urgent: true, lastDonationDaysAgo: 30 },
+    { phone: "+923001110005", name: "Zainab Malik", group: "O-", area: "PECHS", availability: "not_available", urgent: true, lastDonationDaysAgo: 150 },
+    { phone: "+923001110006", name: "Danish Raza", group: "O-", area: "Korangi", availability: "available", urgent: false, lastDonationDaysAgo: 100 },
+    { phone: "+923001110007", name: "Farah Noor", group: "B+", area: "Saddar", availability: "available", urgent: true, lastDonationDaysAgo: 365 },
+    { phone: "+923001110008", name: "Imran Shah", group: "AB+", area: "Clifton", availability: "available", urgent: true, lastDonationDaysAgo: 90 },
+  ];
+  let added = 0;
+  for (const demo of donors) {
+    const existing = await db.query("SELECT 1 FROM users WHERE phone = $1", [demo.phone]);
+    if (existing.rows.length > 0) continue;
+    const user = await db.query<{ id: string }>(
+      `INSERT INTO users (role, phone, password_hash, full_name, status, preferred_language)
+       VALUES ('donor', $1, $2, $3, 'active', 'en') RETURNING id`,
+      [demo.phone, passwordHash, demo.name],
+    );
+    const donor = await db.query<{ id: string }>(
+      `INSERT INTO donors
+         (user_id, name, mobile, blood_group, area, availability, contact_platform, contact_sms, contact_whatsapp,
+          notify_urgent, notify_campaigns, preferred_language, consent_share_contact_at)
+       VALUES ($1, $2, $3, $4, $5, $6, true, true, false, $7, true, 'en', now())
+       RETURNING id`,
+      [user.rows[0].id, demo.name, demo.phone, demo.group, demo.area, demo.availability, demo.urgent],
+    );
+    if (demo.lastDonationDaysAgo !== null) {
+      await db.query(
+        `INSERT INTO donation_history (donor_id, donated_on, place, source)
+         VALUES ($1, (now() - ($2 || ' days')::interval)::date, 'Demo blood bank', 'self_reported')`,
+        [donor.rows[0].id, String(demo.lastDonationDaysAgo)],
+      );
+    }
+    added += 1;
+  }
+  if (added > 0) console.log(`  + ${added} demo donors for matching (pw ${DEMO_PASSWORD}, phones +92300111000N)`);
+}
+
 async function main() {
   const db = await connect();
   try {
@@ -659,6 +715,7 @@ async function main() {
     await ensureMember4Demo(db); //Member 4 Sprint 1: D-04..D-06, O-02, O-03
     await ensureMember2Demo(db); //Member 2 Sprint 2: A-01 dashboard batches and A-05 demo flags
     await ensureMember5Demo(db); //Member 5 Sprint 2: H-01, H-04..H-07 demo blood requests
+    await ensureMember4Matching(db, passwordHash); //Member 4 Sprint 2: Module 13 demo donors
     await adminQueueNotification(db);
 
     console.log("");

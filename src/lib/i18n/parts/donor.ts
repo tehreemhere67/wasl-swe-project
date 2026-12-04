@@ -12,30 +12,45 @@ export const donor: DictionaryPart = {
     // ---------------------------------------------------------------------
     // Shared ownership notice (D-01..D-06)
     // ---------------------------------------------------------------------
-    "donor.ph.wireframe": "Wireframe {id}",
-    "donor.ph.sprint1": "Sprint 1 — module owner builds this",
-    "donor.ph.sprint2": "Sprint 2",
-    "donor.owner.requests": "Module 3 · Donor matching and responses",
-
-    "donor.ph.d01":
-      "Donor home with the availability toggle, the two nearest matching requests, campaigns and the profile/history links.",
-    "donor.ph.d02":
-      "A request with its summary, the eligibility notice and the willing/decline response buttons.",
-
     // ---------------------------------------------------------------------
-    // D-01 Home
+    // D-01 Home (Module 13: FR-DON-13)
     // ---------------------------------------------------------------------
     "donor.home.available": "Available",
-    "donor.home.row102": "O- · Critical · Hospital X · 2 km",
-    "donor.home.row101": "O- · Urgent · Hospital Y · 9 km",
+    "donor.home.availabilityHint": "Available donors can be notified about urgent requests.",
+    "donor.home.availabilityError": "Could not change your availability. Please try again.",
+    "donor.home.requests": "Matching requests",
+    "donor.home.none": "There are no matching requests near you right now.",
+    "donor.home.row": "{group} · {urgency} · {hospital} · {distance} km",
+    "donor.home.rowFar": "{group} · {urgency} · {hospital}",
+    "donor.home.verified": "Hospital verified",
+    "donor.home.neededBy": "Needed by {when}",
+    "donor.home.answered.willing": "You said: willing",
+    "donor.home.answered.declined": "You said: declined",
+    "donor.home.answered.withdrawn": "You withdrew",
 
     // ---------------------------------------------------------------------
-    // D-02 Request detail + respond
+    // D-02 Request detail + respond (FR-NOT-01, FR-DON-11, FR-DON-12)
     // ---------------------------------------------------------------------
-    "donor.request.title": "Request #{id}",
-    "donor.request.summary": "O- red cells · 2 units · Hospital X by 6pm",
+    "donor.request.title": "Request {number}",
+    "donor.request.summary": "{group} {component} · {units} units · {hospital} by {when}",
+    "donor.request.back": "Home",
     "donor.request.willing": "I'm willing",
     "donor.request.decline": "Decline",
+    "donor.request.withdraw": "Withdraw",
+    "donor.request.hospital": "{hospital} ({area})",
+    "donor.request.distance": "About {distance} km from your area",
+    "donor.request.urgencyLine": "Urgency: {urgency}",
+    "donor.request.status.willing": "You told the hospital you are willing. They can now see your name, blood group, area and phone number. You can withdraw while the request is open.",
+    "donor.request.status.declined": "You declined this request. You can still change your mind and say you are willing while it is open.",
+    "donor.request.status.withdrawn": "You withdrew your response. You can say you are willing again while the request is open.",
+    "donor.request.privacy": "Your details are shared with the hospital only after you say you are willing.",
+    "donor.request.closed": "This request is no longer open, so it cannot be answered.",
+    "donor.request.saved.willing": "Thank you. The hospital has been told you are willing.",
+    "donor.request.saved.declined": "Your response was saved.",
+    "donor.request.saved.withdrawn": "You withdrew your response. The hospital has been told.",
+    "donor.request.error.closed": "This request is no longer open.",
+    "donor.request.error.notAllowed": "That response is not available now. Please refresh the page.",
+    "donor.request.error.generic": "Something went wrong. Please try again.",
 
     // ---------------------------------------------------------------------
     // D-03 Profile
@@ -134,24 +149,39 @@ export const donor: DictionaryPart = {
     "donor.campaign.back": "Campaigns",
   },
   ur: {
-    "donor.ph.wireframe": "وائرفریم {id}",
-    "donor.ph.sprint1": "سپرنٹ 1 — ماڈیول کا ذمہ دار یہ بناتا ہے",
-    "donor.ph.sprint2": "سپرنٹ 2",
-    "donor.owner.requests": "ماڈیول 3 · عطیہ دہندہ کی مطابقت اور جوابات",
-
-    "donor.ph.d01":
-      "عطیہ دہندہ کا ہوم: دستیابی کا ٹوگل، قریب ترین دو درخواستیں، مہمیں اور پروفائل/تاریخ کے لنک۔",
-    "donor.ph.d02":
-      "ایک درخواست اس کے خلاصے، اہلیت کے نوٹس اور رضامندی/انکار کے بٹنوں کے ساتھ۔",
-
     "donor.home.available": "دستیاب",
-    "donor.home.row102": "O- · انتہائی فوری · ہسپتال X · 2 کلومیٹر",
-    "donor.home.row101": "O- · فوری · ہسپتال Y · 9 کلومیٹر",
+    "donor.home.availabilityHint": "دستیاب عطیہ دہندگان کو فوری درخواستوں کی اطلاع دی جا سکتی ہے۔",
+    "donor.home.availabilityError": "آپ کی دستیابی تبدیل نہیں ہو سکی۔ دوبارہ کوشش کریں۔",
+    "donor.home.requests": "مطابقت رکھنے والی درخواستیں",
+    "donor.home.none": "اس وقت آپ کے قریب کوئی مطابقت رکھنے والی درخواست نہیں ہے۔",
+    "donor.home.row": "{group} · {urgency} · {hospital} · {distance} کلومیٹر",
+    "donor.home.rowFar": "{group} · {urgency} · {hospital}",
+    "donor.home.verified": "ہسپتال تصدیق شدہ",
+    "donor.home.neededBy": "درکار: {when}",
+    "donor.home.answered.willing": "آپ نے رضامندی ظاہر کی",
+    "donor.home.answered.declined": "آپ نے انکار کیا",
+    "donor.home.answered.withdrawn": "آپ نے جواب واپس لے لیا",
 
-    "donor.request.title": "درخواست #{id}",
-    "donor.request.summary": "O- سرخ خلیے · 2 یونٹس · ہسپتال X شام 6 بجے تک",
+    "donor.request.title": "درخواست {number}",
+    "donor.request.summary": "{group} {component} · {units} یونٹس · {hospital} {when} تک",
+    "donor.request.back": "ہوم",
     "donor.request.willing": "میں رضامند ہوں",
     "donor.request.decline": "انکار کریں",
+    "donor.request.withdraw": "واپس لیں",
+    "donor.request.hospital": "{hospital} ({area})",
+    "donor.request.distance": "آپ کے علاقے سے تقریباً {distance} کلومیٹر",
+    "donor.request.urgencyLine": "فوریت: {urgency}",
+    "donor.request.status.willing": "آپ نے ہسپتال کو بتایا ہے کہ آپ رضامند ہیں۔ اب وہ آپ کا نام، بلڈ گروپ، علاقہ اور فون نمبر دیکھ سکتے ہیں۔ درخواست کھلی ہونے تک آپ جواب واپس لے سکتے ہیں۔",
+    "donor.request.status.declined": "آپ نے اس درخواست سے انکار کیا۔ درخواست کھلی ہونے تک آپ رضامندی ظاہر کر سکتے ہیں۔",
+    "donor.request.status.withdrawn": "آپ نے اپنا جواب واپس لے لیا۔ درخواست کھلی ہونے تک آپ دوبارہ رضامندی ظاہر کر سکتے ہیں۔",
+    "donor.request.privacy": "آپ کی تفصیلات رضامندی ظاہر کرنے کے بعد ہی ہسپتال کے ساتھ شیئر کی جاتی ہیں۔",
+    "donor.request.closed": "یہ درخواست اب کھلی نہیں ہے، اس لیے اس کا جواب نہیں دیا جا سکتا۔",
+    "donor.request.saved.willing": "شکریہ۔ ہسپتال کو بتا دیا گیا ہے کہ آپ رضامند ہیں۔",
+    "donor.request.saved.declined": "آپ کا جواب محفوظ ہو گیا۔",
+    "donor.request.saved.withdrawn": "آپ نے جواب واپس لے لیا۔ ہسپتال کو بتا دیا گیا ہے۔",
+    "donor.request.error.closed": "یہ درخواست اب کھلی نہیں ہے۔",
+    "donor.request.error.notAllowed": "یہ جواب اب دستیاب نہیں۔ براہ کرم صفحہ تازہ کریں۔",
+    "donor.request.error.generic": "کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔",
 
     "donor.profile.channels": "اطلاع کے ذرائع",
     "donor.channel.sms": "SMS",

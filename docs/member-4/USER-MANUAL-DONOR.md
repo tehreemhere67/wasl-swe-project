@@ -39,7 +39,22 @@ Leave the box empty and save to turn the reminder off.
 5. If you chose campaign notices, you are told in the bell menu when a drive near you for your blood group is approved,
    and if a drive you marked is cancelled.
 
+## Requests for blood (Home)
+1. **Home** lists requests that match your blood group and are near you, with the hospital, how urgent it is, the
+   distance and a **Verified** mark for verified hospitals. You see them even if you were not sent a message.
+2. Tick or untick **Available** at any time. When it is unticked you are not sent urgent requests, but you can still
+   open requests from the list and answer them.
+3. Press a request. Read the summary and the sentence that **eligibility is decided by qualified medical staff**.
+   You are a *potential match*, not approved to donate.
+4. Press **I'm willing** or **Decline**. After you say you are willing, the hospital sees your name, blood group,
+   area and phone number. Nobody sees them before that.
+5. Changed your mind? Press **Withdraw** while the request is open. If you declined you can still say you are willing
+   while it is open.
+6. A request that is no longer open cannot be answered. You can still open it if you had answered it.
+
 ## Problems
+* "This request is no longer open" – it was fulfilled, cancelled or has expired.
+* The request does not appear – your blood group is not compatible, the hospital is too far, or the request is closed.
 * "Choose a blood group / area" – pick a value from the list.
 * "Keep at least one way of being contacted selected" – tick SMS, WhatsApp or Platform.
 * "The date cannot be in the future" – choose today or an earlier day.

@@ -1,5 +1,6 @@
 import { badRequest, json, readJson, serverError } from "@/lib/api";
 import { recordAudit } from "@/lib/audit";
+import { runMatchingSafely } from "@/lib/matching/data";
 import { createRequest, listOwnRequests, sweepExpiredRequests } from "@/lib/requests/data";
 import { hospitalGuard } from "@/lib/requests/guard";
 import { normalizeFilter, validateRequestInput } from "@/lib/requests/rules";
@@ -63,6 +64,8 @@ export async function POST(request: Request) {
         deliveryDate: validation.values.deliveryDate,
       },
     });
+    // FR-DON-07: Critical and Urgent requests are matched at once (Planned requests are ignored).
+    await runMatchingSafely(created.id);
     return json(
       {
         ok: true,

@@ -64,6 +64,9 @@ export type AuditAction =
   | "request_cancelled"
   | "request_expired"
   | "request_outcome_recorded"
+  // Member 4 Sprint 2: Module 13 donor matching and responses. Additive only.
+  | "donor_response_recorded"
+  | "donor_availability_changed"
   | "access_refused";
 
 export interface AuditEntry {

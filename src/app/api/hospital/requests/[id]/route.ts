@@ -1,5 +1,6 @@
 import { badRequest, json, readJson, serverError } from "@/lib/api";
 import { recordAudit } from "@/lib/audit";
+import { runMatchingSafely } from "@/lib/matching/data";
 import {
   editRequest,
   getOwnRequest,
@@ -73,6 +74,8 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
         entityId: id,
         details: { requestNumber: result.request.requestNumber, changes: result.changes },
       });
+      // An edit (for example Planned -> Urgent) can make a request matchable; already-notified donors are never told twice.
+      await runMatchingSafely(id);
     }
     return json({
       ok: true,

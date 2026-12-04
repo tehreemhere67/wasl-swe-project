@@ -150,7 +150,7 @@ Every implemented route area was loaded in a real browser as each seeded account
 access is refused (a hospital opening `/bank/inventory` is redirected home, a donor opening
 `/hospital` is redirected to `/donor`), a Pending organisation is held on `/status`, and the Urdu
 switch sets `<html lang="ur" dir="rtl">` on the whole app. The remaining placeholder
-screens are the Sprint 2 ones not yet built (B-06, D-01, D-02).
+screens are the Sprint 2 ones not yet built (B-06).
 
 ## Tests
 
@@ -167,7 +167,7 @@ pnpm build         # production build
 
 **Evidence per member:** Member 1 — [TEST-RESULTS](tests/member-1/TEST-RESULTS.md), [MANUAL-TEST-CASES](tests/member-1/MANUAL-TEST-CASES.md), `tests/member-1/results/`; Member 2 — [TEST-RESULTS](tests/member-2/TEST-RESULTS.md), [MANUAL-TEST-CASES](tests/member-2/MANUAL-TEST-CASES.md); Member 3 — [TEST-RESULTS](tests/member-3/TEST-RESULTS.md); Member 4 — [TEST-RESULTS](tests/member-4/TEST-RESULTS.md); Member 5 — [TEST-RESULTS](tests/member-5/TEST-RESULTS.md).
 
-**Suite total: 474/474 passing** — Member 1: 157, Member 2: 70 (Sprint 1 + five Sprint 2 files), Members 3–5: 222 (Member 5 has 66 new Module 10 tests), plus Module 14's 25. Member 1 also has 29/29 API lifecycle checks, Member 3 38/38 inventory checks, Member 4 109/109 campaign checks and Member 5 34/34 search checks and 131/131 hospital request checks (all `scripts/verify-*.mjs`).
+**Suite total: 542/542 passing** — Member 1: 157, Member 2: 70 (Sprint 1 + five Sprint 2 files), Members 3–5: 290 (Member 5 has 66 new Module 10 tests, Member 4 has 68 new Module 13 tests), plus Module 14's 25. Member 1 also has 29/29 API lifecycle checks, Member 3 38/38 inventory checks, Member 4 109/109 campaign checks and 82/82 donor matching checks and Member 5 34/34 search checks and 131/131 hospital request checks (all `scripts/verify-*.mjs`).
 
 | File (under `tests/member-1/unit/`) | Covers |
 | --- | --- |
@@ -292,11 +292,21 @@ organizer detail/edit page. Edits to an approved campaign go back to the adminis
 the approved version. Docs: [`docs/member-4/`](docs/member-4/IMPLEMENTATION-NOTES.md) ·
 tests: [`tests/member-4/`](tests/member-4/MANUAL-TEST-CASES.md) · live check: `node scripts/verify-campaigns.mjs`.
 
+**Member 4 — Module 13 (donor matching and request responses) is implemented:**
+D-01 `/donor` (the "Available" checkbox that works at once, the matching requests with group, urgency, hospital,
+distance and the hospital's Verified mark, Campaigns button, Profile / History links) and D-02
+`/donor/requests/[id]` ("I'm willing", "Decline", "Withdraw", the eligibility sentence). Critical and Urgent
+requests are matched when they are created or their urgency changes: compatible, Available donors within 30 km
+(Critical) or 15 km (Urgent), ranked 60% proximity + 40% time since last donation. The hospital sees only a count
+of donors notified; a donor's name and phone reach the hospital only after Willing. Escalation: Urgent notifies the
+next 50 after 2 hours, Critical widens the distance by 10 km after 30 minutes (run when pages load; there is no
+background scheduler). Docs: [`docs/member-4/MODULE-13-DONOR-MATCHING.md`](docs/member-4/MODULE-13-DONOR-MATCHING.md) ·
+tests: [`tests/member-4/`](tests/member-4/SPRINT-2-TEST-RESULTS.md) · live check: `node scripts/verify-matching.mjs`.
+
 **User Manual (all roles, Sprint 1):** [`docs/USER-MANUAL.md`](docs/USER-MANUAL.md).
 
-**Remaining placeholders (reserved for Sprint 2):** B-06 (blood-bank offers for requests) and D-01/D-02
-(donor request matching and response). H-03…H-07, A-01, A-05, A-06, A-07 and A-08 are delivered. H-05's
-bank-offer and donor-response lists fill in once Modules 12 and 13 add their tables. Every other Sprint 1
+**Remaining placeholders (reserved for Sprint 2):** B-06 (blood-bank offers for requests). H-03…H-07, A-01, A-05, A-06, A-07 and A-08 are delivered. H-05's
+bank-offer list fills in once Module 12 adds its table; the donor-response list is live (Module 13). Every other Sprint 1
 screen is live. See [`docs/WIREFRAMES.md`](docs/WIREFRAMES.md) for the exact status of every wireframe
 screen and [`docs/TRACEABILITY.md`](docs/TRACEABILITY.md) for the requirement-by-requirement status.
 Sprint work breakdown and ownership: [`docs/SPRINT-BACKLOG.md`](docs/SPRINT-BACKLOG.md).
