@@ -145,8 +145,8 @@ screens follow the wireframes. The full set is in `docs/screenshots/`.
 | 27 | **H-05** Request detail | ![H-05](docs/screenshots/27-H-05-request-detail.png) |
 | 28 | **H-06** Edit request | ![H-06](docs/screenshots/28-H-06-edit-request.png) |
 | 29 | **H-07** My requests | ![H-07](docs/screenshots/29-H-07-my-requests.png) |
-| 30 | **D-01** Donor home (matching requests) | ![D-01](docs/screenshots/30-D-01-donor-home.png) |
-| 31 | **D-02** Request detail and respond | ![D-02](docs/screenshots/31-D-02-request-respond.png) |
+| 30 | **D-01** Donor home (matching requests) | ![D-01](docs/screenshots/d01-donor-home.png) |
+| 31 | **D-02** Request detail and respond | ![D-02](docs/screenshots/d02-request-respond.png) |
 
 Every implemented route area was loaded in a real browser as each seeded account; cross-role
 access is refused (a hospital opening `/bank/inventory` is redirected home, a donor opening
