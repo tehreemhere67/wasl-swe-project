@@ -511,6 +511,136 @@ async function ensureMember2Demo(db: Awaited<ReturnType<typeof connect>>): Promi
   console.log("  + demo flags for the administrator queue");
 }
 
+/**
+ * Member 5, Sprint 2 (Module 10.12): demo blood requests for hospital@demo.wasl, one in each status, so
+ * H-01, H-04, H-05, H-06 and H-07 and the administrator request report (A-07) show real data straight away.
+ * Idempotent: nothing is added once the demo hospital has any request. Dates are relative to the moment
+ * the seed runs, so a `pnpm db:reset` followed by `pnpm db:seed` always gives fresh, still-open requests.
+ * Donor responses and bank offers belong to Modules 13 and 12 and are not seeded here.
+ */
+async function ensureMember5Demo(db: Awaited<ReturnType<typeof connect>>): Promise<void> {
+  const org = await db.query<{ id: string }>(
+    "SELECT id FROM organizations WHERE lower(official_email) = 'hospital@demo.wasl' LIMIT 1",
+  );
+  const hospitalId = org.rows[0]?.id;
+  if (!hospitalId) return;
+  const existing = await db.query("SELECT 1 FROM requests WHERE hospital_organization_id = $1 LIMIT 1", [hospitalId]);
+  if (existing.rows.length > 0) return;
+
+  const user = await db.query<{ id: string }>("SELECT id FROM users WHERE organization_id = $1 LIMIT 1", [hospitalId]);
+  const userId = user.rows[0]?.id ?? null;
+  const bank = await db.query<{ id: string }>(
+    "SELECT id FROM organizations WHERE lower(official_email) = 'bank@demo.wasl' LIMIT 1",
+  );
+  const bankId = bank.rows[0]?.id ?? null;
+
+  const hour = 60 * 60 * 1000;
+  const day = 24 * hour;
+  const now = Date.now();
+  const pktDay = (offsetMs: number) => new Date(now + offsetMs + 5 * hour).toISOString().slice(0, 10);
+  const year = Number(pktDay(0).slice(0, 4));
+
+  type Spec = {
+    group: string;
+    component: string;
+    units: number;
+    received: number;
+    urgency: "Critical" | "Urgent" | "Planned";
+    status: "open" | "partially_fulfilled" | "fulfilled" | "cancelled" | "expired";
+    createdAgo: number;
+    neededIn: number;
+    deliveryIn: number;
+    person: string;
+    phone: string;
+    bank: boolean;
+    reason?: string;
+  };
+  const specs: Spec[] = [
+    // The request drawn on the wireframes: O- red blood cells, Critical, with the collection bank chosen.
+    { group: "O-", component: "Red blood cells", units: 4, received: 0, urgency: "Critical", status: "open", createdAgo: 2 * hour, neededIn: 2 * day, deliveryIn: 1 * day, person: "Dr Ayesha Khan", phone: "+923001234567", bank: true },
+    { group: "O-", component: "Red blood cells", units: 3, received: 1, urgency: "Urgent", status: "partially_fulfilled", createdAgo: 1 * day, neededIn: 3 * day, deliveryIn: 2 * day, person: "Dr Ayesha Khan", phone: "+923001234567", bank: true },
+    { group: "A+", component: "Platelets", units: 2, received: 0, urgency: "Planned", status: "open", createdAgo: 3 * hour, neededIn: 14 * day, deliveryIn: 10 * day, person: "Nurse Sana Malik", phone: "+923211112223", bank: false },
+    { group: "B+", component: "Whole blood", units: 2, received: 2, urgency: "Urgent", status: "fulfilled", createdAgo: 5 * day, neededIn: 1 * day, deliveryIn: 0, person: "Dr Ayesha Khan", phone: "+923001234567", bank: true },
+    { group: "AB-", component: "Plasma", units: 1, received: 0, urgency: "Planned", status: "cancelled", createdAgo: 4 * day, neededIn: 6 * day, deliveryIn: 5 * day, person: "Nurse Sana Malik", phone: "+923211112223", bank: false, reason: "Blood received from another source" },
+    { group: "O+", component: "Red blood cells", units: 2, received: 0, urgency: "Urgent", status: "expired", createdAgo: 3 * day, neededIn: -1 * day, deliveryIn: -1 * day, person: "Dr Ayesha Khan", phone: "+923001234567", bank: false },
+  ];
+
+  let n = 0;
+  for (const spec of specs) {
+    n += 1;
+    const number = `REQ-${year}-${String(n).padStart(4, "0")}`;
+    const created = new Date(now - spec.createdAgo).toISOString();
+    const needed = new Date(now + spec.neededIn).toISOString();
+    const closedAt = new Date(now - Math.floor(spec.createdAgo / 2)).toISOString();
+    const inserted = await db.query<{ id: string }>(
+      `INSERT INTO requests
+         (request_number, hospital_organization_id, created_by, blood_group, component, units, units_received,
+          urgency, status, needed_by, delivery_date, contact_person, contact_phone, collection_bank_id,
+          created_at, updated_at, fulfilled_at, cancelled_at, cancel_reason, expired_at)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10::timestamptz, $11::date, $12, $13, $14,
+               $15::timestamptz, $15::timestamptz,
+               CASE WHEN $9 = 'fulfilled' THEN $16::timestamptz END,
+               CASE WHEN $9 = 'cancelled' THEN $16::timestamptz END,
+               $17,
+               CASE WHEN $9 = 'expired' THEN $10::timestamptz END)
+       RETURNING id`,
+      [
+        number,
+        hospitalId,
+        userId,
+        spec.group,
+        spec.component,
+        spec.units,
+        spec.received,
+        spec.urgency,
+        spec.status,
+        needed,
+        pktDay(spec.deliveryIn),
+        spec.person,
+        spec.phone,
+        spec.bank ? bankId : null,
+        created,
+        closedAt,
+        spec.reason ?? null,
+      ],
+    );
+    const id = inserted.rows[0].id;
+    await db.query(
+      `INSERT INTO request_history (request_id, event, from_status, to_status, details, actor_user_id, created_at)
+       VALUES ($1, 'created', NULL, 'open', $2::jsonb, $3, $4::timestamptz)`,
+      [id, JSON.stringify({ bloodGroup: spec.group, component: spec.component, units: spec.units, urgency: spec.urgency }), userId, created],
+    );
+    if (spec.status !== "open") {
+      const details =
+        spec.status === "partially_fulfilled"
+          ? { unitsReceived: spec.received, units: spec.units }
+          : spec.status === "fulfilled"
+            ? { units: spec.units }
+            : spec.status === "expired"
+              ? { automatic: true }
+              : {};
+      await db.query(
+        `INSERT INTO request_history (request_id, event, from_status, to_status, reason, details, actor_user_id, created_at)
+         VALUES ($1, 'status_changed', 'open', $2, $3, $4::jsonb, $5, $6::timestamptz)`,
+        [
+          id,
+          spec.status,
+          spec.status === "cancelled" ? spec.reason ?? null : spec.status === "expired" ? "needed_by_passed" : null,
+          JSON.stringify(details),
+          spec.status === "expired" ? null : userId,
+          closedAt,
+        ],
+      );
+    }
+  }
+  await db.query(
+    `INSERT INTO request_counters (year, last_value) VALUES ($1, $2)
+     ON CONFLICT (year) DO UPDATE SET last_value = GREATEST(request_counters.last_value, EXCLUDED.last_value)`,
+    [year, n],
+  );
+  console.log(`  + ${n} demo blood requests (open, partially fulfilled, fulfilled, cancelled, expired)`);
+}
+
 async function main() {
   const db = await connect();
   try {
@@ -528,6 +658,7 @@ async function main() {
     await ensureDonor(db, passwordHash);
     await ensureMember4Demo(db); //Member 4 Sprint 1: D-04..D-06, O-02, O-03
     await ensureMember2Demo(db); //Member 2 Sprint 2: A-01 dashboard batches and A-05 demo flags
+    await ensureMember5Demo(db); //Member 5 Sprint 2: H-01, H-04..H-07 demo blood requests
     await adminQueueNotification(db);
 
     console.log("");

@@ -183,9 +183,40 @@ export async function resolveFlag(input: {
       );
       organizationId = flag.entity_id;
     } else {
-      // Module 10 owns the request lifecycle; hiding a request is wired when its
-      // cancel transition lands.
-      return { ok: false, code: "request_module_unavailable" };
+      // Member 5, Module 10: hiding a request cancels it (status, time, reason) and records the change in
+      // the request's own history, exactly like a cancellation by the hospital. The table check uses the
+      // transaction's own connection, so it stays safe on a database that has not applied 011 yet.
+      const exists = await tx.query<{ exists: boolean }>(
+        `SELECT EXISTS (
+           SELECT 1 FROM information_schema.tables
+            WHERE table_schema = 'public' AND table_name = 'requests'
+         ) AS exists`,
+      );
+      if (!exists.rows[0]?.exists) return { ok: false, code: "request_module_unavailable" };
+
+      const current = await tx.query<{ status: string }>(
+        "SELECT status FROM requests WHERE id::text = $1 FOR UPDATE",
+        [flag.entity_id],
+      );
+      const fromStatus = current.rows[0]?.status;
+      const updated = await tx.query<{ id: string; hospital_organization_id: string }>(
+        `UPDATE requests
+            SET status = 'cancelled',
+                cancelled_at = now(),
+                cancel_reason = $2,
+                updated_at = now()
+          WHERE id::text = $1
+            AND status IN ('open', 'partially_fulfilled')
+          RETURNING id, hospital_organization_id`,
+        [flag.entity_id, input.reason],
+      );
+      if (updated.rows.length === 0) return { ok: false, code: "not_hideable" };
+      await tx.query(
+        `INSERT INTO request_history (request_id, event, from_status, to_status, reason, details, actor_user_id)
+         VALUES ($1, 'status_changed', $2, 'cancelled', $3, '{"hiddenByAdministrator": true}'::jsonb, $4)`,
+        [updated.rows[0].id, fromStatus, input.reason, input.adminUserId],
+      );
+      organizationId = updated.rows[0].hospital_organization_id;
     }
 
     // Hide every open flag on the same content, not only the one being reviewed.

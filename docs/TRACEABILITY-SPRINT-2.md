@@ -1,11 +1,12 @@
 # Wasl — Sprint 2 traceability (in progress)
 
-Maps the Sprint 2 requirements worked on so far (Modules 14, 15, 16 and 17) to implementation,
+Maps the Sprint 2 requirements worked on so far (Modules 10, 14, 15, 16 and 17) to implementation,
 documentation and evidence. Sprint 1 traceability remains in [`TRACEABILITY.md`](TRACEABILITY.md).
 
 **Status:** Module 14 foundation implemented; Module 17 documentation updated, implementation pending
-cards 17.3–17.6; **Modules 15 and 16 delivered by Member 2** (request report and request hiding
-guarded until Module 10's request table exists). Last verified: 2 December 2026.
+cards 17.3–17.6 (the delivery-date field itself is built into Module 10, see below); **Modules 15 and 16
+delivered by Member 2**; **Module 10 delivered by Member 5** (the request table, so the A-07 request
+report and request hiding are now active). Last verified: 4 December 2026.
 
 ## Module 14 — request-related notification workflows (Member 1)
 
@@ -27,9 +28,9 @@ Module 14 integration contract: [`member-1/MODULE-14-NOTIFICATIONS.md`](member-1
 
 | Requirement | Change | Documentation | Test / code status |
 | --- | --- | --- | --- |
-| **FR-REQ-10** (new) | Delivery date required on a request; date-only; today or later; not after needed-by; editable while Open/Partially Fulfilled; shown on H-04/H-05 and to banks/donors; informational only | **SRS v1.2** (`docs/source/Wasl-SRS-v1.2.pdf`), change log in [`SRS-AMENDMENTS.md`](SRS-AMENDMENTS.md) | Pending cards 17.3–17.6 |
-| FR-REQ-01 | Field list + validation amended | SRS v1.2 §3.1 | Pending 17.3/17.6 |
-| FR-REQ-08 | Delivery date editable with other fields | SRS v1.2 §3.2 | Pending 17.3/17.4/17.6 |
+| **FR-REQ-10** (new) | Delivery date required on a request; date-only; today or later; not after needed-by; editable while Open/Partially Fulfilled; shown on H-04/H-05 and to banks/donors; informational only | **SRS v1.2** (`docs/source/Wasl-SRS-v1.2.pdf`), change log in [`SRS-AMENDMENTS.md`](SRS-AMENDMENTS.md) | Field implemented inside Module 10 (migration `011`, `rules.ts`, H-03/H-04/H-05/H-06, tests); Member 1's cards 17.3–17.6 build on it |
+| FR-REQ-01 | Field list + validation amended | SRS v1.2 §3.1 | Implemented in `validateRequestInput`; unit tests + live checks |
+| FR-REQ-08 | Delivery date editable with other fields | SRS v1.2 §3.2 | Implemented in `validateEditInput`; unchanged dates are not re-checked |
 | FR-NOT-08 | Request notifications include delivery date | SRS v1.2 §3.3; Module 14 templates already accept `deliveryDate` | Template support implemented; end-to-end pending Module 10 |
 | UC-04 | Main flow step 1 includes delivery date | SRS v1.2 §3.4 | Documented |
 | DR-01 | Delivery-date integrity rule | SRS v1.2 §3.5 | Pending 17.3/17.6 |
@@ -50,10 +51,10 @@ Module 14 integration contract: [`member-1/MODULE-14-NOTIFICATIONS.md`](member-1
 
 | Requirement | Implementation | Tests / evidence | Status |
 | --- | --- | --- | --- |
-| **FR-ADM-04** — users flag content; administrator flag queue | `flags` table (`010_admin_oversight`), `POST /api/flags`, `/admin/flags`; one open flag per reporter/item | `tests/member-2/flags.test.ts`; live create/duplicate/dismiss checks | Implemented for campaign/organization; request target guarded until Module 10 |
-| **FR-ADM-03** — cancel/hide content with reason, notify organization | `POST /api/admin/flags/resolve`: campaign → cancelled, organization → suspended + verification history; bilingual notification | live dismiss; hide validation; code review | Partial — request hiding waits for Module 10's cancel transition |
+| **FR-ADM-04** — users flag content; administrator flag queue | `flags` table (`010_admin_oversight`), `POST /api/flags`, `/admin/flags`; one open flag per reporter/item | `tests/member-2/flags.test.ts`; live create/duplicate/dismiss checks | Implemented for requests, campaigns and organizations |
+| **FR-ADM-03** — cancel/hide content with reason, notify organization | `POST /api/admin/flags/resolve`: campaign → cancelled, organization → suspended + verification history; bilingual notification | live dismiss; hide validation; code review | Implemented — hiding a request cancels it and notifies the hospital (`notifyRequestHidden`) |
 | **FR-ADM-05** — audit log viewable by administrators | `/admin/audit`, `listAuditEntries` (action/role/text/PKT date filters, paging), translated actions | `tests/member-2/audit.test.ts`; live filters and audit rows | Implemented |
-| **FR-ADM-07** — request report by date range | `loadRequestReport` behind `relationExists("requests")`; A-07 Requests tab | guarded live state 200; SQL prepared for the agreed request schema | Implemented but inactive until Module 10 |
+| **FR-ADM-07** — request report by date range | `loadRequestReport` behind `relationExists("requests")`; A-07 Requests tab | guarded live state 200; SQL prepared for the agreed request schema | Implemented and active (reads `requests`, migration `011`) |
 | **FR-ADM-08** — donation activity report, aggregate only | `loadDonationReport`: donors/by group, donations, campaign interest, campaigns by status; responses guarded | live donation tab 200; no donor PII selected | Implemented; responses wait for Module 13 |
 | **FR-ADM-09** — pending registrations/campaigns/flags with waiting time | `loadOversight` + three **Waiting for you** cards on A-01 | live `/admin` 200 with counts and oldest wait | Implemented |
 | **FR-ADM-10 / NFR-MAIN-01** — administrator-maintained values without code change | `/admin/settings` + `POST /api/admin/settings`, four settings rows in one transaction, `settings_updated` audit | `tests/member-2/settings.test.ts`; live valid 200 / invalid 400 | Implemented |
@@ -70,3 +71,21 @@ Member 2 implementation notes: [`member-2/MODULE-15-16-ADMIN.md`](member-2/MODUL
 | Production build | compiled successfully; 59 pages; A-01/A-05/A-06/A-07/A-08 routes present |
 | Migration | `010_admin_oversight` applied; `flags` and `settings.compatibility` present |
 | Live checks | admin pages 200; bank drill-down 200; settings save 200; flag create/dismiss 200; invalid/duplicate/non-admin/request-guard statuses correct |
+
+## Module 10 — hospital blood requests (Member 5)
+
+| Requirement | Implementation | Tests / evidence | Status |
+| --- | --- | --- | --- |
+| **FR-REQ-01** — create a request (group, component, units, urgency, needed-by, contact) | H-03 `/hospital/requests/new`; `validateRequestInput`; `POST /api/hospital/requests` | `tests/member-5/unit/request-rules.test.ts`; `scripts/verify-requests.mjs` §2 | Implemented |
+| **FR-REQ-02** — request number `REQ-YYYY-NNNN`, status Open | `request_counters` (per Karachi year), `createRequest` | unit (`formatRequestNumber`); live "numbers increase by one" | Implemented |
+| **FR-REQ-03** — statuses and transitions (A-14), cancel with reason | `canTransition`, `markPartial`, `markFulfilled`, `cancelRequest`; `POST .../status` | unit (transitions, partial units, reason); live §5 | Implemented |
+| **FR-REQ-04** — auto-expiry at needed-by | `sweepExpiredRequests` (hospital layout, list API, H-07), history + closure notice | unit (`isDueForExpiry`); seed has an expired request | Implemented |
+| **FR-REQ-05 / 06** — matching banks and potential donors on H-04 | `findMatchingBanks` (reuses Module 5 search), `countNotifiedDonors`; Module 14 `notifyBanksOfNewRequest` | live H-04 page; empty-state when Module 13 tables are absent | Implemented (donor count activates with Module 13) |
+| **FR-REQ-07** — banks see only active requests | `isVisibleToBanks` | unit | Implemented (rule); bank screens are Module 11 |
+| **FR-REQ-08** — edit quantity, urgency, needed-by, delivery date | H-06; `validateEditInput`, `editRequest`, `PATCH /api/hospital/requests/[id]`; responders notified via `notifyRequestChanged` | unit (edit rules); live §4 | Implemented |
+| **FR-REQ-09** — My requests: active vs history, filter pills | H-07 `/hospital/requests`; `splitRequests`, `normalizeFilter` | unit (lists); live filter checks | Implemented |
+| **FR-REQ-10** — delivery date | see Module 17 table; `checkDeliveryDate` | unit (today / yesterday / after needed-by / equal / Karachi midnight) | Implemented |
+| **FR-DON-13** — donor contact only for Willing donors | `visibleDonorContact`; H-05 donors card | unit | Implemented (rows appear with Module 13) |
+| **FR-ADM-03/04/07 integration** | `resolveFlag` request branch, `notifyRequestHidden`, `FlagButton` on H-05, A-07 request tab | `scripts/verify-requests.mjs` §7 | Implemented |
+
+Full contract and screen-by-screen notes: [`member-5/MODULE-10-HOSPITAL-REQUESTS.md`](member-5/MODULE-10-HOSPITAL-REQUESTS.md).

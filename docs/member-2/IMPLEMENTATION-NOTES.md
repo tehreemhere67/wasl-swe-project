@@ -12,7 +12,7 @@ A-07 `/admin/reports`, A-08 `/admin/settings`, and the oversight block on `/admi
 `POST /api/admin/campaigns/decision` · `POST /api/flags` · `POST /api/admin/flags/resolve` ·
 `POST /api/admin/settings`
 **Requirements touched:** FR-VER-02, FR-VER-04, FR-VER-05, FR-VER-06 · FR-ADM-01, FR-ADM-02,
-FR-ADM-03 (partial), FR-ADM-04 (partial), FR-ADM-05, FR-ADM-06, FR-ADM-07 (guarded),
+FR-ADM-03, FR-ADM-04, FR-ADM-05, FR-ADM-06, FR-ADM-07,
 FR-ADM-08, FR-ADM-09, FR-ADM-10 · FR-CAM-02 · DR-04 · NFR-SEC-04, NFR-SEC-05 ·
 NFR-LOC-01, NFR-LOC-03
 **Tests and evidence:** [`tests/member-2/`](../../tests/member-2/README.md) — Sprint 1's 32 unit
@@ -22,9 +22,9 @@ for A-01/A-05/A-06/A-07/A-08 when captured).
 Member 2's work is the administrator's whole area. Organization registration (2.1/2.2), the
 verification lifecycle baseline and the applicant status screen are Member 1's; Member 2 extended the
 verification queue (A-02), built A-03/A-04 in Sprint 1, and delivered the consolidated inventory,
-flags, audit viewer, reports, settings and oversight in Sprint 2. Request-dependent parts (the
-request report and request flags) are implemented behind a guard until Member 5's Module 10 request
-table is merged.
+flags, audit viewer, reports, settings and oversight in Sprint 2. The request-dependent parts (the
+request report and request flags) were written behind a guard and are **active since Member 5's Module 10**
+request table was merged.
 
 ## 1. Where the code lives
 
@@ -67,9 +67,9 @@ so plain `node` can unit-test it.
 * **Member 3 (inventory):** A-01 reads Member 3's `inventory_batches` and `inventory_reservations`
   tables, and uses the same "approved, unexpired, minus active holds" rule as B-02. No inventory
   write route is added for the administrator (Module 8.5).
-* **Member 5 (requests, Module 10):** the request report and request flags are implemented behind a
-  `relationExists("requests")` guard. They activate when the request table and its statuses land;
-  Member 2 does not create that schema.
+* **Member 5 (requests, Module 10):** the request report and request flags were implemented behind a
+  `relationExists("requests")` guard and **are now active**: Member 5 created the request table
+  (`011_hospital_requests`); Member 2 never created that schema.
 * **Who depends on Member 2:** Member 4's approval effects hang off
   `/api/admin/campaigns/decision`; A-05's `FlagButton` is placed on the donor campaign detail page.
   A-08's `settings.matching` / `compatibility` are the contract Member 4 reads for matching.
@@ -246,7 +246,7 @@ and [`tests/member-2/SPRINT-2-RESULTS.md`](../../tests/member-2/SPRINT-2-RESULTS
 
 ### 12.2 A-05 flags and content hiding (16.3)
 
-* Any signed-in user can report a **campaign**, an **organization** or (after Module 10) a
+* Any signed-in user can report a **campaign**, an **organization** or a
   **request** through `POST /api/flags`; the label is stored on the flag, so the queue does not join
   another module's table.
 * One open report per user per item is enforced by a partial unique index; duplicate reports return
@@ -254,10 +254,10 @@ and [`tests/member-2/SPRINT-2-RESULTS.md`](../../tests/member-2/SPRINT-2-RESULTS
 * The admin queue shows the item, type, reason, reporter and age. **Hide/cancel** requires a reason:
   a campaign is cancelled, an organization is suspended (with a `verification_history` row), the
   affected organization is notified, and every open flag on that content is closed. **Dismiss**
-  closes only the report. Request hiding is guarded until Module 10's cancel transition exists.
+  closes only the report. Hiding a request cancels it (Module 10): `cancelled_at`, `cancel_reason`, a history row, and the hospital is notified by `notifyRequestHidden`.
 * Audit: `flag_created`, `flag_resolved` + `content_hidden`, or `flag_dismissed`.
 * The report control (`FlagButton`) is placed on the donor campaign detail page for the campaign and
-  its organizer; H-05 can call the same component for a request after Module 10.
+  its organizer; H-05 uses the same component for a request (done in Module 10).
 
 ### 12.3 A-06 audit viewer (16.4)
 
@@ -270,8 +270,7 @@ role, translated action, details and IP. Actions are translated through
 
 `/admin/reports` has a PKT date range (default last 30 days) and three tabs:
 
-* **Requests** — guarded by `relationExists("requests")`; until Module 10 the tab shows a clear
-  "available when the hospital request module is merged" state. Once present it reports created,
+* **Requests** — reads the Module 10 `requests` table (still guarded by `relationExists("requests")`). It reports created,
   fulfilled, average hours to fulfil, by status/urgency/hospital.
 * **Donation activity** — registered donors total/by group (excluding deleted accounts), donations in
   range, campaigns by status and campaign interest. Donor responses (Module 13) are shown when the
@@ -305,8 +304,7 @@ writes `settings_updated`.
 
 ### 12.7 Known limits
 
-* Request report and request flags are **implemented but inactive** until Module 10 is merged; the
-  request table is never created by Member 2.
+* Request report and request flags are **active** (Module 10 merged); the request table is owned by Member 5.
 * Donor-response figures in the donation report wait for Module 13.
 * The compatibility matrix is stored and validated; Member 4's matching must read it for the values
   to affect matching.
@@ -337,8 +335,7 @@ Then:
 5. `/admin/flags` — open the seeded reports, dismiss one and hide another; check the organizer
    notification.
 6. `/admin/audit` — filter the new flag/settings actions; check PKT times and paging.
-7. `/admin/reports` — change the date range and switch all tabs; the request tab shows the Module 10
-   guard message.
+7. `/admin/reports` — change the date range and switch all tabs; the request tab shows the real request counts.
 8. `/admin/settings` — change a value, save; confirm the audit row and the A-01 thresholds.
 9. Switch to اردو and repeat one check on each screen; the layout must mirror.
 

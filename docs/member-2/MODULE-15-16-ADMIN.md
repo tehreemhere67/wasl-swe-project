@@ -1,7 +1,7 @@
 # Member 2 — Modules 15 and 16: consolidated inventory, reports and oversight (Sprint 2)
 
-**Status:** delivered. The request report and request flag target are implemented behind a guard and
-activate when Member 5's Module 10 request table is merged.
+**Status:** delivered. The request report and request flag target became active when Member 5's Module 10
+request table (migration `011_hospital_requests`) was merged.
 **Screens:** A-01 `/admin`, `/admin/banks/[id]`, A-05 `/admin/flags`, A-06 `/admin/audit`,
 A-07 `/admin/reports`, A-08 `/admin/settings`, oversight block on `/admin`.
 **Migration:** `010_admin_oversight` (`flags`, `settings.compatibility`).
@@ -19,7 +19,7 @@ A-07 `/admin/reports`, A-08 `/admin/settings`, oversight block on `/admin`.
 | 15.3 Bank drill-down | `/admin/banks/[id]`, read-only, linked from every aggregate row and the bank table |
 | 15.4 Expiring and low-stock indicators | warning windows from `settings.monitoring`; threshold badge |
 | 15.5 Demo data and integration checks | `ensureMember2Demo` seeds both verified banks with mixed stock |
-| 16.1 Request report (A-07) | implemented behind `relationExists("requests")`; guarded empty state until Module 10 |
+| 16.1 Request report (A-07) | active; reads the Module 10 `requests` table (the `relationExists` guard stays as a safety net) |
 | 16.2 Donation activity report | donors, donations, campaign interest and campaign status; responses guarded |
 | 16.3 Flags and content hiding | `flags` table, `POST /api/flags`, admin queue, hide/dismiss, notifications |
 | 16.4 Audit log viewer | `/admin/audit` with action/role/text/date filters and paging |

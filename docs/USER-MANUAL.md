@@ -161,9 +161,22 @@ Demo login: `hospital@demo.wasl` / `WaslDemo#2026`. Full details: `docs/member-5
 and press **Search**. Each blood bank with matching blood shows its name with a Verified mark, the units available,
 the earliest expiry, area, phone (tap to call), email and when its stock was last updated. Blood on hold, expired or
 still awaiting testing is never counted. **Always confirm availability directly with the blood bank.** If nothing
-matches, a message offers to create a blood request (the request screens arrive in Sprint 2).
+matches, a message offers to create a blood request.
 
 ![H-02 — hospital blood availability search](screenshots/16-H-02-hospital-search.png)
+
+**Blood requests (Sprint 2)** — full guide: `docs/member-5/USER-MANUAL-HOSPITAL-REQUESTS.md`.
+
+* **Make a request (H-03):** blood group, component, units, urgency (Critical / Urgent / Planned), needed-by,
+  **delivery date** (today or later, not after the needed-by day), contact person and mobile, optional collection
+  bank. Never enter patient names. Press **Submit request**.
+* **Confirmation (H-04):** the request number (REQ-YYYY-NNNN), summary and matching blood banks.
+* **Request detail (H-05):** offers, willing donors with outcome buttons, **Mark partially fulfilled**,
+  **Mark fulfilled**, **Cancel request**, status history and **Report**.
+* **Edit or cancel (H-06):** change units, urgency, needed-by or delivery date on an active request; cancelling needs
+  a reason.
+* **My requests (H-07):** Active and History sections with status filters. A request expires by itself at its
+  needed-by time.
 
 ## 8. Blood bank
 

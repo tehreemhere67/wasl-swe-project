@@ -140,9 +140,8 @@ screens work at phone width (360 px) without horizontal scrolling.
 | **Reports** | A-07 | Request, donation-activity and inventory aggregates |
 | **Settings + areas** | A-08 | Matching, monitoring, compatibility and Karachi area values |
 
-The request report and request flags depend on the hospital request module (Module 10); until that
-module is merged those two tabs show a clear "available when the request module is merged" state
-rather than an error.
+The request report and request flags use the hospital request module (Module 10). Hiding a flagged
+request cancels it and tells the hospital.
 
 ---
 
@@ -183,7 +182,7 @@ rather than an error.
 
 * Choose **From** and **To** (Karachi dates) and press **Apply**; the default is the last 30 days.
 * **Requests** — requests created, fulfilled, average hours to fulfil, and counts by status, urgency
-  and hospital (available after Module 10).
+  and hospital (from the hospital request module).
 * **Donation activity** — registered donors (total and by blood group), recorded donations, campaign
   interest, campaigns by status, and donor responses once the matching module is merged.
 * **Inventory** — batches, units, expiring units, low-stock rows and batches by status.
@@ -217,7 +216,7 @@ Change values without a software update. **Save settings** writes all sections t
 | A deactivated user says they cannot log in. | Expected. Press **Reactivate** on their row; they can log in again. |
 | A document link says forbidden. | Only the administrator and the organization that uploaded the document may open it. |
 | Searching `0300` returns many accounts. | Phone search is a *contains* search; all demo numbers begin `0300`. Type more digits or the full number. |
-| The request report or a request flag is unavailable. | The hospital request module (Module 10) is not merged yet; campaign and organization targets work now. |
+| The request report or a request flag is unavailable. | Make sure the database is migrated (`pnpm db:migrate`) so the request table exists. |
 | A settings save is refused. | One of the values is outside its range, an area name is duplicated, or the weights do not add up to 1.00; the field names are shown. |
 
 ---

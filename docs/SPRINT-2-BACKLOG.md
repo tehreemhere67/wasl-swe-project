@@ -154,15 +154,16 @@ One card per numbered sub-item of the modules a member owns, plus **one tests ca
 | Member | To Do | In Progress | Done | Total |
 | --- | ---: | ---: | ---: | ---: |
 | Member 1 | 14 | 0 | 0 | 14 |
-| Member 2 | 2 | 0 | 12 | 14 |
+| Member 2 | 0 | 0 | 14 | 14 |
 | Member 3 | 14 | 0 | 0 | 14 |
 | Member 4 | 14 | 0 | 0 | 14 |
-| Member 5 | 14 | 0 | 0 | 14 |
+| Member 5 | 0 | 0 | 14 | 14 |
 | All members | 1 | 0 | 0 | 1 |
-| **Total** | **59** | **0** | **12** | **71** |
+| **Total** | **43** | **0** | **28** | **71** |
 
-> Member 2 progress was updated on 2 December 2026: 12 cards done, 2 blocked on Module 10's request
-> table (16.1 and the request half of 16.3). The other rows still show the original plan.
+> Progress updated on 4 December 2026: Member 2 is now 14/14 (the request report 16.1 and request hiding in
+> 16.3 became active when Member 5 added the request table) and Member 5 is 14/14 (Module 10). The other
+> rows still show the original plan.
 
 ## 5. Board: To Do
 
@@ -192,9 +193,9 @@ The complete Sprint 2 board, grouped by member.
 - [x] Module 15 — 15.3 Bank drill-down
 - [x] Module 15 — 15.4 Expiring and low-stock indicators
 - [x] Module 15 — 15.5 Dashboard demo data and integration checks
-- [ ] Module 16 — 16.1 Request report (A-07) — implemented behind the Module 10 request-table guard; blocked until Member 5 merges the request table
+- [x] Module 16 — 16.1 Request report (A-07)
 - [x] Module 16 — 16.2 Donation activity report (A-07)
-- [ ] Module 16 — 16.3 Flags and content hiding (A-05) — campaigns and organizations delivered; request hiding blocked on Module 10
+- [x] Module 16 — 16.3 Flags and content hiding (A-05)
 - [x] Module 16 — 16.4 Audit log viewer (A-06)
 - [x] Module 16 — 16.5 Administrator settings (A-08)
 - [x] Module 16 — 16.6 Oversight queue (FR-ADM-09)
@@ -238,20 +239,20 @@ The complete Sprint 2 board, grouped by member.
 
 ### Member 5
 
-- [ ] Module 10 — 10.1 Request creation form (H-03)
-- [ ] Module 10 — 10.2 Request submission and validation
-- [ ] Module 10 — 10.3 Request confirmation and matching banks (H-04)
-- [ ] Module 10 — 10.4 Request statuses and transitions
-- [ ] Module 10 — 10.5 Request detail page (H-05)
-- [ ] Module 10 — 10.6 Request editing (H-06)
-- [ ] Module 10 — 10.7 Request cancellation
-- [ ] Module 10 — 10.8 My requests list and filters (H-07)
-- [ ] Module 10 — 10.9 Request expiry handling
-- [ ] Module 10 — 10.10 Request visibility and restrictions
-- [ ] Module 10 — 10.11 Offers and donor responses on H-05
-- [ ] Module 10 — 10.12 Request demo data and end-to-end walkthrough
-- [ ] Tests and results for Module 10
-- [ ] Documentation update for Module 10
+- [x] Module 10 — 10.1 Request creation form (H-03)
+- [x] Module 10 — 10.2 Request submission and validation
+- [x] Module 10 — 10.3 Request confirmation and matching banks (H-04)
+- [x] Module 10 — 10.4 Request statuses and transitions
+- [x] Module 10 — 10.5 Request detail page (H-05)
+- [x] Module 10 — 10.6 Request editing (H-06)
+- [x] Module 10 — 10.7 Request cancellation
+- [x] Module 10 — 10.8 My requests list and filters (H-07)
+- [x] Module 10 — 10.9 Request expiry handling
+- [x] Module 10 — 10.10 Request visibility and restrictions
+- [x] Module 10 — 10.11 Offers and donor responses on H-05
+- [x] Module 10 — 10.12 Request demo data and end-to-end walkthrough
+- [x] Tests and results for Module 10
+- [x] Documentation update for Module 10
 
 ### All members
 

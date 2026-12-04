@@ -159,7 +159,7 @@
       "id": "card-20",
       "name": "[Member 2] Module 16 — 16.1 Request report (A-07)",
       "closed": false,
-      "idList": "list-todo",
+      "idList": "list-done",
       "pos": 20480
     },
     {
@@ -173,7 +173,7 @@
       "id": "card-22",
       "name": "[Member 2] Module 16 — 16.3 Flags and content hiding (A-05)",
       "closed": false,
-      "idList": "list-todo",
+      "idList": "list-done",
       "pos": 22528
     },
     {
@@ -418,98 +418,98 @@
       "id": "card-57",
       "name": "[Member 5] Module 10 — 10.1 Request creation form (H-03)",
       "closed": false,
-      "idList": "list-todo",
+      "idList": "list-done",
       "pos": 58368
     },
     {
       "id": "card-58",
       "name": "[Member 5] Module 10 — 10.2 Request submission and validation",
       "closed": false,
-      "idList": "list-todo",
+      "idList": "list-done",
       "pos": 59392
     },
     {
       "id": "card-59",
       "name": "[Member 5] Module 10 — 10.3 Request confirmation and matching banks (H-04)",
       "closed": false,
-      "idList": "list-todo",
+      "idList": "list-done",
       "pos": 60416
     },
     {
       "id": "card-60",
       "name": "[Member 5] Module 10 — 10.4 Request statuses and transitions",
       "closed": false,
-      "idList": "list-todo",
+      "idList": "list-done",
       "pos": 61440
     },
     {
       "id": "card-61",
       "name": "[Member 5] Module 10 — 10.5 Request detail page (H-05)",
       "closed": false,
-      "idList": "list-todo",
+      "idList": "list-done",
       "pos": 62464
     },
     {
       "id": "card-62",
       "name": "[Member 5] Module 10 — 10.6 Request editing (H-06)",
       "closed": false,
-      "idList": "list-todo",
+      "idList": "list-done",
       "pos": 63488
     },
     {
       "id": "card-63",
       "name": "[Member 5] Module 10 — 10.7 Request cancellation",
       "closed": false,
-      "idList": "list-todo",
+      "idList": "list-done",
       "pos": 64512
     },
     {
       "id": "card-64",
       "name": "[Member 5] Module 10 — 10.8 My requests list and filters (H-07)",
       "closed": false,
-      "idList": "list-todo",
+      "idList": "list-done",
       "pos": 65536
     },
     {
       "id": "card-65",
       "name": "[Member 5] Module 10 — 10.9 Request expiry handling",
       "closed": false,
-      "idList": "list-todo",
+      "idList": "list-done",
       "pos": 66560
     },
     {
       "id": "card-66",
       "name": "[Member 5] Module 10 — 10.10 Request visibility and restrictions",
       "closed": false,
-      "idList": "list-todo",
+      "idList": "list-done",
       "pos": 67584
     },
     {
       "id": "card-67",
       "name": "[Member 5] Module 10 — 10.11 Offers and donor responses on H-05",
       "closed": false,
-      "idList": "list-todo",
+      "idList": "list-done",
       "pos": 68608
     },
     {
       "id": "card-68",
       "name": "[Member 5] Module 10 — 10.12 Request demo data and end-to-end walkthrough",
       "closed": false,
-      "idList": "list-todo",
+      "idList": "list-done",
       "pos": 69632
     },
     {
       "id": "card-69",
       "name": "[Member 5] Tests and results for Module 10",
       "closed": false,
-      "idList": "list-todo",
+      "idList": "list-done",
       "pos": 70656
     },
     {
       "id": "card-70",
       "name": "[Member 5] Documentation update for Module 10",
       "closed": false,
-      "idList": "list-todo",
+      "idList": "list-done",
       "pos": 71680
     },
     {

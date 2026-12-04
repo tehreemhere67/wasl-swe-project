@@ -47,7 +47,8 @@
 
 ## Not yet exercised end to end
 
-* Request report data and request hiding — blocked on Member 5's Module 10 `requests` table. The
-  code returns a clear unavailable state and is guarded by `relationExists("requests")`.
+* Request report data and request hiding — **now exercised** after Member 5's Module 10 added the
+  `requests` table: see `scripts/verify-requests.mjs` §7 and `tests/member-5/SPRINT-2-RESULTS.md`
+  (A-07 request tab, request flag, duplicate 409, dismiss, hide -> cancelled, hospital notified).
 * Donor-response figures — blocked on Member 4's Module 13.
 * Actual SMS delivery (Dev Outbox only).

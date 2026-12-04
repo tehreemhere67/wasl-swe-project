@@ -20,18 +20,18 @@ without changing its content.
 | Code commit | `e91dc33` — `feat(admin): complete Member 2 Sprint 2 administration` |
 | Handoff introduced | `185df82` — Member 2 implementation handoff and documentation index |
 | A-01 inventory dashboard + bank drill-down | Delivered |
-| A-05 flags and content hiding | Campaign/organization delivered; request target guarded |
+| A-05 flags and content hiding | Delivered (campaign, organization **and request** since Module 10) |
 | A-06 audit viewer | Delivered |
-| A-07 reports | Donation/inventory delivered; request tab guarded |
+| A-07 reports | Delivered (request tab active since Module 10) |
 | A-08 settings | Delivered |
 | Oversight cards (FR-ADM-09) | Delivered |
 | Tests | 408/408 pass (18 files) |
 | Typecheck / build | clean / 59 pages |
-| Member 2 cards | 12/14 done; 16.1 and 16.3 blocked on Module 10 |
+| Member 2 cards | **14/14 done** (16.1 and 16.3 activated by Member 5's Module 10) |
 
-The `requests` table does not exist at HEAD. Member 5's Module 10 must add it and the cancel
-transition; then follow section 12 of the handoff to activate the request report and request
-flag/hide paths.
+**Update, 4 December 2026:** Member 5's Module 10 added the `requests` table (migration `011_hospital_requests`),
+the cancel transition, the hide notification, the `FlagButton` on H-05 and the demo requests. The request
+report and request flag/hide paths are now active; see [`../member-5/MODULE-10-HOSPITAL-REQUESTS.md`](../member-5/MODULE-10-HOSPITAL-REQUESTS.md).
 
 ## Documents
 

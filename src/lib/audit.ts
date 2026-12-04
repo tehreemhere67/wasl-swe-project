@@ -57,6 +57,13 @@ export type AuditAction =
   | "flag_dismissed"
   | "content_hidden"
   | "settings_updated"
+  // Member 5 Sprint 2: Module 10 hospital blood requests. Additive only.
+  | "request_created"
+  | "request_edited"
+  | "request_status_changed"
+  | "request_cancelled"
+  | "request_expired"
+  | "request_outcome_recorded"
   | "access_refused";
 
 export interface AuditEntry {

@@ -1,5 +1,12 @@
 # Member 2 Sprint 2 — complete implementation handoff for another LLM
 
+> **Resolved — 4 December 2026.** Every Member 5 obligation in section 12 is done: migration `011_hospital_requests`
+> creates `requests`; `resolveFlag` cancels a hidden request; `/api/admin/flags/resolve` calls `notifyRequestHidden`;
+> H-05 has `FlagButton`; demo requests are seeded by `ensureMember5Demo`; request report/flag/hide checks are in
+> `scripts/verify-requests.mjs`. Member 2 is **14/14**. See [`../member-5/MODULE-10-HOSPITAL-REQUESTS.md`](../member-5/MODULE-10-HOSPITAL-REQUESTS.md).
+> The text below is kept as written for the record.
+
+
 **Repository:** `C:\Users\pc\wasl-swe-project`
 **Branch:** `main`
 **Code commit:** `e91dc33` — `feat(admin): complete Member 2 Sprint 2 administration`

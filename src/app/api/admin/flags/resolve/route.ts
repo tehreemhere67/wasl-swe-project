@@ -6,6 +6,7 @@ import { createNotification, notifyOrganizationDecision } from "@/lib/notificati
 import { query } from "@/lib/db";
 import { resolveFlag } from "@/lib/admin/flags-data";
 import { validateFlagResolution } from "@/lib/admin/flags";
+import { notifyRequestHidden } from "@/lib/requests/data";
 
 /** A-05: notify the organizer when a flagged campaign is hidden/cancelled. */
 async function notifyCampaignHidden(organizationId: string, label: string, reason: string): Promise<void> {
@@ -31,7 +32,7 @@ async function notifyCampaignHidden(organizationId: string, label: string, reaso
  *
  * hide: cancel the campaign, or suspend the organization, with a reason.
  * dismiss: close the flag without changing the content.
- * Request hiding is wired after Module 10's cancel transition lands.
+ * Hiding a request cancels it (Module 10) and notifies the hospital.
  */
 export async function POST(request: Request) {
   if (!isSameOrigin(request)) return forbidden();
@@ -89,6 +90,9 @@ export async function POST(request: Request) {
         );
       } else if (result.entityType === "organization") {
         await notifyOrganizationDecision(result.entityId, "suspended", validation.values.reason);
+      } else if (result.entityType === "request") {
+        // Member 5, Module 10: tell the hospital (and the donors and banks that were notified).
+        await notifyRequestHidden(result.entityId, validation.values.reason);
       }
     } catch (error) {
       // The hide is already committed; a notification failure must not undo it.

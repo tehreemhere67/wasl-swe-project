@@ -153,7 +153,7 @@ under `tests/member-N/`. `pnpm test` discovers every `*.test.ts` file automatica
 conventions and per-member templates: [`tests/README.md`](tests/README.md).
 
 ```bash
-pnpm test          # unit suite, no server needed (408 tests across all members)
+pnpm test          # unit suite, no server needed (474 tests across all members)
 pnpm verify:api    # 29-check end-to-end API lifecycle; run `pnpm dev` in another window first
 pnpm typecheck     # strict TypeScript check
 pnpm build         # production build
@@ -161,7 +161,7 @@ pnpm build         # production build
 
 **Evidence per member:** Member 1 — [TEST-RESULTS](tests/member-1/TEST-RESULTS.md), [MANUAL-TEST-CASES](tests/member-1/MANUAL-TEST-CASES.md), `tests/member-1/results/`; Member 2 — [TEST-RESULTS](tests/member-2/TEST-RESULTS.md), [MANUAL-TEST-CASES](tests/member-2/MANUAL-TEST-CASES.md); Member 3 — [TEST-RESULTS](tests/member-3/TEST-RESULTS.md); Member 4 — [TEST-RESULTS](tests/member-4/TEST-RESULTS.md); Member 5 — [TEST-RESULTS](tests/member-5/TEST-RESULTS.md).
 
-**Suite total: 408/408 passing** — Member 1: 157, Member 2: 70 (Sprint 1 + five Sprint 2 files), Members 3–5: 156, plus Module 14's 25. Member 1 also has 29/29 API lifecycle checks, Member 3 38/38 inventory checks, Member 4 109/109 campaign checks and Member 5 34/34 search checks (all `scripts/verify-*.mjs`).
+**Suite total: 474/474 passing** — Member 1: 157, Member 2: 70 (Sprint 1 + five Sprint 2 files), Members 3–5: 222 (Member 5 has 66 new Module 10 tests), plus Module 14's 25. Member 1 also has 29/29 API lifecycle checks, Member 3 38/38 inventory checks, Member 4 109/109 campaign checks and Member 5 34/34 search checks (all `scripts/verify-*.mjs`).
 
 | File (under `tests/member-1/unit/`) | Covers |
 | --- | --- |
@@ -245,8 +245,8 @@ notification; the consolidated **inventory dashboard** (A-01) with expiring/low-
 a read-only bank drill-down; the **flags queue** (A-05) with hide/cancel/dismiss; the **audit
 viewer** (A-06); **reports** (A-07) for requests, donation activity and inventory; **platform
 settings** (A-08) for matching, monitoring, compatibility and Karachi areas; and the
-**waiting-for-you** oversight block. The request report and request flags are guarded until
-Module 10's request table lands. Docs: [`docs/member-2/`](docs/member-2/README.md) ·
+**waiting-for-you** oversight block. The request report and request flags became active when
+Module 10's request table landed. Docs: [`docs/member-2/`](docs/member-2/README.md) ·
 tests: [`tests/member-2/`](tests/member-2/MANUAL-TEST-CASES.md) · results:
 [`TEST-RESULTS.md`](tests/member-2/TEST-RESULTS.md),
 [`SPRINT-2-RESULTS.md`](tests/member-2/SPRINT-2-RESULTS.md).
@@ -265,6 +265,16 @@ banks, the "as reported by the blood bank" statement, and a no-results state wit
 option. Hospital-only (A-12). Docs: [`docs/member-5/`](docs/member-5/IMPLEMENTATION-NOTES.md) ·
 tests: [`tests/member-5/`](tests/member-5/MANUAL-TEST-CASES.md) · live check: `node scripts/verify-search.mjs`.
 
+**Member 5 — Module 10 (hospital blood requests, Sprint 2) is implemented:** H-03 `/hospital/requests/new`
+(blood group, component, units, urgency buttons, needed-by, **delivery date**, contact person and phone, collection
+bank, "no patient names" note), H-04 confirmation with the request number and matching banks, H-05 detail
+(information, bank offers, willing donors with outcome buttons, mark partially fulfilled / fulfilled / cancel,
+status history, Report), H-06 edit and cancel-with-reason, H-07 My requests (Active and History, status
+filters), automatic expiry at the needed-by time, request numbers `REQ-YYYY-NNNN`, and demo requests in every
+status. It also activates Member 2's request report (A-07) and request flag/hide (A-05). Docs:
+[`docs/member-5/MODULE-10-HOSPITAL-REQUESTS.md`](docs/member-5/MODULE-10-HOSPITAL-REQUESTS.md) ·
+tests: [`tests/member-5/`](tests/member-5/SPRINT-2-MANUAL-TEST-CASES.md) · live check: `node scripts/verify-requests.mjs`.
+
 **Member 4 — Modules 3 and 6 (donor profile, history, reminders and donation campaigns) are implemented:**
 D-03 `/donor/profile` (blood group, Karachi area, availability, SMS / WhatsApp / Platform channels,
 urgent / campaign notices, language, Save, Delete account), D-04 `/donor/history` (total, Self reported /
@@ -278,10 +288,9 @@ tests: [`tests/member-4/`](tests/member-4/MANUAL-TEST-CASES.md) · live check: `
 
 **User Manual (all roles, Sprint 1):** [`docs/USER-MANUAL.md`](docs/USER-MANUAL.md).
 
-**Remaining placeholders (reserved for Sprint 2):** H-03…H-07 (blood request creation,
-management, detail, cancellation and matching), B-06 (blood-bank offers for requests) and D-01/D-02
-(donor request matching and response). A-01, A-05, A-06, A-07 and A-08 are delivered; the request
-report in A-07 and the request targets in A-05 stay guarded until Module 10 lands. Every other Sprint 1
+**Remaining placeholders (reserved for Sprint 2):** B-06 (blood-bank offers for requests) and D-01/D-02
+(donor request matching and response). H-03…H-07, A-01, A-05, A-06, A-07 and A-08 are delivered. H-05's
+bank-offer and donor-response lists fill in once Modules 12 and 13 add their tables. Every other Sprint 1
 screen is live. See [`docs/WIREFRAMES.md`](docs/WIREFRAMES.md) for the exact status of every wireframe
 screen and [`docs/TRACEABILITY.md`](docs/TRACEABILITY.md) for the requirement-by-requirement status.
 Sprint work breakdown and ownership: [`docs/SPRINT-BACKLOG.md`](docs/SPRINT-BACKLOG.md).

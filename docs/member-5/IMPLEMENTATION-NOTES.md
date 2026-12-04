@@ -66,3 +66,28 @@ One indexed-join query per search. Measured locally: ~21 ms (target 2000 ms).
 * Expired stock cannot be created through the API (past expiry is refused), so the
   expiry exclusion is proven by unit tests with fixed clocks rather than live data.
 * Create-request target page is a Sprint 2 screen; the link is in place.
+
+
+---
+
+# Sprint 2 — Module 10: Hospital blood requests
+
+Full documentation: [`MODULE-10-HOSPITAL-REQUESTS.md`](MODULE-10-HOSPITAL-REQUESTS.md) (screens, rules, delivery date,
+Member 2 integration, demo walkthrough, **data contract for Members 3 and 4**), [`API.md`](API.md),
+[`DATA-MODEL.md`](DATA-MODEL.md), [`USER-MANUAL-HOSPITAL-REQUESTS.md`](USER-MANUAL-HOSPITAL-REQUESTS.md).
+
+**Files added:** `src/lib/requests/{rules,data,guard,display,labels}.ts`, API routes under
+`src/app/api/hospital/requests/`, pages under `src/app/hospital/requests/`, client components
+`request-form`, `request-cancel`, `request-actions`, `donor-outcome` in `src/components/forms/`, migration
+`011_hospital_requests`, `ensureMember5Demo` in the seed, about 150 EN + UR keys in `i18n/parts/hospital.ts`.
+
+**Design decisions**
+* Rules are pure and unit tested (`rules.ts`); all SQL is in `data.ts`; routes only check, call and audit.
+* Dates: Karachi time by arithmetic (UTC+5), so no time-zone library is needed and tests are deterministic.
+* Tables owned by Modules 12 and 13 are read through `relationExists` guards, so H-05 works today and fills in later.
+* Inside `transaction()` only `tx.query` is used (PGlite safety).
+* Request create never fails because a notification failed.
+* A quantity-only edit is never blocked by a stored date that has since become "past".
+
+**Bug found by the new tests and fixed:** a numeric `units` sent as JSON (`4` rather than `"4"`) was treated as empty;
+`isBlank()` now treats only missing and blank strings as empty.

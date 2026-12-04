@@ -279,6 +279,12 @@ export const admin: DictionaryPart = {
     "admin.audit.action.flag_dismissed": "Flag dismissed",
     "admin.audit.action.content_hidden": "Content hidden",
     "admin.audit.action.settings_updated": "Settings updated",
+    "admin.audit.action.request_created": "Blood request created",
+    "admin.audit.action.request_edited": "Blood request edited",
+    "admin.audit.action.request_status_changed": "Blood request status changed",
+    "admin.audit.action.request_cancelled": "Blood request cancelled",
+    "admin.audit.action.request_expired": "Blood request expired",
+    "admin.audit.action.request_outcome_recorded": "Donor outcome recorded",
     "admin.audit.action.access_refused": "Access refused",
 
     // ---------------------------------------------------------------------
@@ -578,6 +584,12 @@ export const admin: DictionaryPart = {
     "admin.audit.action.flag_dismissed": "شکایت برخاست",
     "admin.audit.action.content_hidden": "مواد چھپایا گیا",
     "admin.audit.action.settings_updated": "ترتیبات اپ ڈیٹ",
+    "admin.audit.action.request_created": "خون کی درخواست بنائی گئی",
+    "admin.audit.action.request_edited": "خون کی درخواست میں ترمیم",
+    "admin.audit.action.request_status_changed": "خون کی درخواست کی حیثیت تبدیل",
+    "admin.audit.action.request_cancelled": "خون کی درخواست منسوخ",
+    "admin.audit.action.request_expired": "خون کی درخواست کی میعاد ختم",
+    "admin.audit.action.request_outcome_recorded": "عطیہ دہندہ کا نتیجہ درج",
     "admin.audit.action.access_refused": "رسائی مسترد",
 
     "admin.reports.subtitle":

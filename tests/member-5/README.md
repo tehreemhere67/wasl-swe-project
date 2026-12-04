@@ -31,3 +31,10 @@ tests/member-5/
 
 Database-backed checks belong in `scripts/verify-search.mjs`, following the `check(...)` + `Session`
 pattern in `scripts/verify-api-lifecycle.mjs`. Coordinate with Member 3 for the inventory tables.
+
+
+## Sprint 2 (Module 10)
+
+* Unit tests: `unit/request-rules.test.ts` (66 tests).
+* Live check: `node scripts/verify-requests.mjs` (131 checks; start `pnpm dev` on a freshly seeded database first).
+* Manual cases: [`SPRINT-2-MANUAL-TEST-CASES.md`](SPRINT-2-MANUAL-TEST-CASES.md). Results: [`SPRINT-2-RESULTS.md`](SPRINT-2-RESULTS.md).

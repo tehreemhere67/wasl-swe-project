@@ -648,4 +648,82 @@ INSERT INTO settings (key, value) VALUES ('compatibility', '{
 ON CONFLICT (key) DO NOTHING;
 `,
   },
+
+  // Member 5, Sprint 2: Module 10 hospital blood requests (H-03..H-07). Additive only.
+  // The column names and the lowercase status values follow the contract in
+  // docs/member-2/MEMBER-2-HANDOFF-FOR-MEMBER-5.md section 12.2, so Member 2's A-07 request
+  // report and request flags start working as soon as this migration is applied.
+  {
+    id: "011_hospital_requests",
+    name: "Hospital blood requests, status history and donor outcomes (M10, with the M17 delivery date)",
+    sql: `
+-- FR-REQ-01/02: one row per blood request. No patient name or medical detail is ever stored (A-16).
+CREATE TABLE IF NOT EXISTS requests (
+  id                       UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  request_number           TEXT NOT NULL UNIQUE,
+  hospital_organization_id UUID NOT NULL REFERENCES organizations (id) ON DELETE CASCADE,
+  created_by               UUID REFERENCES users (id) ON DELETE SET NULL,
+  blood_group              TEXT NOT NULL
+                           CHECK (blood_group IN ('A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-')),
+  component                TEXT NOT NULL
+                           CHECK (component IN ('Whole blood', 'Red blood cells', 'Platelets', 'Plasma')),
+  units                    INTEGER NOT NULL CHECK (units > 0),
+  units_received           INTEGER NOT NULL DEFAULT 0 CHECK (units_received >= 0),
+  urgency                  TEXT NOT NULL CHECK (urgency IN ('Critical', 'Urgent', 'Planned')),
+  status                   TEXT NOT NULL DEFAULT 'open'
+                           CHECK (status IN ('open', 'partially_fulfilled', 'fulfilled', 'cancelled', 'expired')),
+  needed_by                TIMESTAMPTZ NOT NULL,
+  delivery_date            DATE NOT NULL,
+  contact_person           TEXT NOT NULL,
+  contact_phone            TEXT NOT NULL,
+  collection_bank_id       UUID REFERENCES organizations (id) ON DELETE SET NULL,
+  created_at               TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at               TIMESTAMPTZ NOT NULL DEFAULT now(),
+  fulfilled_at             TIMESTAMPTZ,
+  cancelled_at             TIMESTAMPTZ,
+  cancel_reason            TEXT,
+  expired_at               TIMESTAMPTZ,
+  CHECK (units_received <= units)
+);
+
+CREATE INDEX IF NOT EXISTS idx_requests_created_at ON requests (created_at);
+CREATE INDEX IF NOT EXISTS idx_requests_status ON requests (status);
+CREATE INDEX IF NOT EXISTS idx_requests_hospital ON requests (hospital_organization_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_requests_needed_by ON requests (needed_by)
+  WHERE status IN ('open', 'partially_fulfilled');
+
+-- Request numbers REQ-YYYY-NNNN: one counter row per Karachi year, advanced atomically.
+CREATE TABLE IF NOT EXISTS request_counters (
+  year       INTEGER PRIMARY KEY,
+  last_value INTEGER NOT NULL DEFAULT 0
+);
+
+-- FR-REQ-03/05/08: every creation, edit and status change with its time and user.
+CREATE TABLE IF NOT EXISTS request_history (
+  id            UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  request_id    UUID NOT NULL REFERENCES requests (id) ON DELETE CASCADE,
+  event         TEXT NOT NULL CHECK (event IN ('created', 'edited', 'status_changed')),
+  from_status   TEXT,
+  to_status     TEXT,
+  reason        TEXT,
+  details       JSONB NOT NULL DEFAULT '{}'::jsonb,
+  actor_user_id UUID REFERENCES users (id) ON DELETE SET NULL,
+  created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_request_history_request ON request_history (request_id, created_at);
+
+-- H-05 outcome buttons: the hospital records what happened with each willing donor.
+-- Donor identity is only readable here after the donor responded Willing (FR-DON-13).
+CREATE TABLE IF NOT EXISTS request_donor_outcomes (
+  id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  request_id  UUID NOT NULL REFERENCES requests (id) ON DELETE CASCADE,
+  donor_id    UUID NOT NULL REFERENCES donors (id) ON DELETE CASCADE,
+  outcome     TEXT NOT NULL CHECK (outcome IN ('contacted', 'donated', 'did_not_donate')),
+  recorded_by UUID REFERENCES users (id) ON DELETE SET NULL,
+  recorded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (request_id, donor_id)
+);
+`,
+  },
 ];
