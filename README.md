@@ -161,7 +161,7 @@ under `tests/member-N/`. `pnpm test` discovers every `*.test.ts` file automatica
 conventions and per-member templates: [`tests/README.md`](tests/README.md).
 
 ```bash
-pnpm test          # unit suite, no server needed (542 tests across all members)
+pnpm test          # unit suite, no server needed (553 tests across all members)
 pnpm verify:api    # 29-check end-to-end API lifecycle; run `pnpm dev` in another window first
 pnpm typecheck     # strict TypeScript check
 pnpm build         # production build
@@ -169,7 +169,7 @@ pnpm build         # production build
 
 **Evidence per member:** Member 1 — [TEST-RESULTS](tests/member-1/TEST-RESULTS.md), [MANUAL-TEST-CASES](tests/member-1/MANUAL-TEST-CASES.md), `tests/member-1/results/`; Member 2 — [TEST-RESULTS](tests/member-2/TEST-RESULTS.md), [MANUAL-TEST-CASES](tests/member-2/MANUAL-TEST-CASES.md); Member 3 — [TEST-RESULTS](tests/member-3/TEST-RESULTS.md); Member 4 — [TEST-RESULTS](tests/member-4/TEST-RESULTS.md); Member 5 — [TEST-RESULTS](tests/member-5/TEST-RESULTS.md).
 
-**Suite total: 542/542 passing** — Member 1: 157, Member 2: 70 (Sprint 1 + five Sprint 2 files), Members 3–5: 290 (Member 5 has 66 new Module 10 tests, Member 4 has 68 new Module 13 tests), plus Module 14's 25. Member 1 also has 29/29 API lifecycle checks, Member 3 38/38 inventory checks, Member 4 109/109 campaign checks and 82/82 donor matching checks and Member 5 34/34 search checks and 131/131 hospital request checks (all `scripts/verify-*.mjs`).
+**Suite total: 553/553 passing** — Member 1: 157, Member 2: 70 (Sprint 1 + five Sprint 2 files), Members 3–5: 301 (Member 3 has 11 new Module 12 offer tests, Member 5 has 66 new Module 10 tests, Member 4 has 68 new Module 13 tests), plus Module 14's 25. Member 1 also has 29/29 API lifecycle checks, Member 3 38/38 inventory checks, Member 4 109/109 campaign checks and 82/82 donor matching checks and Member 5 34/34 search checks and 131/131 hospital request checks (all `scripts/verify-*.mjs`).
 
 | File (under `tests/member-1/unit/`) | Covers |
 | --- | --- |
@@ -306,10 +306,11 @@ next 50 after 2 hours, Critical widens the distance by 10 km after 30 minutes (r
 background scheduler). Docs: [`docs/member-4/MODULE-13-DONOR-MATCHING.md`](docs/member-4/MODULE-13-DONOR-MATCHING.md) ·
 tests: [`tests/member-4/`](tests/member-4/SPRINT-2-TEST-RESULTS.md) · live check: `node scripts/verify-matching.mjs`.
 
-**User Manual (all roles, Sprint 1):** [`docs/USER-MANUAL.md`](docs/USER-MANUAL.md).
+**User Manual (all roles):** [`docs/USER-MANUAL.md`](docs/USER-MANUAL.md).
 
-**Remaining placeholders (reserved for Sprint 2):** B-06 (blood-bank offers for requests). H-03…H-07, A-01, A-05, A-06, A-07 and A-08 are delivered. H-05's
-bank-offer list fills in once Module 12 adds its table; the donor-response list is live (Module 13). Every other Sprint 1
-screen is live. See [`docs/WIREFRAMES.md`](docs/WIREFRAMES.md) for the exact status of every wireframe
-screen and [`docs/TRACEABILITY.md`](docs/TRACEABILITY.md) for the requirement-by-requirement status.
-Sprint work breakdown and ownership: [`docs/SPRINT-BACKLOG.md`](docs/SPRINT-BACKLOG.md).
+**Remaining placeholder:** B-07 (record donation). H-01…H-07, B-06, A-01, A-05, A-06, A-07 and A-08
+are delivered. H-05's bank-offer list is live from Module 12 and the donor-response list is live from
+Module 13. Every other Sprint 1 screen is live. See [`docs/WIREFRAMES.md`](docs/WIREFRAMES.md) for the
+exact status of every wireframe screen and [`docs/TRACEABILITY.md`](docs/TRACEABILITY.md) for the
+requirement-by-requirement status. Sprint work breakdown and ownership:
+[`docs/SPRINT-BACKLOG.md`](docs/SPRINT-BACKLOG.md).

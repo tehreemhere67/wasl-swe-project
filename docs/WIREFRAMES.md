@@ -29,9 +29,8 @@ required delivery date to the hospital request screens. The requirement text is 
 [`Wasl-SRS-v1.2.pdf`](source/Wasl-SRS-v1.2.pdf); the implementation and test cards are Module 17
 (Member 1).
 
-**Total: 38 wireframe screens** — 27 delivered (including the G-06 RTL capability), 8 reserved for
-Sprint 2, 2 Sprint 1 targets still present as placeholders, and the cross-cutting G-07 SMS/WhatsApp
-message capability marked partial.
+**Total: 38 wireframe screens** — 36 delivered (including G-06), 1 Sprint 1 target still present as
+a placeholder (B-07), and the cross-cutting G-07 SMS/WhatsApp message capability marked partial.
 
 ## Status legend
 
@@ -64,7 +63,7 @@ coming. That keeps the demo walkable and fixes the integration points for the ow
 
 | ID | Screen | Route | Status | Owner | Notes |
 | --- | --- | --- | --- | --- | --- |
-| **H-01** | Dashboard | `/hospital` | Sprint 1 target | M5 | Organization name + verified badge, "Search blood", "New request", active request rows, notifications button |
+| **H-01** | Dashboard | `/hospital` | **Delivered (Member 5, Sprint 2)** | M5 | Organization name + verified badge, "Search blood", "New request", active request rows, notifications button |
 | **H-02** | Inventory search | `/hospital/search` | **Delivered (Sprint 1)** | M5 | Blood group + component form, example result with verified mark, expiry/area/phone, "as reported by blood bank" statement, empty state |
 | **H-03** | Create request | `/hospital/requests/new` | **Delivered (Member 5, Sprint 2)** | M5 | Group, component, units, urgency (Critical / Urgent / Planned buttons), needed-by, **delivery date** (new requirement, Module 17), contact person and phone, collection bank, "no patient names" note, Submit request / Cancel. H-02's "Create request" link prefills group and component. Revised sheet: [`Wasl-Wireframes-Sprint2-Amendment.pdf`](source/Wasl-Wireframes-Sprint2-Amendment.pdf) |
 | **H-04** | Confirmation + matching banks | `/hospital/requests/[id]/match` | **Delivered (Member 5, Sprint 2)** | M5 | Request number, status, **delivery date** in the summary, matching banks with verified marks, potential-match count, "View request". Revised sheet: [`Wasl-Wireframes-Sprint2-Amendment.pdf`](source/Wasl-Wireframes-Sprint2-Amendment.pdf) |
@@ -111,9 +110,9 @@ coming. That keeps the demo walkable and fixes the integration points for the ow
 | **A-02** | Verification queue + review | `/admin/verifications` | **Delivered** (baseline) | M1 (M2 extends) | Pending queue with waiting time and document count, details + documents, history, Approve / Reject + reason / Suspend / Reinstate; `?tab=all`, `?org=<id>` |
 | **A-03** | Account management | `/admin/accounts` | **Delivered** | M2 | Search, account/status rows, Deactivate / Reactivate |
 | **A-04** | Campaign review | `/admin/campaigns` | **Delivered** | M2 | Campaign details, Approve / Reject + reason / Return for changes; organizer notified |
-| **A-05** | Flags + hide content | `/admin/flags` | **Delivered (Member 2)** | M2 | Flag queue with reason, Hide/cancel + reason, Dismiss, organizer notification; request target guarded until Module 10 |
+| **A-05** | Flags + hide content | `/admin/flags` | **Delivered (Member 2)** | M2 | Flag queue with reason, Hide/cancel + reason, Dismiss, organizer notification; request targets are active and hiding a request cancels it |
 | **A-06** | Audit log | `/admin/audit` | **Delivered (Member 2)** | M2 | Time / user / action / details table, action/role/text/date filters and paging |
-| **A-07** | Reports | `/admin/reports` | **Delivered (Member 2)** | M8/M2 | PKT date range, Requests / Donation activity / Inventory tabs, aggregate-only privacy note; request tab guarded until Module 10 |
+| **A-07** | Reports | `/admin/reports` | **Delivered (Member 2)** | M8/M2 | PKT date range, Requests / Donation activity / Inventory tabs, aggregate-only privacy note; request tab reads the Module 10 request table |
 | **A-08** | Settings + areas | `/admin/settings` | **Delivered (Member 2)** | M8/M2 | Compatibility table, distances and weights, monitoring thresholds/windows, hold and escalation timings, Karachi areas (EN/UR), Save + audit |
 
 ---

@@ -6,7 +6,7 @@ their owner module and honest status.
 
 Evidence types used below:
 
-- **Unit test** — an automated `node:test` file in `tests/` (408 tests, all passing).
+- **Unit test** — an automated `node:test` file in `tests/` (553 tests, all passing).
 - **Code review** — the implementation is present; it imports `server-only`/the database, so it is
   excluded from the plain-Node suite (see [`README.md`](../README.md#tests)).
 - **Manual** — a scripted click-through using the seeded accounts; steps are in §3.
@@ -39,7 +39,7 @@ Requirement wording is summarised; the authoritative text is SRS v1.0.
 | **NFR-SEC-02** | Session ends after 30 minutes without activity; account locked 15 minutes after 5 failed logins | [`auth/session.ts`](../src/lib/auth/session.ts) (idle `expires_at`, sliding at most once/minute, hashed tokens), [`auth/rules.ts`](../src/lib/auth/rules.ts) (`registerFailedLogin`, `isLocked`, `minutesUntil`, defaults 5/15, env-overridable), [`auth/login.ts`](../src/lib/auth/login.ts) (lock check + counter + lock persistence) | **Unit test:** `tests/rules.test.ts` — lock starts exactly on the 5th failure, lasts exactly 15 minutes, remaining attempts 4→0, `isLocked` transitions. **Code review:** session expiry path in `getSession()`. |
 | **NFR-SEC-03** | Donor phone numbers and verification documents protected at rest and in transit | Sessions stored as SHA-256 only; OTPs as scrypt hashes; documents in `BYTEA` served only to the administrator or the submitting organization with `private, no-store` + `nosniff`; `Secure` cookie in production; TLS for the database when `PG_SSL=true` | **Code review:** [`api/documents/[id]/route.ts`](../src/app/api/documents/[id]/route.ts). See [`SECURITY.md`](SECURITY.md) for the remaining at-rest/production work. |
 | **NFR-SEC-04** | Validate every input; resist injection, XSS, CSRF; checked in testing before release | [`validation.ts`](../src/lib/validation.ts) on every form/API; parameterized SQL only; React escaping and no `dangerouslySetInnerHTML`; [`csrf.ts`](../src/lib/csrf.ts) same-origin check on **every** state-changing POST route (including logout and language); file type/size limits; `safeRedirectPath` | **Unit test:** `tests/validation.test.ts` (64 cases) and `tests/csrf.test.ts` (8 cases). **Code review:** parameterized queries. Full security testing remains a release task (SRS requires it before release). |
-| **NFR-SEC-05** | Record failed logins and refused actions for administrator review | [`audit.ts`](../src/lib/audit.ts) — `audit_log` with actor, action, details, IP; login records `login_failed`/`login_locked`; organization/verification/password/language actions recorded | **Code review:** audit calls in login and routes. Route guards write `access_refused` with the requested path and reason before redirecting; direct API 403s are not audited yet. The audit viewer (A-06) is an M2/M8 Sprint 2 screen. |
+| **NFR-SEC-05** | Record failed logins and refused actions for administrator review | [`audit.ts`](../src/lib/audit.ts) — `audit_log` with actor, action, details, IP; login records `login_failed`/`login_locked`; organization/verification/password/language actions recorded | **Code review:** audit calls in login and routes. Route guards write `access_refused` with the requested path and reason before redirecting; direct API 403s are not audited yet. The audit viewer (A-06, `/admin/audit`) is delivered. |
 | **NFR-SEC-06** | Use personal data only for stated purposes; share only with the messaging provider | Registration collects only SRS §4.1 fields; donor location is an area; DR-03 consent stored; SMS only through the provider adapter or the local dev outbox; no analytics or third-party scripts | **Code review:** [`messaging.ts`](../src/lib/messaging.ts), forms, `validation.ts`. |
 
 ### 1.3 Localization requirements
@@ -110,14 +110,14 @@ Status legend:
 | NFR-USA-03 | Donor responds in ≤ 3 steps from the notification link | M3/M5 | **Sprint 2** |
 | NFR-COM-01 | Supported browsers (latest two versions of Chrome/Edge/Firefox/Safari; mobile Chrome/Safari) | QA | **Release task** — no browser matrix has been run |
 | NFR-SCAL-01 | 25 hospitals, 25 blood banks, 20,000 donors | All modules | **Not measured** |
-| NFR-MAIN-01 | FR-ADM-10 values changeable without code changes | M8 (Member 2) | **Partial** — values live in the `settings` table and are read from there when seeded; editor Sprint 2 |
+| NFR-MAIN-01 | FR-ADM-10 values changeable without code changes | M8 (Member 2) | **Implemented** — A-08 edits matching, monitoring, compatibility and Karachi areas; all four rows are saved in one transaction and audited |
 | NFR-MAIN-02 | User-facing text separated from program logic | M9 (Member 1) | **Implemented** |
 | NFR-SAF-01..03 | Eligibility/availability statements; no medical advice; units described only by staff-entered status | M1 wording + all modules | **Partial** — statements exist in both languages (`notice.eligibility`, `notice.availabilityDisclaimer`) and the footer states coordination-only; matching/availability screens are Sprint 2 |
 | IR-04 | Notification link opens the response page, asking for login first | M1 (guard) + M5/M3 (page) | **Partial** — `requireUser(nextPath)` supports `?next=`; the response page is Sprint 2 |
 | IR-05 | SMS through a replaceable external provider with delivery reports | M1 (adapter) | **Partial** — provider abstraction + Twilio path implemented and replaceable; no provider configured; delivery reports/retries (FR-NOT-10) Sprint 2 |
 | IR-06 | WhatsApp messages where technically feasible | M3/M5 | **Sprint 2** — not implemented |
 | IR-07 | OTP sent through the same SMS interface | M1 (Member 1) | **Implemented** |
-| IR-08 | Karachi areas list with approximate locations and English/Urdu names, administrator-maintained | M8 (Member 2) | **Partial** — 26 areas with EN/UR names and coordinates seeded in `settings`; the A-08 editor is Sprint 2 |
+| IR-08 | Karachi areas list with approximate locations and English/Urdu names, administrator-maintained | M8 (Member 2) | **Implemented** — 26 seeded areas; A-08 adds, edits and removes areas with EN/UR names and coordinates |
 | IR-09 | No special hardware; supported browser + internet | All | **Satisfied by design** |
 | IR-10 | All communication encrypted and authenticated | Operations + M1 | **Partial** — authenticated sessions and `Secure` cookies in production; TLS is a deployment task |
 | DR-01 | Data consistency: non-negative quantities, valid expiry, valid needed-by, valid references | M1 schema foundation + all modules | **Partial** — `CHECK` constraints and foreign keys exist for the delivered tables; operational tables Sprint 2 |

@@ -1,9 +1,9 @@
 # Wasl User Manual — Administrator
 
 **For:** the Wasl platform administrator.
-**Covers:** verifying organizations (A-02), managing accounts (A-03) and reviewing campaigns (A-04).
-The other administrator menus (inventory dashboard, flags, reports, audit viewer, settings) are
-Sprint 2 and are labelled as placeholders in the app.
+**Covers:** verifying organizations (A-02), managing accounts (A-03), reviewing campaigns (A-04),
+the inventory dashboard (A-01), flags and content hiding (A-05), the audit viewer (A-06), reports
+(A-07) and administrator settings (A-08).
 
 ---
 
@@ -17,8 +17,9 @@ Sprint 2 and are labelled as placeholders in the app.
 3. The top bar has the language switch (English / اردو), the notification bell and your profile
    menu (with **Log out**).
 
-Only **Verify organizations**, **Campaign review** and **Accounts** are working in Sprint 1. The
-others open a page that names the Sprint 2 module that will build them.
+Only **Verify organizations**, **Campaign review**, **Accounts**, **Inventory**, **Reports**, **Flags +
+hide content**, **Audit log** and **Settings + areas** are available; all are working administrator
+screens.
 
 ---
 
@@ -216,7 +217,7 @@ Change values without a software update. **Save settings** writes all sections t
 | A deactivated user says they cannot log in. | Expected. Press **Reactivate** on their row; they can log in again. |
 | A document link says forbidden. | Only the administrator and the organization that uploaded the document may open it. |
 | Searching `0300` returns many accounts. | Phone search is a *contains* search; all demo numbers begin `0300`. Type more digits or the full number. |
-| The request report or a request flag is unavailable. | Make sure the database is migrated (`pnpm db:migrate`) so the request table exists. |
+| The request report or a request flag is unavailable. | Confirm migration `011_hospital_requests` has been applied (`pnpm db:seed`). The normal migrated database has the request table and both features are active. |
 | A settings save is refused. | One of the values is outside its range, an area name is duplicated, or the weights do not add up to 1.00; the field names are shown. |
 
 ---

@@ -10,9 +10,9 @@ Automated coverage for the pure rules is in `inventory.test.ts`, `settings.test.
 ## How to reproduce
 
 ```powershell
-pnpm db:seed      # applies 010_admin_oversight; seeds inventory batches and demo flags
+pnpm db:seed      # applies 010_admin_oversight + 011_hospital_requests; seeds inventory, requests and demo flags
 pnpm dev          # leave running
-pnpm test         # 408 tests
+pnpm test         # 553 tests
 ```
 
 ## A. Consolidated inventory (15.1–15.4)
@@ -34,7 +34,8 @@ pnpm test         # 408 tests
 | TC-M2-S2-008 | Submit the same report again. | 409 `already_flagged`. | Pass (HTTP) |
 | TC-M2-S2-009 | As admin, press **Dismiss**. | 200; the report leaves the queue; no content changed; `flag_dismissed` audited. | Pass (HTTP) |
 | TC-M2-S2-010 | Press **Hide/cancel** with an empty reason; then with a reason. | 400 for empty; 200 with a reason: campaign cancelled / organization suspended, organizer notified, `flag_resolved` + `content_hidden` audited. | Pass (HTTP) |
-| TC-M2-S2-011 | Report a request before Module 10. | 409 `request_module_unavailable` with a clear message. | Pass (HTTP) |
+| TC-M2-S2-011 | As the hospital user, open an active H-05 request and press **Report**; submit a reason. | 200; the request appears on `/admin/flags` with its request number; duplicate report → 409 `already_flagged`; unknown request → 404. | Pass (verify-requests) |
+| TC-M2-S2-025 | On A-05, hide the flagged request with a reason. | 200; request becomes `cancelled` with `cancel_reason`; H-05 history shows the status change; hospital notification sent; `flag_resolved` + `content_hidden` audited. | Pass (verify-requests) |
 
 ## C. Audit log (16.4)
 
@@ -50,7 +51,7 @@ pnpm test         # 408 tests
 | --- | --- | --- | --- |
 | TC-M2-S2-015 | `/admin/reports?tab=donations`, apply a date range. | Donors total/by group, donations in range, campaign interest and campaign statuses. No names/phones. | Pass (HTTP) |
 | TC-M2-S2-016 | `/admin/reports?tab=inventory`. | Batch/unit totals, expiring units, low-stock rows and status counts. | Pass (HTTP) |
-| TC-M2-S2-017 | `/admin/reports?tab=requests`. | Clear "available when the hospital request module is merged" state; no crash. | Pass (HTTP) |
+| TC-M2-S2-017 | `/admin/reports?tab=requests`. | Real request totals: created, fulfilled, average hours, by status/urgency/hospital. No donor/patient details. | Pass (verify-requests) |
 | TC-M2-S2-018 | Reverse the dates. | Rejected range (page falls back to the default 30 days). | Pass (unit + page) |
 
 ## E. Settings (16.5)
@@ -72,5 +73,5 @@ pnpm test         # 408 tests
 ## Not covered here
 
 * Actual SMS delivery (Dev Outbox only; no provider configured).
-* Member 5's request report data and request hiding until Module 10 lands.
-* Member 4's donor-response figures until Module 13 lands.
+* Optional visual screenshots for the A-01/A-05/A-06/A-07/A-08 pages.
+* Request flag/hide automated coverage lives in `scripts/verify-requests.mjs` (131/131), not in this manual file.

@@ -25,11 +25,11 @@ without changing its content.
 | A-07 reports | Delivered (request tab active since Module 10) |
 | A-08 settings | Delivered |
 | Oversight cards (FR-ADM-09) | Delivered |
-| Tests | 408/408 pass (18 files) |
-| Typecheck / build | clean / 59 pages |
+| Tests | 553/553 pass (21 files) |
+| Typecheck / build | clean / 62 pages |
 | Member 2 cards | **14/14 done** (16.1 and 16.3 activated by Member 5's Module 10) |
 
-**Update, 4 December 2026:** Member 5's Module 10 added the `requests` table (migration `011_hospital_requests`),
+**Update, 5 December 2026:** Member 5's Module 10 added the `requests` table (migration `011_hospital_requests`),
 the cancel transition, the hide notification, the `FlagButton` on H-05 and the demo requests. The request
 report and request flag/hide paths are now active; see [`../member-5/MODULE-10-HOSPITAL-REQUESTS.md`](../member-5/MODULE-10-HOSPITAL-REQUESTS.md).
 

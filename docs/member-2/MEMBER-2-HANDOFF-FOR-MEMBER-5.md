@@ -32,25 +32,27 @@ Member 2's Sprint 2 work is **committed and verified**. It adds:
 * **FR-ADM-09** oversight block on `/admin`.
 * Migration `010_admin_oversight` (`flags` table + default `settings.compatibility`).
 * Demo inventory/flags in `scripts/seed.ts`.
-* Five new Member 2 test files; the whole suite is **408/408 pass**.
-* `pnpm typecheck` clean and `pnpm build` successful (59 pages).
+* Five new Member 2 test files; the whole suite is **553/553 pass** (21 files).
+* `pnpm typecheck` clean and `pnpm build` successful (**62 pages**).
 
-**What is not complete:** the request report and request flag/hide paths. They are implemented but deliberately inactive because **the `requests` table does not exist yet** — it belongs to Member 5's Module 10.
+**What is not complete:** nothing in Member 2's scope. The request report and request flag/hide paths
+are active after Member 5's Module 10 merge; `scripts/verify-requests.mjs` passes **131/131**, including
+the Member 2 integration checks.
 
-The current status is therefore **12 of 14 Member 2 Sprint 2 cards done**, with the two request-dependent cards blocked on Module 10:
+The current status is **14 of 14 Member 2 Sprint 2 cards done**:
 
-| Card | Status | Reason |
-|---|---|---|
-| 16.1 Request report | Implemented behind `relationExists("requests")` | No `requests` table |
-| 16.3 Flags and content hiding | Campaign and organization done; request target guarded | No request cancel transition |
-| 16.2 Donation report | Done | — |
-| 16.4 Audit viewer | Done | — |
-| 16.5 Settings | Done | — |
-| 16.6 Oversight | Done | — |
-| 16.7 Demo/walkthrough | Done for current modules | Request demo data awaits Module 10 |
-| 15.1–15.5 Inventory | Done | — |
+| Card | Status |
+|---|---|
+| 16.1 Request report | Done — A-07 reads the `requests` table |
+| 16.2 Donation report | Done |
+| 16.3 Flags and content hiding | Done — campaign, organization and request targets |
+| 16.4 Audit viewer | Done |
+| 16.5 Settings | Done |
+| 16.6 Oversight | Done |
+| 16.7 Demo/walkthrough | Done |
+| 15.1–15.5 Inventory | Done |
 
-For Member 5's exact obligations, jump to **section 12**.
+Section 12 is retained below as the completed integration record and the original Member 5 contract.
 
 ---
 
@@ -170,7 +172,7 @@ The counts in sections 3.1 and 3.2 describe the code commit `e91dc33`. This hand
 | `docs/WIREFRAMES.md` | A-01/A-05/A-06/A-07/A-08 delivered; counts |
 | `docs/TRACEABILITY.md` | FR-ADM-03..10 statuses |
 | `docs/TRACEABILITY-SPRINT-2.md` | Modules 15/16 rows + snapshot |
-| `docs/SPRINT-2-BACKLOG.md` | Member 2: 12 done, 2 blocked |
+| `docs/SPRINT-2-BACKLOG.md` | Member 2: 14 done |
 | `docs/member-2/IMPLEMENTATION-NOTES.md` | Full Sprint 2 implementation notes |
 | `docs/member-2/API.md` | New endpoints and audit actions |
 | `docs/member-2/DATA-MODEL.md` | `flags`, compatibility, demo data |
@@ -250,12 +252,16 @@ INSERT INTO settings (key, value) VALUES ('compatibility', '{
 ON CONFLICT (key) DO NOTHING;
 ```
 
+The migration comment above reflects the pre-Module-10 state. Member 5's migration
+`011_hospital_requests` now creates the `requests` table; the text key remains in use.
+
 ### 4.2 Why `entity_id` is text
 
-The `requests` table does not exist yet. A UUID FK to a non-existent table is impossible, and a
-request id may live in a different module's schema at merge time. `entity_id TEXT` plus a stored
-`entity_label` makes A-05 work for campaigns/organizations now and for requests later **without
-another flag migration**.
+`entity_id` was deliberately kept as TEXT so the flag queue does not require a foreign key to a
+module it does not own. At migration time the `requests` table belonged to Module 10; storing the
+target id and label in the flag keeps A-05 working for campaigns, organizations and requests without
+another flag migration. The request table now exists (`011_hospital_requests`), and the request paths
+use the same text key.
 
 ### 4.3 `flags` semantics
 
@@ -289,8 +295,8 @@ overwritten.
 | `campaigns` | A-05/A-07 | flag target; cancellation |
 | `verification_history` | A-05 | organization suspension entry |
 | `donors`, `donation_history`, `campaign_interests` | A-07 donation report | aggregate only |
-| `request_responses` | A-07 optional | guarded; Member 4/5 owns it |
-| `requests` | A-07 / request flags | **does not exist yet**; guarded |
+| `request_responses` | A-07 donation report | present from migration `012_donor_matching` |
+| `requests` | A-07 / request flags | present from migration `011_hospital_requests`; request paths active |
 
 ### 4.6 Migration rules for the next member
 
@@ -547,8 +553,8 @@ settings form.
 
 * campaign: must exist and `status = 'approved'`; label = `title_en`;
 * organization: must exist and `verification_status = 'verified'`; label = `name`;
-* request: guarded by `relationExists("requests")`; must exist and status be `open` or
-  `partially_fulfilled`; label = `request_number`;
+* request: the table is present; `open`/`partially_fulfilled` are flaggable; label =
+  `request_number`; the `relationExists` check remains only as a compatibility fallback;
 * duplicate check: same reporter + type + id + `status='open'` -> `already_flagged`;
 * inserts the flag and returns `{ ok: true, id, entityLabel }`.
 
@@ -573,7 +579,8 @@ Returns codes:
     `status='cancelled', cancelled_at=now(), updated_at=now()`; returns `organization_id`;
   * organization: update `organizations` to `verification_status='suspended'`,
     `status_reason=reason`; inserts a `verification_history` row with decision `suspended`;
-  * request: currently returns `request_module_unavailable` (see section 12);
+  * request: cancels the request, sets `cancelled_at`/`cancel_reason`, writes `request_history` and
+    returns the hospital organization id;
 * after content change, **all open flags on the same entity** become `hidden` with reviewer/time/reason;
 * returns `{ action, entityType, entityId, entityLabel, organizationId }` for the API's notification step.
 
@@ -883,10 +890,10 @@ pnpm db:seed
 
 | Gate | Result |
 |---|---|
-| `pnpm test` | **408 / 408 pass**, 18 files, 0 fail |
+| `pnpm test` | **553 / 553 pass**, 21 files, 0 fail |
 | Member 2 tests | **70** (32 Sprint 1 + 38 Sprint 2) |
 | `pnpm typecheck` | clean |
-| `pnpm build` | success; 59 pages; all new routes present |
+| `pnpm build` | success; 62 pages; all new routes present |
 | `pnpm db:seed` | migration 010 applied; inventory/flags seeded; idempotent |
 
 ### 10.3 Live checks performed
@@ -895,13 +902,13 @@ pnpm db:seed
 * `/admin/banks/[id]` 200, read-only note.
 * `/admin/audit` 200; filters and `settings_updated`, `flag_created`, `flag_dismissed`,
   `content_hidden` rows visible.
-* `/admin/reports?tab=donations|inventory` 200; `?tab=requests` 200 with guard message.
+* `/admin/reports?tab=donations|inventory` 200; `?tab=requests` 200 with real request aggregates.
 * `/admin/settings` 200; valid current settings POST 200; empty POST 400 with field errors.
 * Donor flag create 200; admin queue shows it; admin dismiss 200; queue clears; audit rows.
 * Admin hide seeded campaign flag 200: campaign `cancelled`, flag `hidden`, organizer notification
   `Campaign cancelled`, audit `content_hidden`; DB reset+seed afterward.
-* Donor `/admin` -> 307; donor admin APIs -> 403; fake ids -> 404; request flag -> 409
-  `request_module_unavailable`.
+* Donor `/admin` -> 307; donor admin APIs -> 403; fake ids -> 404; request flag -> 200 (duplicate
+  409, hide 200, hospital notified).
 * Server stopped after the checks; the code commit was clean.
 
 ### 10.4 Commands
@@ -928,26 +935,30 @@ Scripted checks can replay the cookie, but that is not a product issue.
 
 | Item | Status / impact |
 |---|---|
-| A-07 request report | Implemented but inactive until `requests` exists |
-| Request flag creation | Guarded, returns 409 `request_module_unavailable` |
-| Request hide/cancel | Guarded, returns 409 `request_module_unavailable` |
-| Donation report donor responses | `request_responses` optional; null until Module 13 |
-| Request demo data | Not seeded; needs Module 10 |
-| Screenshots A-01/A-05/A-06/A-07/A-08 | Not captured; HTTP/manual evidence exists |
+| A-07 request report | Complete and active; reads `requests` (migration `011`) |
+| Request flag creation | Complete; H-05 **Report**, `open`/`partially_fulfilled` only |
+| Request hide/cancel | Complete; cancels the request, writes history and notifies the hospital |
+| Donation report donor responses | Available from `request_responses` (Module 13) |
+| Request demo data | Seeded by `ensureMember5Demo` |
+| Screenshots A-01/A-05/A-06/A-07/A-08 | Optional visual evidence; HTTP/manual evidence exists |
 | Low-stock threshold | A-01 uses the global `monitoring.default_low_stock_threshold`, not per-bank B-05 thresholds |
 | Lists | 100 flags, 100 accounts, 50 audit rows per page |
 | Stale flag edge | A flag on a campaign that later auto-completes is not hideable; admin can dismiss. Seed now targets future approved campaigns |
 | Inventory write | Deliberately absent for admins (8.5) |
-| `requests` schema | Never created by Member 2 |
+| `requests` schema | Owned by Member 5 / Module 10; Member 2 never created it |
 
 ---
 
-## 12. MEMBER 5 INTEGRATION CONTRACT — what must happen for Member 2 to be complete
+## 12. MEMBER 5 INTEGRATION CONTRACT — completed record
 
-This is the most important section. The only missing Member 2 behaviour is the
-request-dependent part. Do not rewrite A-01/A-05/A-06/A-07/A-08; activate the guarded paths.
+> **Completed 4 December 2026.** All steps below were implemented and verified by
+> `scripts/verify-requests.mjs` (131/131). The section is retained as the integration record; it is
+> not outstanding work.
 
-### 12.1 Current state
+This section records the request-dependent integration. A-01/A-05/A-06/A-07/A-08 are complete; the
+steps below are history, not remaining work.
+
+### 12.1 State at handoff time (before Module 10)
 
 * `src/lib/admin/db-utils.ts` provides:
 
@@ -964,10 +975,11 @@ request-dependent part. Do not rewrite A-01/A-05/A-06/A-07/A-08; activate the gu
   }
   ```
 
-* `loadRequestReport` returns `null` when `requests` is absent.
-* `createFlag` returns `request_module_unavailable` when `requests` is absent.
-* `resolveFlag` returns `request_module_unavailable` for a request hide.
-* No `requests` migration exists; migrations currently end at `010_admin_oversight`.
+* `loadRequestReport` returns `null` when `requests` is absent (the active table makes this a fallback).
+* `createFlag` returns `request_module_unavailable` only when `requests` is absent.
+* `resolveFlag` now cancels a request on hide; the original pre-merge branch returned the unavailable code.
+* At handoff time no `requests` migration existed; migrations ended at `010_admin_oversight`. Member 5
+  later added `011_hospital_requests`.
 
 ### 12.2 Minimum request schema the current code expects
 
@@ -1028,7 +1040,7 @@ exist without changing Member 2.
 |---|---|---|---|
 | 1 | `src/lib/admin/reports-data.ts` -> `loadRequestReport` | Guard + queries | Keep guard; verify column/status names; adapt if Module 10 differs |
 | 2 | `src/lib/admin/flags-data.ts` -> `createFlag` request branch | Queries `request_number`, `status` | Keep; adapt names/status values if needed |
-| 3 | `src/lib/admin/flags-data.ts` -> `resolveFlag`, final `else` | Returns `request_module_unavailable` | Implement `UPDATE requests SET status='cancelled'...` and return hospital org id |
+| 3 | `src/lib/admin/flags-data.ts` -> `resolveFlag`, final `else` | Completed: cancels the request, writes history and returns the hospital org id | Historical — implemented |
 | 4 | `src/app/api/admin/flags/resolve/route.ts` hide branch | Handles campaign/organization only | Add request notification (hospital users; optionally matched donors via Member 1 service) |
 | 5 | `src/app/hospital/requests/[id]/page.tsx` (H-05) | Campaign/organization flag buttons exist only on the donor campaign page | Add the same `FlagButton` to H-05 request detail |
 | 6 | `tests/member-2/*` and `tests/member-5/*` | No request integration test | Add request report/flag/hide tests |
@@ -1146,10 +1158,13 @@ Member 2 is complete only when all of these are true:
 No new flag migration is needed. `entity_id` is text and `entity_label` snapshots `request_number`.
 `createFlag` already accepts `entityType: "request"` because `FLAG_ENTITY_TYPES` includes it.
 
-The only reasons request flagging currently fails are:
+At handoff time request flagging failed because:
 
-1. `relationExists("requests")` is false; and
-2. the H-05 screen does not yet render `FlagButton`.
+1. `relationExists("requests")` was false; and
+2. the H-05 screen did not yet render `FlagButton`.
+
+Both are now done: migration `011_hospital_requests` exists and H-05 renders the control for active
+requests.
 
 ### 12.6 Notifications
 
@@ -1277,7 +1292,7 @@ git show e91dc33 -- tests/member-2
 ### 13.5 Definition of done for this work
 
 * 14/14 Member 2 cards done (after Member 5 integration).
-* 408+ tests pass; new integration tests included.
+* 553 tests pass; new integration tests included.
 * `pnpm typecheck` and `pnpm build` clean.
 * Request report and request flags exercised with real request rows.
 * Docs/traceability/backlog updated, no "guard" caveat left.
@@ -1328,7 +1343,7 @@ git show e91dc33 -- tests/member-2
 | `docs/member-2/MODULE-15-16-ADMIN.md` | Module delivery note |
 | `docs/TRACEABILITY.md` | FR-ADM statuses |
 | `docs/TRACEABILITY-SPRINT-2.md` | Modules 14–17 Sprint 2 traceability |
-| `docs/SPRINT-2-BACKLOG.md` | Card status (Member 2 12/14) |
+| `docs/SPRINT-2-BACKLOG.md` | Card status (Member 2 14/14) |
 | `docs/WIREFRAMES.md` | Screen status |
 | `tests/member-2/SPRINT-2-MANUAL-TEST-CASES.md` | Manual/HTTP test cases |
 | `tests/member-2/SPRINT-2-RESULTS.md` | Execution evidence |
@@ -1338,9 +1353,9 @@ git show e91dc33 -- tests/member-2
 ```text
 e91dc33 feat(admin): complete Member 2 Sprint 2 administration
 48 files changed, 4777 insertions(+), 360 deletions(-)
-tests: 408/408 pass, 18 files
+tests: 553/553 pass, 21 files
 typecheck: clean
-build: 59 pages, success
+build: 62 pages, success
 
 185df82 Member 2: Added a handoff that documents my changes and implementation as well as gives context for Member 5's work that needs to be done to finish my part in Sprint 2.
 2 files changed, 1388 insertions(+)
@@ -1348,7 +1363,7 @@ build: 59 pages, success
 
 ### 14.5 Final note
 
-Do not re-implement A-01/A-05/A-06/A-07/A-08. The only work left for Member 2 is **activating the
-already-written request paths** once Member 5 supplies the `requests` table and cancel transition.
-Follow section 12, keep the guards until the table exists, and update the traceability/cards only
-after the acceptance checks pass.
+Do not re-implement A-01/A-05/A-06/A-07/A-08. All request-dependent work is complete: Member 5
+supplied the `requests` table and cancel transition, and `scripts/verify-requests.mjs` passes 131/131.
+Section 12 is retained as the completed integration record; update the traceability/cards only if a
+future change touches this area.

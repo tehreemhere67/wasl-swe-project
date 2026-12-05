@@ -218,9 +218,9 @@ read as they are. Full column list, constraints and indexes: [`DATA-MODEL.md`](D
 | Activity | Command | Result |
 | --- | --- | --- |
 | Member 2 unit tests | `pnpm test` (auto-discovered) | Sprint 1's 32 plus five Sprint 2 files (`inventory`, `settings`, `flags`, `audit`, `reports`) |
-| Whole suite | `pnpm test` | **408 / 408 pass** across 18 files |
-| Manual cases | [`MANUAL-TEST-CASES.md`](../../tests/member-2/MANUAL-TEST-CASES.md) and [`SPRINT-2-MANUAL-TEST-CASES.md`](../../tests/member-2/SPRINT-2-MANUAL-TEST-CASES.md) | Sprint 1: 16/16; Sprint 2 HTTP/browser cases in `tests/member-2/` |
-| Type check / build | `pnpm typecheck`, `pnpm build` | clean; all new routes compiled |
+| Whole suite | `pnpm test` | **553 / 553 pass** across 21 files |
+| Manual cases | [`MANUAL-TEST-CASES.md`](../../tests/member-2/MANUAL-TEST-CASES.md) and [`SPRINT-2-MANUAL-TEST-CASES.md`](../../tests/member-2/SPRINT-2-MANUAL-TEST-CASES.md) | Sprint 1: 16/16; Sprint 2 HTTP/browser cases in `tests/member-2/`; request integration in `scripts/verify-requests.mjs` (131/131) |
+| Type check / build | `pnpm typecheck`, `pnpm build` | clean; 62 pages |
 
 The 32 Sprint 1 tests cover account search and normalization, account-action validation, the
 self/last-admin rules, campaign decision validation, status mapping, reviewable states and the type
@@ -270,7 +270,7 @@ role, translated action, details and IP. Actions are translated through
 
 `/admin/reports` has a PKT date range (default last 30 days) and three tabs:
 
-* **Requests** — reads the Module 10 `requests` table (still guarded by `relationExists("requests")`). It reports created,
+* **Requests** — reads the Module 10 `requests` table (the `relationExists` guard is only a fallback for an unmigrated database). It reports created,
   fulfilled, average hours to fulfil, by status/urgency/hospital.
 * **Donation activity** — registered donors total/by group (excluding deleted accounts), donations in
   range, campaigns by status and campaign interest. Donor responses (Module 13) are shown when the
@@ -318,7 +318,7 @@ writes `settings_updated`.
 
 ```powershell
 pnpm db:seed      # applies 010_admin_oversight, inventory batches and demo flags
-pnpm test         # 408 tests
+pnpm test         # 553 tests
 pnpm dev          # http://localhost:3000, administrator: admin@wasl.pk / WaslAdmin#2026
 ```
 

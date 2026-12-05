@@ -6,8 +6,8 @@ and Oversight)
 
 **Delivered:** A-02 verification queue extensions; A-03 account management; A-04 campaign review;
 A-01 consolidated inventory and bank drill-down; A-05 flags/content hiding; A-06 audit viewer;
-A-07 reports; A-08 settings; the oversight block. Request-dependent parts are guarded until
-Module 10 lands.
+A-07 reports; A-08 settings; the oversight block. Request reporting, flagging and hiding are active
+after Member 5's Module 10 merge.
 
 ## Contents
 
@@ -22,7 +22,7 @@ Module 10 lands.
 | `MANUAL-TEST-CASES.md` | Sprint 1's 16 browser/administrator cases |
 | `SPRINT-2-MANUAL-TEST-CASES.md` | Sprint 2 cases for A-01/A-05/A-06/A-07/A-08 and oversight |
 | `TEST-RESULTS.md` | Sprint 1 execution summary |
-| `SPRINT-2-RESULTS.md` | Sprint 2 execution summary (408/408, build, live checks) |
+| `SPRINT-2-RESULTS.md` | Sprint 2 execution summary (553/553, 62-page build, request integration) |
 | `results/` | Captured output |
 
 ## Run

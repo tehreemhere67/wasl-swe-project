@@ -6,7 +6,7 @@ request table (migration `011_hospital_requests`) was merged.
 A-07 `/admin/reports`, A-08 `/admin/settings`, oversight block on `/admin`.
 **Migration:** `010_admin_oversight` (`flags`, `settings.compatibility`).
 **Tests:** five unit-test files under [`tests/member-2/`](../../tests/member-2/README.md); whole suite
-408/408.
+553/553 across 21 files.
 **Docs:** [`IMPLEMENTATION-NOTES.md`](IMPLEMENTATION-NOTES.md), [`API.md`](API.md),
 [`DATA-MODEL.md`](DATA-MODEL.md), [`USER-MANUAL-ADMIN.md`](USER-MANUAL-ADMIN.md).
 
@@ -20,7 +20,7 @@ A-07 `/admin/reports`, A-08 `/admin/settings`, oversight block on `/admin`.
 | 15.4 Expiring and low-stock indicators | warning windows from `settings.monitoring`; threshold badge |
 | 15.5 Demo data and integration checks | `ensureMember2Demo` seeds both verified banks with mixed stock |
 | 16.1 Request report (A-07) | active; reads the Module 10 `requests` table (the `relationExists` guard stays as a safety net) |
-| 16.2 Donation activity report | donors, donations, campaign interest and campaign status; responses guarded |
+| 16.2 Donation activity report | donors, donations, campaign interest and campaign status; donor responses read from `request_responses` |
 | 16.3 Flags and content hiding | `flags` table, `POST /api/flags`, admin queue, hide/dismiss, notifications |
 | 16.4 Audit log viewer | `/admin/audit` with action/role/text/date filters and paging |
 | 16.5 Administrator settings | `/admin/settings` + `POST /api/admin/settings`; matching, monitoring, compatibility, areas |
@@ -34,19 +34,19 @@ A-07 `/admin/reports`, A-08 `/admin/settings`, oversight block on `/admin`.
   never shown as available.
 * Expiring and low-stock use the administrator's settings, so A-08 changes affect A-01 immediately.
 * The administrator can see every bank's inventory but has **no inventory write route** (8.5).
-* A-05 stores the target label on the flag, so the queue works before the request table exists. One
+* A-05 stores the target label on the flag, so the queue remains independent of the target table. One
   open flag per reporter per item; hiding closes every open flag on that content.
 * A-08 validates every value and writes all four settings rows in one transaction, then audits
   `settings_updated`.
-* Request-dependent code is feature-guarded with `relationExists("requests")`; it never guesses or
-  creates Module 10's schema.
+* Request-dependent code keeps `relationExists("requests")` as a compatibility guard, but the
+  Module 10 table is present and the request report/flag/hide paths are active.
 
 ## Dependencies
 
 * **Member 3:** `inventory_batches`, `inventory_reservations`; A-01 reuses their availability rule.
 * **Member 4:** campaign rows for A-05/A-07; the matching module should read
   `settings.matching` and `settings.compatibility`.
-* **Member 5:** the `requests` table and cancel transition activate 16.1 and request hiding.
+* **Member 5:** supplied the `requests` table and cancel transition; 16.1 and request hiding are active.
 * **Member 1:** sessions, guards, audit, notifications, i18n, shell.
 
 ## Verify

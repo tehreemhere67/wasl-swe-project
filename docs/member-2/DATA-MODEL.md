@@ -64,7 +64,7 @@ Additive only: one new table plus one new `settings` row. Nothing is dropped or 
 | `id` | `UUID PRIMARY KEY DEFAULT gen_random_uuid()` | flag id |
 | `reporter_user_id` | `UUID REFERENCES users (id) ON DELETE SET NULL` | who reported it |
 | `entity_type` | `TEXT NOT NULL CHECK (entity_type IN ('request','campaign','organization'))` | what was reported |
-| `entity_id` | `TEXT NOT NULL` | target id as text; the request table does not exist yet |
+| `entity_id` | `TEXT NOT NULL` | target id as text; keeps the flag queue independent of the target table and works for campaigns, organizations and requests |
 | `entity_label` | `TEXT NOT NULL` | title/name/number captured at report time, so the queue never depends on another module's table |
 | `reason` | `TEXT NOT NULL CHECK (char_length(reason) BETWEEN 3 AND 500)` | the user's reason |
 | `status` | `TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open','hidden','dismissed'))` | A-05 queue state |
@@ -114,7 +114,7 @@ Whole blood and red blood cells use the matrix; platelets and plasma require the
 | `organizations` | organization name, type and `verification_status` (A-02, A-03) |
 | `organization_documents` | supporting documents opened from A-02 (DR-04) |
 | `verification_history` | the decision history shown on A-02 |
-| `audit_log` | written by all three routes (FR-ADM-05); the A-06 viewer is Sprint 2 |
+| `audit_log` | written by all three routes (FR-ADM-05); the A-06 viewer is delivered |
 | `notifications` | decision notices (A-02 organization notice, A-04 organizer notice) |
 | `settings` | A-08 reads/writes `matching`, `monitoring`, `karachi_areas`, `compatibility`; campaign forms (Member 4) read `karachi_areas` |
 

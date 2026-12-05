@@ -224,9 +224,10 @@ mean the route is in the wrong folder.
 | `reason` | text | 3–500 characters |
 
 The target label is resolved and stored with the flag, so the admin queue does not depend on another
-module's table. The request target returns `409 request_module_unavailable` until Member 5's request
-table is merged. A second open flag by the same user on the same content returns
-`409 already_flagged`.
+module's table. The request target is active: it accepts `open` or `partially_fulfilled` requests and
+uses `request_number` as the label. A second open flag by the same user on the same content returns
+`409 already_flagged`. `request_module_unavailable` is retained only as a compatibility fallback for a
+database where migration `011_hospital_requests` has not been applied.
 
 | Status | Meaning |
 | --- | --- |
@@ -234,7 +235,7 @@ table is merged. A second open flag by the same user on the same content returns
 | `400` | validation errors |
 | `401` / `403` | not signed in / cross-origin |
 | `404` | target not found |
-| `409` | `not_visible`, `already_flagged` or `request_module_unavailable` |
+| `409` | `not_visible`, `already_flagged`, or `request_module_unavailable` only if the request table is absent |
 
 ### `POST /api/admin/flags/resolve` — administrator
 
@@ -244,12 +245,12 @@ table is merged. A second open flag by the same user on the same content returns
 
 | Action | Effect |
 | --- | --- |
-| `hide` | A **campaign** is cancelled (`status = cancelled`, `cancelled_at`), an **organization** is suspended (`verification_status = suspended`, `status_reason`, a `verification_history` row), and all open flags on that content become `hidden`. A reason (≥ 3 characters) is required. The affected organizer/organization is notified. Request hiding is wired after Module 10. |
+| `hide` | A **campaign** is cancelled (`status = cancelled`, `cancelled_at`), an **organization** is suspended (`verification_status = suspended`, `status_reason`, a `verification_history` row), and a **request** is cancelled (`status = cancelled`, `cancelled_at`, `cancel_reason`) with a `request_history` row. All open flags on that content become `hidden`. A reason (≥ 3 characters) is required. The affected organizer/organization/hospital is notified. |
 | `dismiss` | The flag becomes `dismissed`; the content is unchanged. Reason optional. |
 
-Errors: `400` validation, `401`, `403`, `404`, `409` (`already_resolved`, `not_hideable`,
-`request_module_unavailable`). Audit: `flag_created`, `flag_resolved` + `content_hidden`, or
-`flag_dismissed`.
+Errors: `400` validation, `401`, `403`, `404`, `409` (`already_resolved`, `not_hideable`, or
+`request_module_unavailable` only if the request table is absent). Audit: `flag_created`,
+`flag_resolved` + `content_hidden`, or `flag_dismissed`.
 
 ---
 

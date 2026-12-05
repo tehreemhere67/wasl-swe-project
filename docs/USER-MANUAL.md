@@ -1,12 +1,13 @@
-# Wasl — User Manual (Sprint 1)
+# Wasl — User Manual
 
 Wasl connects blood donors, hospitals, blood banks and campaign organizers in Karachi.
-This manual explains every screen that is working in **Sprint 1**. Screens planned for Sprint 2
-(hospital blood requests, donor matching and responses, the administrator dashboard and reports)
-are not part of this manual.
+This manual explains the screens that are currently working. The Sprint 2 hospital request,
+donor matching/response, administrator dashboard and report screens are included where they are
+delivered.
 
-> **Screenshots:** captured from the running Sprint 1 application with the seeded demo accounts.
-> Each section shows its relevant screens; the full set is in [`screenshots/`](screenshots/).
+> **Screenshots:** captured from the running application with the seeded demo accounts; some later
+> Sprint 2 screens may not yet have images. Each section shows its relevant screens; the full set is
+> in [`screenshots/`](screenshots/).
 
 ## Contents
 1. Getting started
@@ -223,7 +224,7 @@ Demo login: `admin@wasl.pk` / `WaslAdmin#2026`.
   the report. The affected organization is notified.
 * **Audit log** — every significant action with time, user, action and details; filter by action, role, text or date.
 * **Reports** — aggregate-only request, donation-activity and inventory figures for a chosen Karachi date range.
-  The request tab and request flags wait for the hospital request module (Module 10).
+  The request tab reads the hospital request module (Module 10); request flags are also active.
 * **Settings + areas** — matching distances/weights, monitoring thresholds and expiry windows, the blood-group
   compatibility table and the Karachi area list. Every save is audited.
 

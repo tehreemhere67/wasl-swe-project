@@ -54,8 +54,8 @@ Module 14 integration contract: [`member-1/MODULE-14-NOTIFICATIONS.md`](member-1
 | **FR-ADM-04** — users flag content; administrator flag queue | `flags` table (`010_admin_oversight`), `POST /api/flags`, `/admin/flags`; one open flag per reporter/item | `tests/member-2/flags.test.ts`; live create/duplicate/dismiss checks | Implemented for requests, campaigns and organizations |
 | **FR-ADM-03** — cancel/hide content with reason, notify organization | `POST /api/admin/flags/resolve`: campaign → cancelled, organization → suspended + verification history; bilingual notification | live dismiss; hide validation; code review | Implemented — hiding a request cancels it and notifies the hospital (`notifyRequestHidden`) |
 | **FR-ADM-05** — audit log viewable by administrators | `/admin/audit`, `listAuditEntries` (action/role/text/PKT date filters, paging), translated actions | `tests/member-2/audit.test.ts`; live filters and audit rows | Implemented |
-| **FR-ADM-07** — request report by date range | `loadRequestReport` behind `relationExists("requests")`; A-07 Requests tab | guarded live state 200; SQL prepared for the agreed request schema | Implemented and active (reads `requests`, migration `011`) |
-| **FR-ADM-08** — donation activity report, aggregate only | `loadDonationReport`: donors/by group, donations, campaign interest, campaigns by status; responses guarded | live donation tab 200; no donor PII selected | Implemented; responses wait for Module 13 |
+| **FR-ADM-07** — request report by date range | `loadRequestReport` reads `requests`; A-07 Requests tab active (guard remains only as a fallback) | live 200; `verify-requests.mjs` A-07 checks | Implemented and active (reads `requests`, migration `011`) |
+| **FR-ADM-08** — donation activity report, aggregate only | `loadDonationReport`: donors/by group, donations, campaign interest, campaigns by status; donor responses from `request_responses` | live donation tab 200; no donor PII selected | Implemented |
 | **FR-ADM-09** — pending registrations/campaigns/flags with waiting time | `loadOversight` + three **Waiting for you** cards on A-01 | live `/admin` 200 with counts and oldest wait | Implemented |
 | **FR-ADM-10 / NFR-MAIN-01** — administrator-maintained values without code change | `/admin/settings` + `POST /api/admin/settings`, four settings rows in one transaction, `settings_updated` audit | `tests/member-2/settings.test.ts`; live valid 200 / invalid 400 | Implemented |
 | Aggregate-only privacy (A-07) | report queries never select donor names/phones; privacy note on the page | live page; code review | Implemented |
@@ -64,13 +64,13 @@ Member 2 implementation notes: [`member-2/MODULE-15-16-ADMIN.md`](member-2/MODUL
 
 ## Verification snapshot
 
-| Check | Result (2 Dec 2026) |
+| Check | Result (5 Dec 2026) |
 | --- | --- |
-| Unit suite | **408 / 408 pass** across 18 files (five new Member 2 files) |
+| Unit suite | **553 / 553 pass** across 21 files |
 | TypeScript | `tsc --noEmit` clean |
-| Production build | compiled successfully; 59 pages; A-01/A-05/A-06/A-07/A-08 routes present |
-| Migration | `010_admin_oversight` applied; `flags` and `settings.compatibility` present |
-| Live checks | admin pages 200; bank drill-down 200; settings save 200; flag create/dismiss 200; invalid/duplicate/non-admin/request-guard statuses correct |
+| Production build | compiled successfully; **62 pages**; A-01/A-05/A-06/A-07/A-08 routes present |
+| Migration | `010_admin_oversight` + `011_hospital_requests` applied; flags, compatibility and requests present |
+| Live checks | admin pages 200; bank drill-down 200; settings save 200; flag create/dismiss/hide 200; request flag/hide checks 131/131 |
 
 ## Module 10 — hospital blood requests (Member 5)
 
@@ -86,7 +86,7 @@ Member 2 implementation notes: [`member-2/MODULE-15-16-ADMIN.md`](member-2/MODUL
 | **FR-REQ-09** — My requests: active vs history, filter pills | H-07 `/hospital/requests`; `splitRequests`, `normalizeFilter` | unit (lists); live filter checks | Implemented |
 | **FR-REQ-10** — delivery date | see Module 17 table; `checkDeliveryDate` | unit (today / yesterday / after needed-by / equal / Karachi midnight) | Implemented |
 | **FR-DON-13** — donor contact only for Willing donors | `visibleDonorContact`; H-05 donors card | unit | Implemented; rows appear when a donor answers Willing (Module 13) |
-| **FR-ADM-03/04/07 integration** | `resolveFlag` request branch, `notifyRequestHidden`, `FlagButton` on H-05, A-07 request tab | `scripts/verify-requests.mjs` §7 | Implemented |
+| **FR-ADM-03/04/07 integration** | `resolveFlag` request branch, `notifyRequestHidden`, `FlagButton` on H-05, A-07 request tab | `scripts/verify-requests.mjs` 131/131 | Implemented |
 
 Full contract and screen-by-screen notes: [`member-5/MODULE-10-HOSPITAL-REQUESTS.md`](member-5/MODULE-10-HOSPITAL-REQUESTS.md).
 
