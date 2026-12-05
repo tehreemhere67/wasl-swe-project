@@ -32,6 +32,7 @@ export const notifications: DictionaryPart = {
     "notif.category.request_updated": "Request update",
     "notif.category.general": "General",
     "notif.viewAll": "View all notifications",
+    "notif.back": "Back to your dashboard",
     "notif.errorMarkRead": "Could not update the notification. Try again.",
   },
   ur: {
@@ -60,6 +61,7 @@ export const notifications: DictionaryPart = {
     "notif.category.request_updated": "درخواست کی تبدیلی",
     "notif.category.general": "عمومی",
     "notif.viewAll": "تمام اطلاعات دیکھیں",
+    "notif.back": "اپنے ڈیش بورڈ پر واپس",
     "notif.errorMarkRead": "اطلاع اپ ڈیٹ نہیں ہو سکی۔ دوبارہ کوشش کریں۔",
   },
 };

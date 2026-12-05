@@ -1,12 +1,12 @@
 # Wasl — Sprint 2 traceability (in progress)
 
-Maps the Sprint 2 requirements worked on so far (Modules 10, 14, 15, 16 and 17) to implementation,
+Maps the Sprint 2 requirements worked on so far (Modules 10–17) to implementation,
 documentation and evidence. Sprint 1 traceability remains in [`TRACEABILITY.md`](TRACEABILITY.md).
 
 **Status:** Module 14 foundation implemented; Module 17 documentation updated, implementation pending
 cards 17.3–17.6 (the delivery-date field itself is built into Module 10, see below); **Modules 15 and 16
-delivered by Member 2**; **Module 10 delivered by Member 5** (the request table, so the A-07 request
-report and request hiding are now active). Last verified: 4 December 2026.
+delivered by Member 2**; **Module 10 delivered by Member 5**; **Modules 11 and 12 delivered by Member 3**
+(bank request list and offers); **Module 13 delivered by Member 4**. Last verified: 5 December 2026.
 
 ## Module 14 — request-related notification workflows (Member 1)
 
@@ -19,7 +19,7 @@ report and request hiding are now active). Last verified: 4 December 2026.
 | **FR-NOT-09** — edited / closed notices | `notifyRequestChanged()` service function | Unit tests for updated/closed content | Foundation implemented; trigger from Module 10 pending |
 | **FR-NOT-10** — delivery status, retry, dedupe | `notification_deliveries` table (migration `009_request_notifications`); `dedupeKeyFor()`; `shouldRetryDelivery()` 3×/5 min; `retryFailedRequestDeliveries()` | Dedupe and retry unit tests | Foundation implemented |
 | **FR-NOT-11** — escalation support | Transport/dedupe hooks documented for Module 13's escalation sweep (`docs/member-1/MODULE-14-NOTIFICATIONS.md`) | Policy tests; `matching-rules.test.ts` (timing, once-only, willing count) | Implemented: Urgent next 50 after 2 h, Critical +10 km after 30 min (run when pages load, no background scheduler) |
-| **FR-NOT-02** — response / offer notices to hospital | `notifyHospitalOfResponse()`, `notifyHospitalOfOffer()` | Content tests | Foundation implemented; triggers pending Modules 12/13 |
+| **FR-NOT-02** — response / offer notices to hospital | `notifyHospitalOfResponse()`, `notifyHospitalOfOffer()` | Content tests | Implemented — Module 12 offers and Module 13 responses trigger it |
 | **FR-NOT-01 / FR-DON-12** — privacy | Willing response reveals donor contact; declined/withdrawn do not | Response-content unit tests | Foundation implemented |
 
 Module 14 integration contract: [`member-1/MODULE-14-NOTIFICATIONS.md`](member-1/MODULE-14-NOTIFICATIONS.md).
@@ -106,3 +106,25 @@ Full contract and screen-by-screen notes: [`member-5/MODULE-10-HOSPITAL-REQUESTS
 | **FR-NOT-02** hospital notified of a response | `notifyHospitalOfResponse` (Willing, Withdrawn) | live | Implemented |
 | **FR-NOT-03** "Donation completed" added to the donor's history (Recorded by org) | `recordDonorOutcome` | live outcome flow | Implemented |
 | **FR-NOT-11** escalation | `sweepEscalations` | unit; live (matching runs on seeded requests) | Implemented |
+
+## Module 11 — broadcasting requests to blood banks (Member 3)
+
+| Requirement | Implementation | Tests / evidence | Status |
+| --- | --- | --- | --- |
+| **FR-REQ-07** — banks see every active request | `src/lib/bank-requests/data.ts` (`listBroadcastRequests`), B-06 `/bank/requests`; expired requests swept first | `MANUAL-TEST-CASES-SPRINT2.md` S2-M3-01; live 200 | Implemented |
+| 11.2 — matching stock | `ownAvailableUnits()` (approved, unexpired, unreserved, unarchived), shown per request | S2-M3-02 | Implemented |
+| 11.3 — new-request notifications | Member 1's `notifyBanksOfNewRequest()`, called by request creation with `findMatchingBanks()` (Member 5); SMS honours each bank's `bank_monitoring_settings.sms_alerts` | Member 1/5 unit tests; live create → bank notification | Implemented (Members 5 + 1, verified here) |
+| 11.4 — change / closure notices | Member 1's `notifyRequestChanged()`; its bank audience includes banks that were notified **or** offered (`request_offers`) | live edit/cancel notices | Implemented (audience completed by Module 12) |
+| 11.5 — list details, filters, empty state | B-06 filter pills (`?filter=all\|matching\|urgent`), per-row urgency/needed-by/units/matches | S2-M3-03 | Implemented |
+| 11.6 — demo data and integration checks | seed requests + inventory; one demo offer on a fresh database | `pnpm db:seed`; live walkthrough | Implemented |
+
+## Module 12 — blood-bank offers and reservations (Member 3)
+
+| Requirement | Implementation | Tests / evidence | Status |
+| --- | --- | --- | --- |
+| **12.1** offer units from B-06 | `src/lib/offers/data.ts` (`createOffer`), `POST /api/bank/requests/[id]/offers`, `src/components/forms/offer-request.tsx` | S2-M3-04 | Implemented |
+| **12.2** validation and one active offer | `validateOfferInput()` (positive, ≤ available stock, reserve ≤ offer/batch), partial unique index `uq_request_offers_active`, stock re-checked inside the transaction | `tests/member-3/unit/offer-rules.test.ts`; S2-M3-05/06 | Implemented |
+| **12.3** optional reservation + 6-hour hold | `inventory_reservations` row with `request_id`, `Reserved −N` movement; batch availability drops | S2-M3-07; live 6 → 4 available / 2 reserved | Implemented |
+| **12.4** release on withdraw / close / expiry | `withdrawOffer()`; `releaseOffersForClosedRequests()` at the hospital status route, hospital layout and B-06; `Reservation released +N`; released offers are marked `withdrawn` (migration `014`) | S2-M3-08/10; live cancel → first H-05 load already hides the offer | Implemented |
+| **12.5** hospital offer visibility | Member 5's `loadBankOffers()` reads `request_offers` (contract §8 of the Module 10 note); bank, units, reserved, time, phone | S2-M3-09 | Implemented (Member 5 screen, no change needed) |
+| **12.6** notification + demo data | `notifyHospitalOfOffer()` on creation; `ensureOfferDemo()` in the seed | S2-M3-11; live notification | Implemented |

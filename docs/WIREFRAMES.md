@@ -81,7 +81,7 @@ coming. That keeps the demo walkable and fixes the integration points for the ow
 | **B-03** | Add / edit batch | `/bank/inventory/new` and `/bank/inventory/[id]/edit` | **Delivered** | M4 | Group, component, units, status, expiry with the inline expiry error line, Save; the same form edits and approves an existing batch (Member 3) |
 | **B-04** | Batch detail + movements | `/bank/inventory/[id]` | **Delivered** | M4 | Summary line (Added/Reserved/Issued totals), full movement history with who-and-when, Issue / Discard / Mark expired / Transfer / Correct actions, reservations card, "Remove from list" when empty (Member 3) |
 | **B-05** | Settings | `/bank/settings` | **Delivered** | M7 | Low-stock thresholds per blood group **and** component (default 5), expiry warning windows (platelets 2 d, whole blood/RBC 7 d, plasma 30 d — A-31), SMS alerts checkbox, Save (Member 3) |
-| **B-06** | Open requests + offer | `/bank/requests` | Sprint 2 reserved | M5 | Request row with hospital verified mark and urgency, "Offers Units (+ reserve)", "Matches my stock" |
+| **B-06** | Open requests + offer | `/bank/requests` | **Delivered** | M11/M12 (Member 3) | Open and Partially fulfilled requests with hospital ✓, urgency, needed-by, units, "Matches my stock: N units", filter pills, and an offer form with optional 6-hour reservation + Withdraw; the hospital sees offers on H-05 (Member 3, Sprint 2) |
 | **B-07** | Record donation | `/bank/record-donation` | Sprint 1 target | M3 | Donor phone, date, "only that a donation took place" note, Save |
 
 ## Donor area (D)

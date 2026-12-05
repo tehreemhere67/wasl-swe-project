@@ -205,20 +205,20 @@ The complete Sprint 2 board, grouped by member.
 
 ### Member 3
 
-- [ ] Module 11 — 11.1 Open requests visible to blood banks (B-06)
-- [ ] Module 11 — 11.2 Matching-stock bank selection
-- [ ] Module 11 — 11.3 New-request notifications to blood banks
-- [ ] Module 11 — 11.4 Request change and closure notifications
-- [ ] Module 11 — 11.5 Bank request list details
-- [ ] Module 11 — 11.6 Broadcast demo data and integration checks
-- [ ] Module 12 — 12.1 Offer units from B-06
-- [ ] Module 12 — 12.2 Offer validation and rules
-- [ ] Module 12 — 12.3 Optional reservation and hold
-- [ ] Module 12 — 12.4 Reservation release and expiry
-- [ ] Module 12 — 12.5 Hospital offer visibility (H-05)
-- [ ] Module 12 — 12.6 Offer notifications and demo data
-- [ ] Tests and results for Modules 11 and 12
-- [ ] Documentation update for Modules 11 and 12
+- [x] Module 11 — 11.1 Open requests visible to blood banks (B-06)
+- [x] Module 11 — 11.2 Matching-stock bank selection
+- [x] Module 11 — 11.3 New-request notifications to blood banks
+- [x] Module 11 — 11.4 Request change and closure notifications
+- [x] Module 11 — 11.5 Bank request list details
+- [x] Module 11 — 11.6 Broadcast demo data and integration checks
+- [x] Module 12 — 12.1 Offer units from B-06
+- [x] Module 12 — 12.2 Offer validation and rules
+- [x] Module 12 — 12.3 Optional reservation and hold
+- [x] Module 12 — 12.4 Reservation release and expiry
+- [x] Module 12 — 12.5 Hospital offer visibility (H-05)
+- [x] Module 12 — 12.6 Offer notifications and demo data
+- [x] Tests and results for Modules 11 and 12
+- [x] Documentation update for Modules 11 and 12
 
 ### Member 4
 

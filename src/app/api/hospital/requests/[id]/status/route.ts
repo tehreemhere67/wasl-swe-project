@@ -9,6 +9,7 @@ import {
 } from "@/lib/requests/data";
 import { hospitalGuard } from "@/lib/requests/guard";
 import { isUuid, validateCancelReason } from "@/lib/requests/rules";
+import { releaseOffersForClosedRequests } from "@/lib/offers/data";
 
 /**
  * POST /api/hospital/requests/[id]/status - the H-05 / H-06 status actions (FR-REQ-03, A-15).
@@ -72,6 +73,13 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
         ...(action === "cancel" ? { reason: result.request.cancelReason } : {}),
       },
     });
+
+    // 12.4: releasing here (not on the next read) means H-05 never renders an
+    // offer against a request that was just closed.
+    if (result.request.status === "cancelled" || result.request.status === "fulfilled") {
+      await releaseOffersForClosedRequests();
+    }
+
     return json({
       ok: true,
       status: result.request.status,

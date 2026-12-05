@@ -72,3 +72,23 @@ acknowledge it, and confirm a hospital is refused (403) and redirected away from
   data afterwards with `npm run db:reset && npm run db:seed`.
 - Manual cases were executed by Member 3 on the local app; the automated script was
   executed against the same running server.
+
+---
+
+# Sprint 2 — Modules 11 + 12 (5 December 2026)
+
+| Check | Result |
+| --- | --- |
+| `npm run typecheck` | clean |
+| `npm test` | **552 / 552** (10 new offer-rule tests in `unit/offer-rules.test.ts`) |
+| B-06 list | 3 active requests, urgency order, hospital badge, filters, matching stock |
+| Offer 2 units + reserve 2 | `{"ok":true}`; batch 6 → 4 available, 2 reserved; `Reserved −2` recorded |
+| H-05 (hospital) | "Bank offers — Karachi Blood Bank — 2 unit(s) offered, 2 reserved" + phone |
+| Duplicate offer | refused `bank.offer.error.exists` |
+| Over-offer (5 against 2 needed) | refused `bank.offer.error.tooMany` |
+| Withdraw | availability back to 6; `Reservation released +2` |
+| `?filter=urgent` | only REQ-2026-0001 and REQ-2026-0002 |
+
+Manual browser cases for this sprint: [`MANUAL-TEST-CASES-SPRINT2.md`](MANUAL-TEST-CASES-SPRINT2.md)
+— **12 / 12 pass**, executed 5 December 2026 (including the release-on-close case that
+initially failed and was fixed). Design notes: [`docs/member-3/SPRINT2-NOTES.md`](../../docs/member-3/SPRINT2-NOTES.md).

@@ -800,4 +800,52 @@ CREATE UNIQUE INDEX IF NOT EXISTS uq_donation_history_request_donor
   WHERE request_id IS NOT NULL AND donor_id IS NOT NULL;
 `,
   },
+
+  // Member 3, Sprint 2: Module 12 bank offers. Column names follow the contract in
+  // docs/member-5/MODULE-10-HOSPITAL-REQUESTS.md §8 so H-05 lights up unchanged.
+  // A reservation links to the inventory reservation that holds the units (12.3).
+  {
+    id: "013_request_offers",
+    name: "Blood-bank offers against hospital requests, with an optional inventory reservation (M12)",
+    sql: `
+CREATE TABLE IF NOT EXISTS request_offers (
+  id                   UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  request_id           UUID NOT NULL REFERENCES requests (id) ON DELETE CASCADE,
+  bank_organization_id UUID NOT NULL REFERENCES organizations (id) ON DELETE CASCADE,
+  units                INTEGER NOT NULL CHECK (units > 0),
+  reserved_units       INTEGER NOT NULL DEFAULT 0 CHECK (reserved_units >= 0),
+  status               TEXT NOT NULL DEFAULT 'offered'
+                       CHECK (status IN ('offered', 'reserved', 'withdrawn', 'released')),
+  reservation_id       UUID REFERENCES inventory_reservations (id) ON DELETE SET NULL,
+  note                 TEXT,
+  created_at           TIMESTAMPTZ NOT NULL DEFAULT now(),
+  withdrawn_at         TIMESTAMPTZ,
+  CHECK (reserved_units <= units)
+);
+
+CREATE INDEX IF NOT EXISTS idx_request_offers_request
+  ON request_offers (request_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_request_offers_bank
+  ON request_offers (bank_organization_id, status);
+
+-- 12.2: one active offer per bank per request. Withdrawn/released offers are history.
+CREATE UNIQUE INDEX IF NOT EXISTS uq_request_offers_active
+  ON request_offers (request_id, bank_organization_id)
+  WHERE status IN ('offered', 'reserved');
+`,
+  },
+
+  // Member 3, Sprint 2 fix: when a request closes, the offer is withdrawn for good.
+  // H-05 hides 'withdrawn' offers; 'released' only described the hold, so released
+  // offers stayed visible on a closed request. Normalise existing rows.
+  {
+    id: "014_offer_release_is_withdrawn",
+    name: "Mark auto-released offers as withdrawn so closed requests no longer show them (M12)",
+    sql: `
+UPDATE request_offers
+   SET status = 'withdrawn',
+       withdrawn_at = COALESCE(withdrawn_at, now())
+ WHERE status = 'released';
+`,
+  },
 ];

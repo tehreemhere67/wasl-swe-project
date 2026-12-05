@@ -642,6 +642,73 @@ async function ensureMember5Demo(db: Awaited<ReturnType<typeof connect>>): Promi
 }
 
 /**
+ * Member 3 Sprint 2 (12.6): one demo bank offer on an open request, without a reservation,
+ * so the hospital's H-05 "Bank offers" panel and the bank's B-06 "Your offer" state are not
+ * empty after a fresh seed. Idempotent: skipped when any offer already exists, when no open
+ * request matches an approved batch, or before migration 013 has run.
+ */
+async function ensureOfferDemo(db: Awaited<ReturnType<typeof connect>>): Promise<void> {
+  const table = await db.query<{ present: string | null }>(
+    "SELECT to_regclass('public.request_offers')::text AS present",
+  );
+  if (!table.rows[0]?.present) return;
+
+  const existing = await db.query<{ count: string }>("SELECT count(*)::text AS count FROM request_offers");
+  if (Number(existing.rows[0]?.count ?? 0) > 0) {
+    console.log("  = bank offers already exist");
+    return;
+  }
+
+  const open = await db.query<{
+    id: string;
+    blood_group: string;
+    component: string;
+    units: number | string;
+    units_received: number | string;
+  }>(
+    `SELECT id, blood_group, component, units, units_received
+       FROM requests
+      WHERE status IN ('open', 'partially_fulfilled')
+      ORDER BY needed_by ASC
+      LIMIT 1`,
+  );
+  const request = open.rows[0];
+  if (!request) return;
+
+  const remaining = Number(request.units) - Number(request.units_received);
+  if (remaining <= 0) return;
+
+  const batch = await db.query<{ id: string; organization_id: string; units: number | string }>(
+    `SELECT b.id, b.organization_id, b.units
+       FROM inventory_batches b
+       JOIN organizations o ON o.id = b.organization_id
+      WHERE o.type = 'blood_bank'
+        AND o.verification_status = 'verified'
+        AND b.archived_at IS NULL
+        AND b.status = 'approved'
+        AND b.expires_at > now()
+        AND b.blood_group = $1
+        AND b.component = $2
+      ORDER BY b.expires_at ASC
+      LIMIT 1`,
+    [request.blood_group, request.component],
+  );
+  const match = batch.rows[0];
+  if (!match) return;
+
+  const units = Math.min(2, remaining, Number(match.units));
+  if (units < 1) return;
+
+  await db.query(
+    `INSERT INTO request_offers
+       (request_id, bank_organization_id, units, reserved_units, status, note)
+     VALUES ($1, $2, $3, 0, 'offered', 'Demo offer (no reservation)')`,
+    [request.id, match.organization_id, units],
+  );
+  console.log("  + demo bank offer on an open request");
+}
+
+/**
  * Member 4 Sprint 2 (13.12): demo donors for matching. Different blood groups, areas, availability,
  * contact choices and last-donation dates, so every matching rule can be seen on screen:
  * compatible and incompatible groups, near and far areas, an Unavailable donor, a donor with urgent
@@ -716,6 +783,7 @@ async function main() {
     await ensureMember2Demo(db); //Member 2 Sprint 2: A-01 dashboard batches and A-05 demo flags
     await ensureMember5Demo(db); //Member 5 Sprint 2: H-01, H-04..H-07 demo blood requests
     await ensureMember4Matching(db, passwordHash); //Member 4 Sprint 2: Module 13 demo donors
+    await ensureOfferDemo(db); //Member 3 Sprint 2: Module 12 demo bank offer
     await adminQueueNotification(db);
 
     console.log("");
