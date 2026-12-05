@@ -41,6 +41,9 @@ export type AuditAction =
   | "inventory_movement_recorded"
   | "inventory_settings_updated"
   | "inventory_alert_acknowledged"
+  // Member 3 Sprint 2: Module 12 bank offers. Additive only.
+  | "request_offer_created"
+  | "request_offer_withdrawn"
   // Member 4 Sprint 1: M3 donor profile / history, M6 campaigns. Additive only.
   | "donor_profile_updated"
   | "donor_account_deleted"

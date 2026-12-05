@@ -4,6 +4,7 @@ import { requireRole, requireVerifiedOrganization } from "@/lib/auth/guards";
 import { getLocale } from "@/lib/i18n/server";
 import { createTranslator } from "@/lib/i18n";
 import { sweepEscalations } from "@/lib/matching/data";
+import { releaseOffersForClosedRequests } from "@/lib/offers/data";
 import { sweepExpiredRequests } from "@/lib/requests/data";
 
 /** Hospital area (H-01..H-07). Only verified hospitals get past the guard. */
@@ -26,6 +27,13 @@ export default async function HospitalLayout({ children }: { children: ReactNode
     await sweepEscalations();
   } catch (error) {
     console.error("[hospital layout] escalation sweep failed", error);
+  }
+  // 12.4: a request closed from this side releases the bank offers immediately, so
+  // H-05 never shows an offer against a fulfilled/cancelled/expired request.
+  try {
+    await releaseOffersForClosedRequests();
+  } catch (error) {
+    console.error("[hospital layout] offer release failed", error);
   }
 
   const nav = [

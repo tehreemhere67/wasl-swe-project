@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { AppShell } from "@/components/shell/app-shell";
 import { Alert, Button, Card, EmptyState, PageHeader } from "@/components/ui";
-import { requireUser } from "@/lib/auth/guards";
+import { landingPathFor, requireUser } from "@/lib/auth/guards";
 import { listNotifications, unreadNotificationCount } from "@/lib/notifications";
 import { formatDateTime, relativeTimeParts } from "@/lib/format";
 import { getLocale } from "@/lib/i18n/server";
@@ -43,6 +43,7 @@ export default async function NotificationsPage() {
         <PageHeader
           title={t("notif.title")}
           subtitle={t("notif.subtitle")}
+          backLink={{ href: landingPathFor(session.user), label: t("notif.back") }}
           actions={
             unread > 0 ? (
               <form action="/api/notifications/read" method="post">

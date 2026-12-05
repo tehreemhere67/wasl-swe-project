@@ -160,6 +160,46 @@ use **Mark expired** instead.
 
 ---
 
+## 13. Helping a hospital's request (Sprint 2)
+
+Open **Open requests** (`/bank/requests`). Every verified blood bank sees every Open
+and Partially fulfilled request, most urgent first.
+
+Each row shows the request number, blood group, component, units, the hospital with
+its **Verified** badge, the hospital's area and the time the blood is needed by.
+
+- **Matches my stock** tells you how many units you could offer right now.
+  *No matching stock* means you have none approved, unexpired and unreserved for that
+  blood group and component.
+- Use the filter pills: **All**, **Matches my stock**, **Critical & Urgent**.
+
+### Offer units
+
+1. Press **Offer units** on a request that matches your stock.
+2. Enter the units you can provide. You may offer **more than the request asks for**,
+   but never more than you hold (the box stops at your available quantity).
+3. Optionally reserve them: choose one of your batches under **Reserve from batch**
+   and enter how many units to hold. The hold lasts **6 hours** by default.
+4. **Send offer**. The hospital sees your bank, the units offered, the reserved units
+   and your phone number on its request page.
+
+Reserved units stop counting as available immediately. On the batch page you will see
+**Available 5, Reserved 2, Units held 7** — *units held* is what is physically in the
+fridge and does not change; *available* is what hospitals can use.
+Your offer appears on the row as *Your offer: 2 units · 2 reserved*.
+
+### Withdraw an offer
+
+Press **Withdraw** on your offer row. The hold is released, the units return to the
+batch's available quantity, and the hospital's list updates.
+
+If the hospital marks the request fulfilled or cancelled, your offer is withdrawn and
+the hold released **immediately** — the hospital's page no longer shows it.
+
+Wasl never sends blood itself — it records what you promised so the hospital can plan.
+
+---
+
 # اردو — بلڈ بینک کے لیے رہنمائی
 
 ## 1۔ لاگ اِن
@@ -256,3 +296,42 @@ use **Mark expired** instead.
 یا ذخیرہ حد سے بڑھ گیا)۔
 
 **بیچ ہٹا کیوں نہیں سکتا؟** — ابھی یونٹس موجود ہیں؛ پہلے تعداد صفر کریں۔
+
+---
+
+## 13۔ ہسپتال کی درخواست میں مدد (سپرنٹ 2)
+
+**Open requests** (`/bank/requests`) کھولیں۔ ہر تصدیق شدہ بلڈ بینک کو تمام کھلی اور
+جزوی پوری شدہ درخواستیں نظر آتی ہیں، سب سے فوری پہلے۔
+
+ہر قطار میں درخواست نمبر، بلڈ گروپ، کمپوننٹ، یونٹس، ہسپتال (تصدیق شدہ نشان کے ساتھ)،
+علاقہ اور خون کی ضرورت کا وقت دکھایا جاتا ہے۔
+
+- **میرے ذخیرے سے میل** بتاتا ہے کہ آپ ابھی کتنے یونٹس پیش کر سکتے ہیں۔
+  *کوئی مماثل ذخیرہ نہیں* کا مطلب ہے کہ اس گروپ اور کمپوننٹ کے منظور شدہ، میعاد سے
+  پہلے اور غیر محفوظ یونٹس موجود نہیں۔
+- فلٹر استعمال کریں: **تمام**، **میرے ذخیرے سے میل**، **انتہائی فوری اور فوری**۔
+
+### یونٹس پیش کرنا
+
+1. جس درخواست سے آپ کا ذخیرہ میل کھاتا ہو، اس پر **Offer units** دبائیں۔
+2. اتنے یونٹس درج کریں جو آپ دے سکتے ہیں۔ درخواست سے **زیادہ** بھی پیش کر سکتے ہیں،
+   مگر اپنے دستیاب ذخیرے سے زیادہ نہیں (خانہ آپ کی دستیاب مقدار پر رک جاتا ہے)۔
+3. اختیاری طور پر یونٹس محفوظ کریں: **Reserve from batch** میں اپنا بیچ منتخب کریں اور
+   محفوظ کرنے کے یونٹس لکھیں۔ یہ طے شدہ طور پر **6 گھنٹے** محفوظ رہیں گے۔
+4. **Send offer** دبائیں۔ ہسپتال کو اس کی درخواست کے صفحے پر آپ کا بینک، یونٹس،
+   محفوظ یونٹس اور فون نمبر نظر آئے گا۔
+
+محفوظ یونٹس فوراً دستیاب نہیں رہتے (بیچ میں **محفوظ** دکھتا ہے)۔ آپ کی پیشکش قطار میں
+*آپ کی پیشکش: 2 یونٹس · 2 محفوظ* کی صورت میں دکھائی دیتی ہے۔
+
+### پیشکش واپس لینا
+
+اپنی پیشکش پر **Withdraw** دبائیں۔ محفوظ یونٹس چھوڑ دیے جاتے ہیں، مقدار دوبارہ دستیاب
+ہو جاتی ہے اور ہسپتال کی فہرست بھی اپ ڈیٹ ہوتی ہے۔
+
+اگر ہسپتال درخواست کو پوری یا منسوخ کر دے، تو آپ کی پیشکش فوراً واپس لے لی جاتی ہے اور
+محفوظ یونٹس چھوڑ دیے جاتے ہیں — ہسپتال کے صفحے پر وہ مزید نظر نہیں آتی۔
+
+واصل خود خون نہیں بھیجتا — یہ صرف ریکارڈ کرتا ہے کہ آپ نے کتنے یونٹس دینے کا وعدہ کیا
+تاکہ ہسپتال منصوبہ بنا سکے۔

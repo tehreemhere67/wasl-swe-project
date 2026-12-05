@@ -188,6 +188,14 @@ Demo login: `bank@demo.wasl` / `WaslDemo#2026`. Full details: `docs/member-3/USE
 * **Record a change** — issued, discarded, expired, transferred to another verified blood bank, or a correction.
 * **Settings** — low-stock thresholds and expiry warning periods.
 * **Record donation** — enter a donor's phone to add a donation to their history.
+* **Open requests (Sprint 2)** — every verified bank sees the Open and Partially fulfilled
+  requests, most urgent first, with the hospital ✓, area, needed-by time and
+  **Matches my stock: N units**. Filter with **All / Matches my stock / Critical & Urgent**.
+* **Offer units (Sprint 2)** — offer any number up to your available stock (offering more
+  than the request asks is allowed), optionally **reserving** units from one batch with a
+  six-hour hold. **Withdraw** releases them at once. When the request is cancelled or
+  fulfilled the offer is withdrawn and the hold released automatically; the hospital sees
+  the offer (bank, units, reserved, phone) on its request page.
 
 ![B-01 — blood-bank dashboard with alerts](screenshots/10-B-01-blood-bank-dashboard.png)
 
