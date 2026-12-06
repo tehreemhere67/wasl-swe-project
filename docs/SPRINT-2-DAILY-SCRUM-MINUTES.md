@@ -34,7 +34,7 @@ used a quick update on the team chat. Durations are approximate.
 
 **Decisions:** the new delivery date is a separate Module 17 owned by Member 1; the M1 SRS/wireframe
 updates land before the request screens are finalised.
-**Actions:** Member 5 starts the request schema; Member 1 starts the SRS v1.2/wireframe amendment and the
+**Actions:** Member 5 starts the request schema; Member 1 starts the SRS (Edition 1.2, amendments integrated)/wireframe amendment and the
 Module 14 foundation; Members 2-4 start their modules against the agreed contract.
 **Blockers:** none.
 
@@ -43,7 +43,7 @@ Module 14 foundation; Members 2-4 start their modules against the agreed contrac
 **Mon, 30 Nov 2026 · 15:00 · ~20 min · all five members**
 
 - Member 5 reported the request schema and hospital request screens taking shape.
-- Member 1 reported the Module 14 notification foundation and the SRS v1.2/wireframe amendment.
+- Member 1 reported the Module 14 notification foundation and the SRS (Edition 1.2, amendments integrated)/wireframe amendment.
 - Member 2 started the administrator dashboard/flags/reports groundwork; Member 3 started the bank
   request broadcast and offers; Member 4 started donor matching.
 - Agreed the notification payload between the request modules and Module 14 (request number, group,
@@ -61,7 +61,7 @@ Module 14 foundation; Members 2-4 start their modules against the agreed contrac
 - Member 3: bank request list, offers and reservations in progress.
 - Member 4: matching rules and D-01/D-02 in progress.
 - Member 2: dashboard, flags, audit viewer and reports in progress.
-- Member 1: Module 14 service wired into the request modules; SRS v1.2 and revised wireframes added.
+- Member 1: Module 14 service wired into the request modules; SRS (Edition 1.2, amendments integrated) and revised wireframes added.
 - Delivery date added to H-03/H-04/H-05/H-06 and carried into notifications.
 
 **Decisions:** the delivery date is required, date-only, today-or-later and not after the needed-by date;
@@ -94,7 +94,7 @@ verification; Member 5 adds the final request screenshots.
 - Verification from a clean seeded database: **559/559 unit tests**; hospital requests **131/131**;
   donor matching **82/82**; API lifecycle **29/29**; inventory **38/38**; campaigns **109/109**; search
   **34/34**; typecheck clean; production build compiled.
-- Confirmed the delivery-date requirement is documented in SRS v1.2, the revised wireframes and the
+- Confirmed the delivery-date requirement is documented in SRS (Edition 1.2, amendments integrated), the revised wireframes and the
   manual test cases, and implemented in the request screens and notifications.
 - Agreed the submission package: Sprint 2 backlog, final Trello board, these minutes, test cases and
   scripts, test results, Git repository link and the updated User Manual.

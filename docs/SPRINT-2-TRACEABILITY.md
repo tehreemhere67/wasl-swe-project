@@ -1,9 +1,9 @@
 # Wasl — Sprint 2 traceability
 
 Maps the Sprint 2 requirements worked on so far (Modules 10–17) to implementation,
-documentation and evidence. Sprint 1 traceability remains in [`TRACEABILITY.md`](TRACEABILITY.md).
+documentation and evidence. Sprint 1 traceability remains in [`SPRINT-1-TRACEABILITY.md`](SPRINT-1-TRACEABILITY.md).
 
-**Status:** Sprint 2 complete. Module 14 (request notifications) is implemented and wired into Modules 10, 12 and 13. Module 17 (delivery date) is implemented inside Module 10 with the SRS v1.2, wireframe and test updates. Modules 15 and 16 were delivered by Member 2; Module 10 by Member 5; Modules 11 and 12 by Member 3; Module 13 by Member 4. Last verified: 6 December 2026.
+**Status:** Sprint 2 complete. Module 14 (request notifications) is implemented and wired into Modules 10, 12 and 13. Module 17 (delivery date) is implemented inside Module 10 with the SRS (Edition 1.2, amendments integrated), wireframe and test updates. Modules 15 and 16 were delivered by Member 2; Module 10 by Member 5; Modules 11 and 12 by Member 3; Module 13 by Member 4. Last verified: 6 December 2026.
 
 ## Module 14 — request-related notification workflows (Member 1)
 
@@ -25,14 +25,14 @@ Module 14 integration contract: [`member-1/MODULE-14-NOTIFICATIONS.md`](member-1
 
 | Requirement | Change | Documentation | Test / code status |
 | --- | --- | --- | --- |
-| **FR-REQ-10** (new) | Delivery date required on a request; date-only; today or later; not after needed-by; editable while Open/Partially Fulfilled; shown on H-04/H-05 and to banks/donors; informational only | **SRS v1.2** (`docs/source/Wasl-SRS-v1.2.pdf`), change log in [`SRS-AMENDMENTS.md`](SRS-AMENDMENTS.md) | Field implemented inside Module 10 (migration `011`, `rules.ts`, H-03/H-04/H-05/H-06, tests); Member 1's cards 17.3–17.6 build on it |
-| FR-REQ-01 | Field list + validation amended | SRS v1.2 §3.1 | Implemented in `validateRequestInput`; unit tests + live checks |
-| FR-REQ-08 | Delivery date editable with other fields | SRS v1.2 §3.2 | Implemented in `validateEditInput`; unchanged dates are not re-checked |
-| FR-NOT-08 | Request notifications include delivery date | SRS v1.2 §3.3; Module 14 templates already accept `deliveryDate` | Implemented; delivery date is included in the request-service payload and templates |
-| UC-04 | Main flow step 1 includes delivery date | SRS v1.2 §3.4 | Documented |
-| DR-01 | Delivery-date integrity rule | SRS v1.2 §3.5 | Implemented and verified |
-| §4.1 / §4.2 | Request information row + status note | SRS v1.2 §3.6/§3.7 | Documented |
-| Wireframes | H-03/H-04/H-05/H-06 revised | [`Wasl-Wireframes-Sprint2-Amendment.pdf`](source/Wasl-Wireframes-Sprint2-Amendment.pdf); [`WIREFRAMES.md`](WIREFRAMES.md) | Documented |
+| **FR-REQ-10** (new) | Delivery date required on a request; date-only; today or later; not after needed-by; editable while Open/Partially Fulfilled; shown on H-04/H-05 and to banks/donors; informational only | **SRS (Edition 1.2, amendments integrated)** (`docs/source/Wasl-SRS.pdf`), change log in [`Wasl-SRS.pdf`](source/Wasl-SRS.pdf) | Field implemented inside Module 10 (migration `011`, `rules.ts`, H-03/H-04/H-05/H-06, tests); Member 1's cards 17.3–17.6 build on it |
+| FR-REQ-01 | Field list + validation amended | SRS (Edition 1.2, amendments integrated) §3.1 | Implemented in `validateRequestInput`; unit tests + live checks |
+| FR-REQ-08 | Delivery date editable with other fields | SRS (Edition 1.2, amendments integrated) §3.2 | Implemented in `validateEditInput`; unchanged dates are not re-checked |
+| FR-NOT-08 | Request notifications include delivery date | SRS (Edition 1.2, amendments integrated) §3.3; Module 14 templates already accept `deliveryDate` | Implemented; delivery date is included in the request-service payload and templates |
+| UC-04 | Main flow step 1 includes delivery date | SRS (Edition 1.2, amendments integrated) §3.4 | Documented |
+| DR-01 | Delivery-date integrity rule | SRS (Edition 1.2, amendments integrated) §3.5 | Implemented and verified |
+| §4.1 / §4.2 | Request information row + status note | SRS (Edition 1.2, amendments integrated) §3.6/§3.7 | Documented |
+| Wireframes | H-03/H-04/H-05/H-06 revised | [`Wasl-Wireframes.pdf`](source/Wasl-Wireframes.pdf); [`WIREFRAMES.md`](WIREFRAMES.md) | Documented |
 | Manual tests | Delivery-date cases | [`tests/member-1/SPRINT-2-MANUAL-TEST-CASES.md`](../tests/member-1/SPRINT-2-MANUAL-TEST-CASES.md) | 12/12 Pass (6 December 2026) |
 
 ## Module 15 — consolidated administrator inventory dashboard (Member 2)
@@ -57,7 +57,7 @@ Module 14 integration contract: [`member-1/MODULE-14-NOTIFICATIONS.md`](member-1
 | **FR-ADM-10 / NFR-MAIN-01** — administrator-maintained values without code change | `/admin/settings` + `POST /api/admin/settings`, four settings rows in one transaction, `settings_updated` audit | `tests/member-2/settings.test.ts`; live valid 200 / invalid 400 | Implemented |
 | Aggregate-only privacy (A-07) | report queries never select donor names/phones; privacy note on the page | live page; code review | Implemented |
 
-Member 2 implementation notes: [`member-2/MODULE-15-16-ADMIN.md`](member-2/MODULE-15-16-ADMIN.md).
+Member 2 implementation notes: [`member-2/IMPLEMENTATION-NOTES.md`](member-2/IMPLEMENTATION-NOTES.md).
 
 ## Verification snapshot
 
@@ -108,7 +108,7 @@ Full contract and screen-by-screen notes: [`member-5/MODULE-10-HOSPITAL-REQUESTS
 
 | Requirement | Implementation | Tests / evidence | Status |
 | --- | --- | --- | --- |
-| **FR-REQ-07** — banks see every active request | `src/lib/bank-requests/data.ts` (`listBroadcastRequests`), B-06 `/bank/requests`; expired requests swept first | `MANUAL-TEST-CASES-SPRINT2.md` S2-M3-01; live 200 | Implemented |
+| **FR-REQ-07** — banks see every active request | `src/lib/bank-requests/data.ts` (`listBroadcastRequests`), B-06 `/bank/requests`; expired requests swept first | `SPRINT-2-MANUAL-TEST-CASES.md` S2-M3-01; live 200 | Implemented |
 | 11.2 — matching stock | `ownAvailableUnits()` (approved, unexpired, unreserved, unarchived), shown per request | S2-M3-02 | Implemented |
 | 11.3 — new-request notifications | Member 1's `notifyBanksOfNewRequest()`, called by request creation with `findMatchingBanks()` (Member 5); SMS honours each bank's `bank_monitoring_settings.sms_alerts` | Member 1/5 unit tests; live create → bank notification | Implemented (Members 5 + 1, verified here) |
 | 11.4 — change / closure notices | Member 1's `notifyRequestChanged()`; its bank audience includes banks that were notified **or** offered (`request_offers`) | live edit/cancel notices | Implemented (audience completed by Module 12) |

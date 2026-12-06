@@ -275,5 +275,5 @@ All 73 cards, grouped by member.
 
 ## 8. Trello board
 
-The live board is **https://trello.com/b/fdZkWZS7/wasltrelloboard** — **Done: 73, In Progress: 0, To Do: 0**. It also has a `Pre_Sprint` list with the six pre-sprint setup cards, kept as a record. `docs/trello-board.json` mirrors the 73 Sprint 1 cards.
+The live board is **https://trello.com/b/fdZkWZS7/wasltrelloboard** — **Done: 73, In Progress: 0, To Do: 0**. It also has a `Pre_Sprint` list with the six pre-sprint setup cards, kept as a record. `docs/SPRINT-1-TRELLO-BOARD.json` mirrors the 73 Sprint 1 cards.
 

@@ -13,7 +13,7 @@
 | B-07 end-to-end check | **7 / 7 pass** | `results/sprint2-record-donation-latest.txt` |
 | `pnpm typecheck` | clean | final build |
 | `pnpm build` | compiled successfully | final build |
-| Manual cases | see `MANUAL-TEST-CASES-SPRINT2.md` and `MANUAL-TEST-CASES-B07.md` | — |
+| Manual cases | see `SPRINT-2-MANUAL-TEST-CASES.md` and `SPRINT-2-MANUAL-TEST-CASES-B07.md` | — |
 
 ## Module 11 - broadcasting
 
@@ -60,7 +60,7 @@ node tests/member-3/unit/offer-rules.test.ts
 node tests/member-3/unit/record-donation.test.ts
 ```
 
-The offer flow itself is exercised manually through B-06 and H-05 (`MANUAL-TEST-CASES-SPRINT2.md`);
+The offer flow itself is exercised manually through B-06 and H-05 (`SPRINT-2-MANUAL-TEST-CASES.md`);
 there is no separate offer API script.
 
 ## Defects

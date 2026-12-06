@@ -9,8 +9,8 @@ tests/member-4/
 │   ├── donor-rules.test.ts      # profile, history, reminder, notice targeting, account deletion (pure logic)
 │   ├── matching-rules.test.ts   # Module 13: compatibility, distance, ranking, waves, escalation, responses, privacy, wording
 │   └── campaign-rules.test.ts   # validation, statuses, visibility, filters, outcomes, notices (pure logic)
-├── MANUAL-TEST-CASES.md         # TC-M4-001 … with expected results
-├── TEST-RESULTS.md              # what was run and the numbers
+├── SPRINT-1-MANUAL-TEST-CASES.md         # TC-M4-001 … with expected results
+├── SPRINT-1-TEST-RESULTS.md              # what was run and the numbers
 └── results/                     # raw output of each run
 ```
 
@@ -23,7 +23,7 @@ pnpm db:reset && pnpm db:seed
 pnpm dev                                   # in one window
 node scripts/verify-campaigns.mjs          # in another window  -> 109 checks
 node scripts/verify-campaigns.mjs --destructive   # also deletes the demo donor's account (113 checks)
-node scripts/verify-campaigns.mjs --json tests/member-4/results/campaigns-api-latest.json
+node scripts/verify-campaigns.mjs --json tests/member-4/results/sprint1-campaigns-api-latest.json
 ```
 
 The script logs in as the demo donor, organizers, hospital, pending organization and administrator and walks through

@@ -6,16 +6,16 @@ Run date: 20 Nov 2026 · Node 22 · local PGlite database, freshly seeded before
 
 | Check | Command | Result | Evidence file |
 | --- | --- | --- | --- |
-| Unit tests (all members) | `pnpm test` | **345 / 345 pass** (262 before Module 3/6 + 83 new) | results/unit-tests-latest.txt |
-| Type check | `pnpm typecheck` | Pass, no errors | results/typecheck-latest.txt |
-| Production build | `pnpm build` | Pass (all new routes listed) | results/production-build-latest.txt |
-| Donor + campaign end-to-end (live HTTP) | `node scripts/verify-campaigns.mjs` | **109 / 109 pass** | results/campaigns-api-latest.txt / .json |
+| Unit tests (all members) | `pnpm test` | **345 / 345 pass** (262 before Module 3/6 + 83 new) | results/sprint1-unit-tests-latest.txt |
+| Type check | `pnpm typecheck` | Pass, no errors | results/sprint1-typecheck-latest.txt |
+| Production build | `pnpm build` | Pass (all new routes listed) | results/sprint1-production-build-latest.txt |
+| Donor + campaign end-to-end (live HTTP) | `node scripts/verify-campaigns.mjs` | **109 / 109 pass** | results/sprint1-campaigns-api-latest.txt / .json |
 | Same, with account deletion | `node scripts/verify-campaigns.mjs --destructive` | **113 / 113 pass** | (run on a separate fresh database) |
 | Member 5 search regression | `node scripts/verify-search.mjs` | **34 / 34 pass** | — |
 | Member 3 inventory regression | `node scripts/verify-inventory.mjs` | **38 / 38 pass** | — |
 | Earlier API lifecycle regression | `node scripts/verify-api-lifecycle.mjs` | Pass | — |
 
-Manual cases: see `MANUAL-TEST-CASES.md` — all executable cases Pass; 3 cases are marked **To confirm in browser**
+Manual cases: see `SPRINT-1-MANUAL-TEST-CASES.md` — all executable cases Pass; 3 cases are marked **To confirm in browser**
 (TC-M4-006 Urdu after saving the language, TC-M4-054 Urdu look and right-to-left layout, TC-M4-055 phone-width layout).
 
 Nothing previously delivered broke: all 262 earlier unit tests and the three earlier live scripts still pass.

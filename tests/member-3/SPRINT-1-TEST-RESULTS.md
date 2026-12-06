@@ -10,11 +10,11 @@ embedded PostgreSQL (PGlite) in `.data/wasl-pg` · branch `feature/inventory`
 
 | Suite | Result | Evidence |
 | --- | --- | --- |
-| Unit tests (whole repo) | **232 / 232 pass** (43 new for Modules 4 + 7) | `results/unit-tests-latest.txt` |
-| Inventory API lifecycle | **38 / 38 checks pass** | `results/inventory-api-latest.txt` + `.json` |
-| Manual browser cases | **15 / 15 pass**, 3 deferred | [`MANUAL-TEST-CASES.md`](MANUAL-TEST-CASES.md) |
+| Unit tests (whole repo) | **232 / 232 pass** (43 new for Modules 4 + 7) | `results/sprint1-unit-tests-latest.txt` |
+| Inventory API lifecycle | **38 / 38 checks pass** | `results/sprint1-inventory-api-latest.txt` + `.json` |
+| Manual browser cases | **15 / 15 pass**, 3 deferred | [`SPRINT-1-MANUAL-TEST-CASES.md`](SPRINT-1-MANUAL-TEST-CASES.md) |
 | TypeScript (`tsc --noEmit`) | clean | command output |
-| Production build (`next build`) | clean — 49 routes generated | `results/production-build-latest.txt` |
+| Production build (`next build`) | clean — 49 routes generated | `results/sprint1-production-build-latest.txt` |
 
 ## How to reproduce
 
@@ -23,7 +23,7 @@ npm run db:migrate          # 001..006
 npm run db:seed             # demo accounts (includes the test blood bank)
 npm run dev                 # terminal 1 — http://localhost:3000
 npm test                    # unit suite (no server needed)
-node scripts/verify-inventory.mjs --json tests/member-3/results/inventory-api-latest.json
+node scripts/verify-inventory.mjs --json tests/member-3/results/sprint1-inventory-api-latest.json
 npm run typecheck
 npm run build
 ```
@@ -91,6 +91,6 @@ acknowledge it, and confirm a hospital is refused (403) and redirected away from
 | Withdraw | availability back to 6; `Reservation released +2` |
 | `?filter=urgent` | only REQ-2026-0001 and REQ-2026-0002 |
 
-Manual browser cases for this sprint: [`MANUAL-TEST-CASES-SPRINT2.md`](MANUAL-TEST-CASES-SPRINT2.md)
+Manual browser cases for this sprint: [`SPRINT-2-MANUAL-TEST-CASES.md`](SPRINT-2-MANUAL-TEST-CASES.md)
 — **12 / 12 pass**, executed 5 December 2026 (including the release-on-close case that
 initially failed and was fixed). Design notes: [`docs/member-3/SPRINT2-NOTES.md`](../../docs/member-3/SPRINT2-NOTES.md).

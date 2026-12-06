@@ -23,11 +23,10 @@ The wireframe sheets and their content:
 | 14 | Administrator menu flow |
 | 15 | Organization registration flow + note: *"Menus (language switch, alerts bell, profile) are on every screen"* |
 
-**Sprint 2 amendment (delivery date, Module 17):** H-03, H-04, H-05 and H-06 are revised by
-[`Wasl-Wireframes-Sprint2-Amendment.pdf`](source/Wasl-Wireframes-Sprint2-Amendment.pdf), which adds the
-required delivery date to the hospital request screens. The requirement text is **FR-REQ-10** in
-[`Wasl-SRS-v1.2.pdf`](source/Wasl-SRS-v1.2.pdf); the implementation and test cards are Module 17
-(Member 1).
+**Sprint 2 revisions (delivery date, Module 17):** H-03, H-04, H-05 and H-06 were revised. The revised
+sheets are inserted into the single [`Wasl-Wireframes.pdf`](source/Wasl-Wireframes.pdf): H-03/H-04/H-05 after
+original sheet 3, and H-06 after original sheet 12. The requirement text is **FR-REQ-10** in the single
+[`Wasl-SRS.pdf`](source/Wasl-SRS.pdf); the implementation and test cards are Module 17 (Member 1).
 
 **Total: 38 wireframe screens** - 37 delivered as screens (including G-06), with the cross-cutting
 G-07 SMS/WhatsApp capability partial (SMS works; WhatsApp only where a provider is configured).
@@ -64,10 +63,10 @@ Every operational screen is now implemented and demonstrable; only the external 
 | --- | --- | --- | --- | --- | --- |
 | **H-01** | Dashboard | `/hospital` | **Delivered (Member 5, Sprint 2)** | M5 | Organization name + verified badge, "Search blood", "New request", active request rows, notifications button |
 | **H-02** | Inventory search | `/hospital/search` | **Delivered (Sprint 1)** | M5 | Blood group + component form, example result with verified mark, expiry/area/phone, "as reported by blood bank" statement, empty state |
-| **H-03** | Create request | `/hospital/requests/new` | **Delivered (Member 5, Sprint 2)** | M5 | Group, component, units, urgency (Critical / Urgent / Planned buttons), needed-by, **delivery date** (new requirement, Module 17), contact person and phone, collection bank, "no patient names" note, Submit request / Cancel. H-02's "Create request" link prefills group and component. Revised sheet: [`Wasl-Wireframes-Sprint2-Amendment.pdf`](source/Wasl-Wireframes-Sprint2-Amendment.pdf) |
-| **H-04** | Confirmation + matching banks | `/hospital/requests/[id]/match` | **Delivered (Member 5, Sprint 2)** | M5 | Request number, status, **delivery date** in the summary, matching banks with verified marks, potential-match count, "View request". Revised sheet: [`Wasl-Wireframes-Sprint2-Amendment.pdf`](source/Wasl-Wireframes-Sprint2-Amendment.pdf) |
-| **H-05** | Request detail | `/hospital/requests/[id]` | **Delivered (Member 5, Sprint 2)** | M5 | Status, **delivery date** in the request information, mark partial / fulfilled / cancel, willing donors with outcome buttons, bank offers. Revised sheet: [`Wasl-Wireframes-Sprint2-Amendment.pdf`](source/Wasl-Wireframes-Sprint2-Amendment.pdf) |
-| **H-06** | Edit / cancel request | `/hospital/requests/[id]/edit` | **Delivered (Member 5, Sprint 2)** | M5 | Not drawn in the original set; defined in the hospital navigation flow (sheet 12). Repeats H-03 fields including the **delivery date** and adds cancel-with-reason. Revised sheet: [`Wasl-Wireframes-Sprint2-Amendment.pdf`](source/Wasl-Wireframes-Sprint2-Amendment.pdf) |
+| **H-03** | Create request | `/hospital/requests/new` | **Delivered (Member 5, Sprint 2)** | M5 | Group, component, units, urgency (Critical / Urgent / Planned buttons), needed-by, **delivery date** (new requirement, Module 17), contact person and phone, collection bank, "no patient names" note, Submit request / Cancel. H-02's "Create request" link prefills group and component. Revised sheet: [`Wasl-Wireframes.pdf`](source/Wasl-Wireframes.pdf) |
+| **H-04** | Confirmation + matching banks | `/hospital/requests/[id]/match` | **Delivered (Member 5, Sprint 2)** | M5 | Request number, status, **delivery date** in the summary, matching banks with verified marks, potential-match count, "View request". Revised sheet: [`Wasl-Wireframes.pdf`](source/Wasl-Wireframes.pdf) |
+| **H-05** | Request detail | `/hospital/requests/[id]` | **Delivered (Member 5, Sprint 2)** | M5 | Status, **delivery date** in the request information, mark partial / fulfilled / cancel, willing donors with outcome buttons, bank offers. Revised sheet: [`Wasl-Wireframes.pdf`](source/Wasl-Wireframes.pdf) |
+| **H-06** | Edit / cancel request | `/hospital/requests/[id]/edit` | **Delivered (Member 5, Sprint 2)** | M5 | Not drawn in the original set; defined in the hospital navigation flow (sheet 12). Repeats H-03 fields including the **delivery date** and adds cancel-with-reason. Revised sheet: [`Wasl-Wireframes.pdf`](source/Wasl-Wireframes.pdf) |
 | **H-07** | My requests | `/hospital/requests` | **Delivered (Member 5, Sprint 2)** | M5 | Not drawn as a screen; defined in the hospital navigation flow (sheet 12). Request list with status filter pills |
 
 ## Blood bank area (B)
@@ -130,7 +129,7 @@ Every operational screen is now implemented and demonstrable; only the external 
 1. Keep the route paths in this table. The role navigation and the wireframe flow sheets already
    link to them; renaming a route breaks the demo and this document.
 2. When you replace a placeholder, keep the same wireframe ID in the page comment and update this
-   file (status → Delivered) together with [`TRACEABILITY.md`](TRACEABILITY.md).
+   file (status → Delivered) together with [`SPRINT-1-TRACEABILITY.md`](SPRINT-1-TRACEABILITY.md).
 3. The wireframe's "menus on every screen" note is already satisfied by the shared header in both
    shells: language switch, notification bell and profile menu appear on every route.
 4. Two screens are intentionally not in the wireframe drawing: H-06 (edit/cancel) and H-07 (my

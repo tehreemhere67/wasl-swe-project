@@ -9,8 +9,8 @@
 ```
 tests/member-5/
 ├── unit/                     # pure logic: result filtering/formatting, distance/area helpers if any
-├── MANUAL-TEST-CASES.md      # TC-M5-001…
-├── TEST-RESULTS.md
+├── SPRINT-1-MANUAL-TEST-CASES.md      # TC-M5-001…
+├── SPRINT-1-TEST-RESULTS.md
 └── results/
 ```
 

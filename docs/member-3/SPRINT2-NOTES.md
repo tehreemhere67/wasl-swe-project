@@ -5,7 +5,7 @@ optional inventory reservations.
 **Branch:** `feature/sprint2-bank-requests` · **Migration:** `013_request_offers`
 
 See also: [`IMPLEMENTATION-NOTES.md`](IMPLEMENTATION-NOTES.md) (Sprint 1 inventory),
-[`USER-MANUAL-BLOOD-BANK.md`](USER-MANUAL-BLOOD-BANK.md).
+the role guide in `docs/USER-MANUAL.md`.
 
 ---
 
@@ -96,7 +96,7 @@ Manual API checks against the running app (5 Dec 2026):
 | Hospital cancels a request with a reserved offer | first H-05 load already hides the offer; batch returns to 6 available / 0 reserved |
 | Filters `?filter=urgent` | only REQ-2026-0001 and 0002 |
 
-Manual browser cases: [`tests/member-3/MANUAL-TEST-CASES-SPRINT2.md`](../../tests/member-3/MANUAL-TEST-CASES-SPRINT2.md)
+Manual browser cases: [`tests/member-3/SPRINT-2-MANUAL-TEST-CASES.md`](../../tests/member-3/SPRINT-2-MANUAL-TEST-CASES.md)
 — **12 / 12 pass**, executed 5 December 2026.
 
 ## 5. Coordination
@@ -118,5 +118,5 @@ Manual browser cases: [`tests/member-3/MANUAL-TEST-CASES-SPRINT2.md`](../../test
 The last Sprint 1 placeholder, B-07, was completed during the final audit: the page, API and form
 insert a `recorded_by_org` donation for a donor identified by registered mobile, validate the date,
 refuse unknown donors/duplicates and audit the action. Evidence: `tests/member-3/SPRINT-2-RESULTS.md`,
-`tests/member-3/MANUAL-TEST-CASES-B07.md`, `tests/member-3/results/sprint2-record-donation-latest.txt`
+`tests/member-3/SPRINT-2-MANUAL-TEST-CASES-B07.md`, `tests/member-3/results/sprint2-record-donation-latest.txt`
 (7/7 checks).

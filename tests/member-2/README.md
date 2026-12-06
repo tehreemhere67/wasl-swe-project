@@ -19,9 +19,9 @@ after Member 5's Module 10 merge.
 | `flags.test.ts` | A-05: flag validation, hide/dismiss rules, entity/action guards |
 | `audit.test.ts` | A-06: filter normalization, paging links, action labels |
 | `reports.test.ts` | A-07: PKT range handling, default window, tab validation |
-| `MANUAL-TEST-CASES.md` | Sprint 1's 16 browser/administrator cases |
+| `SPRINT-1-MANUAL-TEST-CASES.md` | Sprint 1's 16 browser/administrator cases |
 | `SPRINT-2-MANUAL-TEST-CASES.md` | Sprint 2 cases for A-01/A-05/A-06/A-07/A-08 and oversight |
-| `TEST-RESULTS.md` | Sprint 1 execution summary |
+| `SPRINT-1-TEST-RESULTS.md` | Sprint 1 execution summary |
 | `SPRINT-2-RESULTS.md` | Sprint 2 execution summary (559/559, 62-page build, request integration) |
 | `results/` | Captured output |
 

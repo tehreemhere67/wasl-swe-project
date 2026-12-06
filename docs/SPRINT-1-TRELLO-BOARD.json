@@ -1,6 +1,6 @@
 {
   "name": "Wasl — Sprint 1",
-  "desc": "Sprint 1 backlog by module. One card per module sub-item plus tests and documentation per member. Member 1 is complete (all cards in Done). Source document: docs/SPRINT-BACKLOG.md",
+  "desc": "Sprint 1 backlog by module. One card per module sub-item plus tests and documentation per member. Member 1 is complete (all cards in Done). Source document: docs/SPRINT-1-BACKLOG.md",
   "lists": [
     {
       "id": "list-todo",

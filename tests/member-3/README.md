@@ -9,10 +9,10 @@
 ```
 tests/member-3/
 ├── unit/                     # inventory, monitoring, offer rules and B-07 donation validation
-├── MANUAL-TEST-CASES.md      # Sprint 1 TC-M3-001…
-├── MANUAL-TEST-CASES-SPRINT2.md  # Module 11/12 cases
-├── MANUAL-TEST-CASES-B07.md  # B-07 record-donation cases
-├── TEST-RESULTS.md           # Sprint 1 snapshot
+├── SPRINT-1-MANUAL-TEST-CASES.md      # Sprint 1 TC-M3-001…
+├── SPRINT-2-MANUAL-TEST-CASES.md  # Module 11/12 cases
+├── SPRINT-2-MANUAL-TEST-CASES-B07.md  # B-07 record-donation cases
+├── SPRINT-1-TEST-RESULTS.md           # Sprint 1 snapshot
 ├── SPRINT-2-RESULTS.md       # Sprint 2 + B-07 evidence
 └── results/
 ```
@@ -43,4 +43,4 @@ Follow the format in `tests/member-1/` and extend `scripts/verify-api-lifecycle.
 - `SPRINT-2-RESULTS.md` — Modules 11+12 and B-07 gates/results.
 - `results/sprint2-record-donation-latest.txt` — B-07 end-to-end check (7/7).
 - `results/sprint2-unit-tests-latest.txt` — final suite capture.
-- `MANUAL-TEST-CASES-SPRINT2.md` and `MANUAL-TEST-CASES-B07.md`.
+- `SPRINT-2-MANUAL-TEST-CASES.md` and `SPRINT-2-MANUAL-TEST-CASES-B07.md`.

@@ -651,7 +651,7 @@ ON CONFLICT (key) DO NOTHING;
 
   // Member 5, Sprint 2: Module 10 hospital blood requests (H-03..H-07). Additive only.
   // The column names and the lowercase status values follow the contract in
-  // docs/member-2/MEMBER-2-HANDOFF-FOR-MEMBER-5.md section 12.2, so Member 2's A-07 request
+  // the Member 2/Member 5 integration contract, so Member 2's A-07 request
   // report and request flags start working as soon as this migration is applied.
   {
     id: "011_hospital_requests",

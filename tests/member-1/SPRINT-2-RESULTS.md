@@ -32,7 +32,7 @@ The service is wired into the request modules: `src/lib/requests/data.ts` (new r
 ## Module 17 - delivery date
 
 The delivery date was implemented inside Module 10 (migration `011_hospital_requests`, request rules,
-H-03/H-04/H-05/H-06) with Member 1's SRS v1.2 and wireframe amendments. Member 1 verified it end to end:
+H-03/H-04/H-05/H-06) with Member 1's SRS (Edition 1.2, amendments integrated) and wireframe amendments. Member 1 verified it end to end:
 
 - required field, today accepted, yesterday rejected, after-needed-by rejected, equal-to-needed-by accepted
   (`verify-requests` checks);

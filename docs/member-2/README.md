@@ -5,9 +5,8 @@ This folder documents Member 2's administrator area: Modules 2 and 8 (Sprint 1) 
 
 ## For another LLM continuing this work
 
-**Start with [`MEMBER-2-HANDOFF-FOR-MEMBER-5.md`](MEMBER-2-HANDOFF-FOR-MEMBER-5.md).** It is the self-contained handoff:
-exact commits, file inventory, schema, APIs, algorithms, tests, known gaps, and the full Member 5
-integration contract for the request-dependent work.
+**Start with [`IMPLEMENTATION-NOTES.md`](IMPLEMENTATION-NOTES.md).** It is the complete implementation
+record: commits, file inventory, schema, APIs, algorithms, tests and known gaps.
 
 Markdown is used deliberately: headings, tables and fenced code are directly parseable, searchable
 and copyable by another model. If a PDF is required for submission, the same file can be rendered
@@ -37,12 +36,10 @@ report and request flag/hide paths are now active; see [`../member-5/MODULE-10-H
 
 | Document | Contents |
 |---|---|
-| [`MEMBER-2-HANDOFF-FOR-MEMBER-5.md`](MEMBER-2-HANDOFF-FOR-MEMBER-5.md) | **Canonical handoff**, including the Member 5 contract |
 | [`IMPLEMENTATION-NOTES.md`](IMPLEMENTATION-NOTES.md) | Human implementation narrative, rules and verification |
 | [`API.md`](API.md) | API payloads, status codes, audit actions |
 | [`DATA-MODEL.md`](DATA-MODEL.md) | Migration 010, `flags`, compatibility, seed data |
 | [`USER-MANUAL-ADMIN.md`](USER-MANUAL-ADMIN.md) | Administrator operating manual |
-| [`MODULE-15-16-ADMIN.md`](MODULE-15-16-ADMIN.md) | Short Module 15/16 delivery note |
 
 ## Verification
 

@@ -10,9 +10,9 @@
 
 | Activity | Command | Result | Evidence |
 | --- | --- | --- | --- |
-| Unit tests (7 suites) | `pnpm test` (or `node tests/member-2/admin.test.ts`) | **32 / 32 pass, 0 fail** | [`results/unit-tests-latest.txt`](results/unit-tests-latest.txt) |
+| Unit tests (7 suites) | `pnpm test` (or `node tests/member-2/admin.test.ts`) | **32 / 32 pass, 0 fail** | [`results/sprint1-unit-tests-latest.txt`](results/sprint1-unit-tests-latest.txt) |
 | Full project suite | `pnpm test` | 32 of the **345** passing tests are Member 2's | `tests/run-all.ts` |
-| Manual cases | [`MANUAL-TEST-CASES.md`](MANUAL-TEST-CASES.md) | **16 / 16 Pass** | screenshots 07, 08, 09 |
+| Manual cases | [`SPRINT-1-MANUAL-TEST-CASES.md`](SPRINT-1-MANUAL-TEST-CASES.md) | **16 / 16 Pass** | screenshots 07, 08, 09 |
 | Type check / build | `pnpm typecheck`, `pnpm build` | clean (whole project) | run by Member 1 before submission |
 
 ## Unit test breakdown

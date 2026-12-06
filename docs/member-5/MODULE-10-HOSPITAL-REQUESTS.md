@@ -60,7 +60,7 @@ The API answers `400` with `{ errors: [{ field, message: <code> }] }`. The pages
 English or Urdu. **No patient name or medical detail is collected** and a `patientName` field in a request is
 ignored.
 
-## 4. Delivery date (FR-REQ-10, SRS v1.2)
+## 4. Delivery date (FR-REQ-10, SRS (Edition 1.2, amendments integrated))
 
 Required, a calendar date, not earlier than today in Karachi, not later than the needed-by date (the same day is
 allowed). Editable only while the request is Open or Partially Fulfilled. It is shown on H-04, H-05 and in the

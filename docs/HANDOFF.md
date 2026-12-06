@@ -273,7 +273,7 @@ inserts will break their demo.
 - [ ] `requireVerifiedOrganization` / `requireRole` used, not hand-written role checks
 - [ ] `pnpm typecheck` passes
 - [ ] `node tests/run-all.ts` passes; new pure modules have tests and are in `run-all.ts`
-- [ ] New/updated screens listed in `docs/WIREFRAMES.md`; requirements in `docs/TRACEABILITY.md`
+- [ ] New/updated screens listed in `docs/WIREFRAMES.md`; requirements in `docs/SPRINT-1-TRACEABILITY.md`
 - [ ] Urdu checked with `?lang` switch, layout mirrors, no horizontal scroll at 360 px
 
 ## 10. Things that will bite you

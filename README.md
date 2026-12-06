@@ -13,19 +13,19 @@ with qualified medical staff at the time of donation (SRS §1.3, BR-3, BR-4, BR-
 - **New teammate?** Read [`docs/MEMBER-1-EXPLAINED.md`](docs/MEMBER-1-EXPLAINED.md) first: it explains
   what is built in plain words and what each member does next. Then read
   [`docs/HANDOFF.md`](docs/HANDOFF.md) for the exact technical recipe.
-- **Sprint 1 backlog:** [`docs/SPRINT-BACKLOG.md`](docs/SPRINT-BACKLOG.md) — module breakdown, member
-  responsibilities, and the To Do / In Progress / Done lists. Import [`docs/trello-board.json`](docs/trello-board.json)
+- **Sprint 1 backlog:** [`docs/SPRINT-1-BACKLOG.md`](docs/SPRINT-1-BACKLOG.md) — module breakdown, member
+  responsibilities, and the To Do / In Progress / Done lists. Import [`docs/SPRINT-1-TRELLO-BOARD.json`](docs/SPRINT-1-TRELLO-BOARD.json)
   into Trello to create the matching board.
-- **Daily Scrum minutes (Sprint 1):** [`docs/DAILY-SCRUM-MINUTES.md`](docs/DAILY-SCRUM-MINUTES.md) —
+- **Daily Scrum minutes (Sprint 1):** [`docs/SPRINT-1-DAILY-SCRUM-MINUTES.md`](docs/SPRINT-1-DAILY-SCRUM-MINUTES.md) —
   the five minuted team check-ins, their durations and decisions.
 - **Tests:** [`tests/README.md`](tests/README.md) (how to run/add tests) and Member 1's
-  [`tests/member-1/TEST-RESULTS.md`](tests/member-1/TEST-RESULTS.md).
+  [`tests/member-1/SPRINT-1-TEST-RESULTS.md`](tests/member-1/SPRINT-1-TEST-RESULTS.md).
 - Full requirements: [`docs/`](docs/) — start with [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md),
-  [`docs/TRACEABILITY.md`](docs/TRACEABILITY.md) and [`docs/SPRINT-BACKLOG.md`](docs/SPRINT-BACKLOG.md).
+  [`docs/SPRINT-1-TRACEABILITY.md`](docs/SPRINT-1-TRACEABILITY.md) and [`docs/SPRINT-1-BACKLOG.md`](docs/SPRINT-1-BACKLOG.md).
 
-**Project documents (both sprints):** [Sprint 1 backlog](docs/SPRINT-BACKLOG.md) · [Sprint 2 backlog](docs/SPRINT-2-BACKLOG.md) · [Sprint 1 Trello JSON](docs/trello-board.json) · [Sprint 2 Trello JSON](docs/trello-board-sprint-2.json) · [Sprint 1 minutes](docs/DAILY-SCRUM-MINUTES.md) · [Sprint 2 minutes](docs/DAILY-SCRUM-MINUTES-SPRINT-2.md) · [Sprint 2 traceability](docs/TRACEABILITY-SPRINT-2.md) · [SRS v1.2](docs/source/Wasl-SRS-v1.2.pdf) · [Sprint 2 wireframe amendment](docs/source/Wasl-Wireframes-Sprint2-Amendment.pdf) · [User Manual](docs/USER-MANUAL.md) · [SRS changes](docs/SRS-AMENDMENTS.md).
-- Source documents: [`docs/source/`](docs/source/) — the Wasl SRS v1.0 (18 October 2026), the project
-  proposal, and the wireframe sheets (as originally submitted).
+**Project documents (both sprints):** [Sprint 1 backlog](docs/SPRINT-1-BACKLOG.md) · [Sprint 2 backlog](docs/SPRINT-2-BACKLOG.md) · [Sprint 1 Trello JSON](docs/SPRINT-1-TRELLO-BOARD.json) · [Sprint 2 Trello JSON](docs/SPRINT-2-TRELLO-BOARD.json) · [Sprint 1 minutes](docs/SPRINT-1-DAILY-SCRUM-MINUTES.md) · [Sprint 2 minutes](docs/SPRINT-2-DAILY-SCRUM-MINUTES.md) · [Sprint 2 traceability](docs/SPRINT-2-TRACEABILITY.md) · [SRS (Edition 1.2, amendments integrated)](docs/source/Wasl-SRS.pdf) · [single wireframe PDF (revised sheets inserted)](docs/source/Wasl-Wireframes.pdf) · [User Manual](docs/USER-MANUAL.md).
+- Source documents: [`docs/source/`](docs/source/) — the consolidated SRS (Edition 1.2 with the Sprint 2
+  amendments integrated), the project proposal, and the consolidated wireframe PDF (revised H-03/H-04/H-05/H-06 sheets inserted into the original set).
 
 ---
 
@@ -175,7 +175,7 @@ pnpm typecheck     # strict TypeScript check
 pnpm build         # production build
 ```
 
-**Evidence per member:** Member 1 — [TEST-RESULTS](tests/member-1/TEST-RESULTS.md), [SPRINT-2-RESULTS](tests/member-1/SPRINT-2-RESULTS.md), [MANUAL-TEST-CASES](tests/member-1/MANUAL-TEST-CASES.md), `tests/member-1/results/`; Member 2 — [TEST-RESULTS](tests/member-2/TEST-RESULTS.md), [SPRINT-2-RESULTS](tests/member-2/SPRINT-2-RESULTS.md), [MANUAL-TEST-CASES](tests/member-2/MANUAL-TEST-CASES.md); Member 3 — [TEST-RESULTS](tests/member-3/TEST-RESULTS.md), [SPRINT-2-RESULTS](tests/member-3/SPRINT-2-RESULTS.md), [SPRINT-2-MANUAL-CASES](tests/member-3/MANUAL-TEST-CASES-SPRINT2.md), [B-07-CASES](tests/member-3/MANUAL-TEST-CASES-B07.md); Member 4 — [TEST-RESULTS](tests/member-4/TEST-RESULTS.md), [SPRINT-2-RESULTS](tests/member-4/SPRINT-2-TEST-RESULTS.md), [MANUAL-TEST-CASES](tests/member-4/MANUAL-TEST-CASES.md); Member 5 — [TEST-RESULTS](tests/member-5/TEST-RESULTS.md), [SPRINT-2-RESULTS](tests/member-5/SPRINT-2-RESULTS.md), [SPRINT-2-MANUAL-CASES](tests/member-5/SPRINT-2-MANUAL-TEST-CASES.md).
+**Evidence per member:** Member 1 — [TEST-RESULTS](tests/member-1/SPRINT-1-TEST-RESULTS.md), [SPRINT-2-RESULTS](tests/member-1/SPRINT-2-RESULTS.md), [MANUAL-TEST-CASES](tests/member-1/SPRINT-1-MANUAL-TEST-CASES.md), `tests/member-1/results/`; Member 2 — [TEST-RESULTS](tests/member-2/SPRINT-1-TEST-RESULTS.md), [SPRINT-2-RESULTS](tests/member-2/SPRINT-2-RESULTS.md), [MANUAL-TEST-CASES](tests/member-2/SPRINT-1-MANUAL-TEST-CASES.md); Member 3 — [TEST-RESULTS](tests/member-3/SPRINT-1-TEST-RESULTS.md), [SPRINT-2-RESULTS](tests/member-3/SPRINT-2-RESULTS.md), [SPRINT-2-MANUAL-CASES](tests/member-3/SPRINT-2-MANUAL-TEST-CASES.md), [B-07-CASES](tests/member-3/SPRINT-2-MANUAL-TEST-CASES-B07.md); Member 4 — [TEST-RESULTS](tests/member-4/SPRINT-1-TEST-RESULTS.md), [SPRINT-2-RESULTS](tests/member-4/SPRINT-2-TEST-RESULTS.md), [MANUAL-TEST-CASES](tests/member-4/SPRINT-1-MANUAL-TEST-CASES.md); Member 5 — [TEST-RESULTS](tests/member-5/SPRINT-1-TEST-RESULTS.md), [SPRINT-2-RESULTS](tests/member-5/SPRINT-2-RESULTS.md), [SPRINT-2-MANUAL-CASES](tests/member-5/SPRINT-2-MANUAL-TEST-CASES.md).
 
 **Suite total: 559/559 passing** — Member 1: 157, Member 2: 70 (Sprint 1 + five Sprint 2 files), Members 3–5: 307 (Member 3 has 11 Module 12 offer tests and 6 B-07 donation tests, Member 5 has 66 Module 10 tests, Member 4 has 68 Module 13 tests), plus Module 14's 25. Member 1 also has 29/29 API lifecycle checks, Member 3 38/38 inventory checks, Member 4 109/109 campaign checks and 82/82 donor matching checks and Member 5 34/34 search checks and 131/131 hospital request checks (all `scripts/verify-*.mjs`).
 
@@ -264,8 +264,8 @@ viewer** (A-06); **reports** (A-07) for requests, donation activity and inventor
 settings** (A-08) for matching, monitoring, compatibility and Karachi areas; and the
 **waiting-for-you** oversight block. The request report and request flags became active when
 Module 10's request table landed. Docs: [`docs/member-2/`](docs/member-2/README.md) ·
-tests: [`tests/member-2/`](tests/member-2/MANUAL-TEST-CASES.md) · results:
-[`TEST-RESULTS.md`](tests/member-2/TEST-RESULTS.md),
+tests: [`tests/member-2/`](tests/member-2/SPRINT-1-MANUAL-TEST-CASES.md) · results:
+[`SPRINT-1-TEST-RESULTS.md`](tests/member-2/SPRINT-1-TEST-RESULTS.md),
 [`SPRINT-2-RESULTS.md`](tests/member-2/SPRINT-2-RESULTS.md).
 
 **Member 3 — Modules 4 and 7 (blood-bank inventory and monitoring) are implemented:** B-01
@@ -273,14 +273,14 @@ dashboard with expiry and low-stock alerts, B-02 inventory list with the batch r
 add batch, B-04 batch detail with movement history, B-05 monitoring settings (per-component
 expiry windows and low-stock thresholds), plus reservations, transfers out, issuing units,
 corrections, archiving and the 24-hour alert rule. Docs: [`docs/member-3/`](docs/member-3/IMPLEMENTATION-NOTES.md) ·
-tests: [`tests/member-3/`](tests/member-3/MANUAL-TEST-CASES.md) · live check: `node scripts/verify-inventory.mjs`.
+tests: [`tests/member-3/`](tests/member-3/SPRINT-1-MANUAL-TEST-CASES.md) · live check: `node scripts/verify-inventory.mjs`.
 
 **Member 5 — Module 5 (hospital blood availability search) is implemented:** H-02 `/hospital/search`
 with required blood group and component, results per verified blood bank (quantity, earliest expiry,
 area, phone, e-mail, last updated), exclusion of expired / unapproved / reserved stock and unverified
 banks, the "as reported by the blood bank" statement, and a no-results state with a create-request
 option. Hospital-only (A-12). Docs: [`docs/member-5/`](docs/member-5/IMPLEMENTATION-NOTES.md) ·
-tests: [`tests/member-5/`](tests/member-5/MANUAL-TEST-CASES.md) · live check: `node scripts/verify-search.mjs`.
+tests: [`tests/member-5/`](tests/member-5/SPRINT-1-MANUAL-TEST-CASES.md) · live check: `node scripts/verify-search.mjs`.
 
 **Member 5 — Module 10 (hospital blood requests, Sprint 2) is implemented:** H-03 `/hospital/requests/new`
 (blood group, component, units, urgency buttons, needed-by, **delivery date**, contact person and phone, collection
@@ -301,7 +301,7 @@ O-01 `/organizer/campaigns/new` (Save draft / Submit for approval), O-02 `/organ
 Cancel campaign), O-03 `/organizer/campaigns/[id]/complete` (attendees, donations, donor phone), plus an
 organizer detail/edit page. Edits to an approved campaign go back to the administrator while donors keep seeing
 the approved version. Docs: [`docs/member-4/`](docs/member-4/IMPLEMENTATION-NOTES.md) ·
-tests: [`tests/member-4/`](tests/member-4/MANUAL-TEST-CASES.md) · live check: `node scripts/verify-campaigns.mjs`.
+tests: [`tests/member-4/`](tests/member-4/SPRINT-1-MANUAL-TEST-CASES.md) · live check: `node scripts/verify-campaigns.mjs`.
 
 **Member 4 — Module 13 (donor matching and request responses) is implemented:**
 D-01 `/donor` (the "Available" checkbox that works at once, the matching requests with group, urgency, hospital,
@@ -311,7 +311,7 @@ requests are matched when they are created or their urgency changes: compatible,
 (Critical) or 15 km (Urgent), ranked 60% proximity + 40% time since last donation. The hospital sees only a count
 of donors notified; a donor's name and phone reach the hospital only after Willing. Escalation: Urgent notifies the
 next 50 after 2 hours, Critical widens the distance by 10 km after 30 minutes (run when pages load; there is no
-background scheduler). Docs: [`docs/member-4/MODULE-13-DONOR-MATCHING.md`](docs/member-4/MODULE-13-DONOR-MATCHING.md) ·
+background scheduler). Docs: [`docs/member-4/IMPLEMENTATION-NOTES.md`](docs/member-4/IMPLEMENTATION-NOTES.md) ·
 tests: [`tests/member-4/`](tests/member-4/SPRINT-2-TEST-RESULTS.md) · live check: `node scripts/verify-matching.mjs`.
 
 **User Manual (all roles):** [`docs/USER-MANUAL.md`](docs/USER-MANUAL.md).
@@ -321,5 +321,5 @@ H-05's bank-offer and donor-response lists come from Modules 12 and 13. The only
 capability that remains partial is G-07: WhatsApp messages are sent only where a provider is
 configured (IR-06), while SMS uses the replaceable adapter or the development outbox.
 See [`docs/WIREFRAMES.md`](docs/WIREFRAMES.md) for every screen and
-[`docs/TRACEABILITY.md`](docs/TRACEABILITY.md) for the requirement status. Sprint work breakdown
-and ownership: [`docs/SPRINT-BACKLOG.md`](docs/SPRINT-BACKLOG.md).
+[`docs/SPRINT-1-TRACEABILITY.md`](docs/SPRINT-1-TRACEABILITY.md) for the requirement status. Sprint work breakdown
+and ownership: [`docs/SPRINT-1-BACKLOG.md`](docs/SPRINT-1-BACKLOG.md).

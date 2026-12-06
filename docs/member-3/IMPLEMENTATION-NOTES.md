@@ -1,12 +1,11 @@
 # Member 3 — implementation notes (Modules 4 + 7)
 
 Living note for the work in progress. Updated as each submodule lands; the formal
-evidence lives in [`tests/member-3/TEST-RESULTS.md`](../../tests/member-3/TEST-RESULTS.md)
+evidence lives in [`tests/member-3/SPRINT-1-TEST-RESULTS.md`](../../tests/member-3/SPRINT-1-TEST-RESULTS.md)
 once the test card starts.
 
 **Branch:** `feature/inventory` · **Migration:** `004_inventory` (+ `005`, `006`) · **Screens:** B-01 … B-05
 
-**Also see:** [`USER-MANUAL-BLOOD-BANK.md`](USER-MANUAL-BLOOD-BANK.md) — the end-user
 chapter for this module (English and Urdu).
 
 ---
@@ -26,7 +25,7 @@ chapter for this module (English and Urdu).
 | 4.8 Availability rules | FR-INV-08 | Rule implemented, used by B-02; no screen of ours |
 | 7.1 – 7.6 Monitoring | FR-MON-01 … 06 | **Done** — expiry + low-stock alerts, automatic expiry, B-05 settings, acknowledge, optional SMS, hourly guard |
 | Tests card | 4.8 + all FRs above | **Done** — 43 unit tests, 38 API checks, 15 manual cases (see `tests/member-3/`) |
-| Documentation | — | **Done** — backlog, wireframes, traceability, this note, and the blood-bank user manual (`USER-MANUAL-BLOOD-BANK.md`, English + Urdu) |
+| Documentation | — | **Done** — backlog, wireframes, traceability, this note |
 
 ---
 

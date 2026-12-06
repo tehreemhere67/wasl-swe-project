@@ -2,7 +2,7 @@
 
 Maps Member 1's Sprint 1 requirements (Modules 1 and 9) to the code that implements them and to the
 evidence that proves them. The second table lists the other Sprint 1 requirements with their owner
-module and status; Sprint 2 requirements are traced in [`TRACEABILITY-SPRINT-2.md`](TRACEABILITY-SPRINT-2.md).
+module and status; Sprint 2 requirements are traced in [`SPRINT-2-TRACEABILITY.md`](SPRINT-2-TRACEABILITY.md).
 The final suite is 559/559 passing.
 
 Evidence types used below:
@@ -12,7 +12,7 @@ Evidence types used below:
   excluded from the plain-Node suite (see [`README.md`](../README.md#tests)).
 - **Manual** — a scripted click-through using the seeded accounts; steps are in §3.
 
-Requirement wording is summarised; the authoritative text is SRS v1.2 (the delivery-date amendment).
+Requirement wording is summarised; the authoritative text is SRS (Edition 1.2, amendments integrated) (the delivery-date amendment).
 
 ---
 
@@ -98,7 +98,7 @@ Status legend:
 | FR-INV-04..09 | Reservations, issuance, transfers, cross-bank search and exclusions | M4 (Member 3) | **Implemented** for inventory (FR-INV-04/05/06/08); FR-INV-07 (search screen H-02) and FR-INV-09 (hospital-facing last-updated + disclaimer) are **Implemented** by Member 5 (`src/lib/search/*`, `/hospital/search`, `/api/hospital/search`; tests in `tests/member-5/`) and read these tables. The exclusion rule lives in `rules.countsAsAvailable` and is proved by the availability unit tests (4.8) |
 | FR-REQ-01..09 | Hospital requests: create, statuses, history, auto-expiry, matching banks, offers, edits, listing | M5 (Member 5) | **Implemented (Sprint 2, Member 5)** — H-03 create, H-04 confirmation + matching banks, H-05 detail, H-06 edit/cancel, H-07 list; `src/lib/requests/*`, `/api/hospital/requests/*`, migration `011_hospital_requests`; proved by `tests/member-5/unit/request-rules.test.ts` and `scripts/verify-requests.mjs`. Bank offers on H-05 are implemented by Module 12 (Member 3) and donor responses by Module 13 (Member 4), both following the contract in `docs/member-5/MODULE-10-HOSPITAL-REQUESTS.md` §8 |
 | FR-DON-01 | Donor signup with mobile + OTP | M1 (Member 1) | **Implemented** |
-| FR-DON-02..13 | Donor profile, history, availability, matching, ranking, privacy of contact details, relevant requests | M3 (Member 4) | **Implemented** — FR-DON-02..06 **Implemented** (D-03 profile + availability + delete account, D-04 history + reminder, "Recorded by org" entries from O-03); proved by `tests/member-4/unit/donor-rules.test.ts` and `scripts/verify-campaigns.mjs`. FR-DON-07..13 (matching, ranking, D-01/D-02) are **Implemented in Sprint 2** (Module 13; see `TRACEABILITY-SPRINT-2.md`) |
+| FR-DON-02..13 | Donor profile, history, availability, matching, ranking, privacy of contact details, relevant requests | M3 (Member 4) | **Implemented** — FR-DON-02..06 **Implemented** (D-03 profile + availability + delete account, D-04 history + reminder, "Recorded by org" entries from O-03); proved by `tests/member-4/unit/donor-rules.test.ts` and `scripts/verify-campaigns.mjs`. FR-DON-07..13 (matching, ranking, D-01/D-02) are **Implemented in Sprint 2** (Module 13; see `SPRINT-2-TRACEABILITY.md`) |
 | FR-NOT-01..03, 05..11 | Donor responses/outcomes, multi-channel notifications, delivery status, escalation | Members 1, 4 and 5 (Modules 13 + 14) | **Implemented** — notification centre shell (Member 1), donor responses and outcomes (Member 4), request notifications, channels, delivery status, retry/dedupe and escalation (Member 1) |
 | FR-NOT-04 | In-platform notification centre with unread count; every notification stored | M9 (Member 1) | **Implemented** |
 | FR-CAM-01..09 | Campaign create/submit/approve/browse/interest/cancel/complete | M6 (Member 4) | **Implemented** — O-01/O-02/O-03/D-05/D-06 plus the organizer detail/edit screen; create, submit, approval visibility, re-approval (A-29), browse and filter, interest, cancel with notice, auto-complete, outcomes and approval notices; proved by `tests/member-4/unit/campaign-rules.test.ts` and `scripts/verify-campaigns.mjs`. Docs: `docs/member-4/` |

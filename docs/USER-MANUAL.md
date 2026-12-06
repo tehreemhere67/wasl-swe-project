@@ -110,7 +110,7 @@ of no activity.
 
 ## 5. Donor
 
-Demo login: `+923009876543` / `WaslDemo#2026`. Full details: `docs/member-4/USER-MANUAL-DONOR.md`.
+Demo login: `+923009876543` / `WaslDemo#2026`.
 
 **Requests near you (Sprint 2)** — your Home page lists Open blood requests that match your blood group and
 are close to your area, showing the hospital with its verification mark, urgency, needed-by time, delivery date
@@ -145,7 +145,7 @@ Press **I plan to attend** to show interest (it is not a promise; you can withdr
 
 ## 6. Campaign organizer
 
-Demo login: `organizer@demo.wasl` / `WaslDemo#2026`. Full details: `docs/member-4/USER-MANUAL-ORGANIZER.md`.
+Demo login: `organizer@demo.wasl` / `WaslDemo#2026`.
 Your organization must be Verified.
 
 **Create campaign** — enter the English and Urdu title and description, date, time (Karachi), venue, area, target
@@ -166,7 +166,7 @@ phone** to add a "Recorded by org" entry to that donor's history. Press **Save**
 
 ## 7. Hospital
 
-Demo login: `hospital@demo.wasl` / `WaslDemo#2026`. Full details: `docs/member-5/USER-MANUAL-HOSPITAL-SEARCH.md`.
+Demo login: `hospital@demo.wasl` / `WaslDemo#2026`.
 
 **Search blood** — choose a **Blood group** and a **Component** (Whole blood, Red blood cells, Platelets, Plasma)
 and press **Search**. Each blood bank with matching blood shows its name with a Verified mark, the units available,
@@ -176,7 +176,7 @@ matches, a message offers to create a blood request.
 
 ![H-02 — hospital blood availability search](screenshots/16-H-02-hospital-search.png)
 
-**Blood requests (Sprint 2)** — full guide: `docs/member-5/USER-MANUAL-HOSPITAL-REQUESTS.md`.
+**Blood requests (Sprint 2)** — see the request sections below.
 
 * **Make a request (H-03):** blood group, component, units, urgency (Critical / Urgent / Planned), needed-by,
   **delivery date** (today or later, not after the needed-by day), contact person and mobile, optional collection
@@ -195,7 +195,7 @@ matches, a message offers to create a blood request.
 
 ## 8. Blood bank
 
-Demo login: `bank@demo.wasl` / `WaslDemo#2026`. Full details: `docs/member-3/USER-MANUAL-BLOOD-BANK.md`.
+Demo login: `bank@demo.wasl` / `WaslDemo#2026`.
 
 * **Dashboard** — expiry and low-stock alerts; **Open batch** to act, **Acknowledge** to dismiss for 24 hours.
 * **Inventory** — one row per batch with group, component, available and reserved units, status and expiry.

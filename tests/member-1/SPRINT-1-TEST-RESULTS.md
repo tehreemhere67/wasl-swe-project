@@ -12,11 +12,11 @@
 
 | # | Test activity | Command | Result | Raw evidence |
 | --- | --- | --- | --- | --- |
-| 1 | Unit tests (6 files, 31 suites) | `pnpm test` | **157 / 157 pass, 0 fail** | [`results/unit-tests-latest.txt`](results/unit-tests-latest.txt) |
-| 2 | End-to-end API lifecycle (29 checks) | `pnpm verify:api` (server running) | **29 / 29 pass, 0 fail** | [`results/api-lifecycle-latest.txt`](results/api-lifecycle-latest.txt) · [`results/api-lifecycle-latest.json`](results/api-lifecycle-latest.json) |
-| 3 | TypeScript strict check | `pnpm typecheck` | **exit 0, no errors** | [`results/typecheck-latest.txt`](results/typecheck-latest.txt) |
-| 4 | Production build | `pnpm build` | **compiled successfully, 38 routes** | [`results/production-build-latest.txt`](results/production-build-latest.txt) |
-| 5 | Manual/system cases | see [`MANUAL-TEST-CASES.md`](MANUAL-TEST-CASES.md) | **61 pass / 65 executed, 4 deferred** | screenshots in [`docs/screenshots/`](../../docs/screenshots/) |
+| 1 | Unit tests (6 files, 31 suites) | `pnpm test` | **157 / 157 pass, 0 fail** | [`results/sprint1-unit-tests-latest.txt`](results/sprint1-unit-tests-latest.txt) |
+| 2 | End-to-end API lifecycle (29 checks) | `pnpm verify:api` (server running) | **29 / 29 pass, 0 fail** | [`results/sprint1-api-lifecycle-latest.txt`](results/sprint1-api-lifecycle-latest.txt) · [`results/sprint1-api-lifecycle-latest.json`](results/sprint1-api-lifecycle-latest.json) |
+| 3 | TypeScript strict check | `pnpm typecheck` | **exit 0, no errors** | [`results/sprint1-typecheck-latest.txt`](results/sprint1-typecheck-latest.txt) |
+| 4 | Production build | `pnpm build` | **compiled successfully, 38 routes** | [`results/sprint1-production-build-latest.txt`](results/sprint1-production-build-latest.txt) |
+| 5 | Manual/system cases | see [`SPRINT-1-MANUAL-TEST-CASES.md`](SPRINT-1-MANUAL-TEST-CASES.md) | **61 pass / 65 executed, 4 deferred** | screenshots in [`docs/screenshots/`](../../docs/screenshots/) |
 | 6 | Browser route smoke pass | Playwright (1,280 px + 390 px) | **33 pages HTTP 200**, RBAC redirects correct, Urdu RTL verified | [`docs/screenshots/`](../../docs/screenshots/) |
 
 **Overall: PASS.** No critical or major defect remains open in Member 1's scope.
@@ -107,7 +107,7 @@ the manual cases document rather than claimed as passing.
 | NFR-USA-01/04/05 | Mobile screenshots at 390 px; error/validation states; `TC-UI-03/04` |
 | NFR-MAIN-02 | Per-module i18n dictionaries; `TC-UI-05` |
 
-Full requirement-by-requirement evidence: [`docs/TRACEABILITY.md`](../../docs/TRACEABILITY.md).
+Full requirement-by-requirement evidence: [`docs/SPRINT-1-TRACEABILITY.md`](../../docs/SPRINT-1-TRACEABILITY.md).
 
 ---
 
@@ -115,13 +115,13 @@ Full requirement-by-requirement evidence: [`docs/TRACEABILITY.md`](../../docs/TR
 
 | Evidence | Location |
 | --- | --- |
-| Unit test output | [`results/unit-tests-latest.txt`](results/unit-tests-latest.txt) |
-| API lifecycle output (human-readable) | [`results/api-lifecycle-latest.txt`](results/api-lifecycle-latest.txt) |
-| API lifecycle output (machine-readable) | [`results/api-lifecycle-latest.json`](results/api-lifecycle-latest.json) |
-| TypeScript check | [`results/typecheck-latest.txt`](results/typecheck-latest.txt) |
-| Production build | [`results/production-build-latest.txt`](results/production-build-latest.txt) |
+| Unit test output | [`results/sprint1-unit-tests-latest.txt`](results/sprint1-unit-tests-latest.txt) |
+| API lifecycle output (human-readable) | [`results/sprint1-api-lifecycle-latest.txt`](results/sprint1-api-lifecycle-latest.txt) |
+| API lifecycle output (machine-readable) | [`results/sprint1-api-lifecycle-latest.json`](results/sprint1-api-lifecycle-latest.json) |
+| TypeScript check | [`results/sprint1-typecheck-latest.txt`](results/sprint1-typecheck-latest.txt) |
+| Production build | [`results/sprint1-production-build-latest.txt`](results/sprint1-production-build-latest.txt) |
 | Screenshots (10 key screens + mobile + Urdu RTL) | [`docs/screenshots/`](../../docs/screenshots/) |
-| Manual cases | [`MANUAL-TEST-CASES.md`](MANUAL-TEST-CASES.md) |
+| Manual cases | [`SPRINT-1-MANUAL-TEST-CASES.md`](SPRINT-1-MANUAL-TEST-CASES.md) |
 
 ---
 

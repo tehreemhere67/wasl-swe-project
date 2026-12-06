@@ -270,5 +270,5 @@ All 71 cards, grouped by member.
 
 ## 8. Trello board
 
-Import **`docs/trello-board-sprint-2.json`** into Trello to create the matching board. It contains the three lists (To Do, In Progress, Done) and the **71 cards** in the same order as section 5. Do not add, rename or delete cards or lists; move cards between lists as work progresses. The board name is **Wasl — Sprint 2**.
+Import **`docs/SPRINT-2-TRELLO-BOARD.json`** into Trello to create the matching board. It contains the three lists (To Do, In Progress, Done) and the **71 cards** in the same order as section 5. Do not add, rename or delete cards or lists; move cards between lists as work progresses. The board name is **Wasl — Sprint 2**.
 

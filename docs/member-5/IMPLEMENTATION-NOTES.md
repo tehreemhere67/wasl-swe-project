@@ -74,7 +74,7 @@ One indexed-join query per search. Measured locally: ~21 ms (target 2000 ms).
 
 Full documentation: [`MODULE-10-HOSPITAL-REQUESTS.md`](MODULE-10-HOSPITAL-REQUESTS.md) (screens, rules, delivery date,
 Member 2 integration, demo walkthrough, **data contract for Members 3 and 4**), [`API.md`](API.md),
-[`DATA-MODEL.md`](DATA-MODEL.md), [`USER-MANUAL-HOSPITAL-REQUESTS.md`](USER-MANUAL-HOSPITAL-REQUESTS.md).
+[`DATA-MODEL.md`](DATA-MODEL.md).
 
 **Files added:** `src/lib/requests/{rules,data,guard,display,labels}.ts`, API routes under
 `src/app/api/hospital/requests/`, pages under `src/app/hospital/requests/`, client components

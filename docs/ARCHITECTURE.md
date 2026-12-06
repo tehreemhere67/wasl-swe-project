@@ -36,7 +36,7 @@ Rules of the layering:
   for a read that has no service function yet, e.g. the administrator queue).
 - **Pure policy lives outside React and outside the database.** `validation.ts` and
   `auth/rules.ts` have no `server-only` marker and no database import, which is exactly why they can
-  be unit-tested with plain `node` (see [`TRACEABILITY.md`](TRACEABILITY.md)).
+  be unit-tested with plain `node` (see [`SPRINT-1-TRACEABILITY.md`](SPRINT-1-TRACEABILITY.md)).
 - **Route handlers are thin.** They: check the same-origin header, validate input, call a `src/lib`
   function, write an audit entry where the action is significant, and return JSON or a redirect.
 - **User-visible text is never hard-coded in components.** Components receive already-translated

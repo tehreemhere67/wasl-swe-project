@@ -4,9 +4,9 @@ Run on 4 December 2026 on a freshly reset and seeded database.
 
 | Gate | Result | Evidence |
 | --- | --- | --- |
-| `pnpm typecheck` | clean | `results/typecheck-latest.txt` |
-| `pnpm test` | **474 / 474 pass** (408 earlier + 66 new) | `results/unit-tests-latest.txt` |
-| `pnpm build` | succeeds; H-03..H-07 routes present | `results/production-build-latest.txt` |
+| `pnpm typecheck` | clean | `results/sprint1-typecheck-latest.txt` |
+| `pnpm test` | **474 / 474 pass** (408 earlier + 66 new) | `results/sprint1-unit-tests-latest.txt` |
+| `pnpm build` | succeeds; H-03..H-07 routes present | `results/sprint1-production-build-latest.txt` |
 | `node scripts/verify-requests.mjs` | **131 / 131 pass** | `results/requests-api-latest.txt`, `.json` |
 | `verify-api-lifecycle.mjs` | 29 / 29 pass | regression |
 | `verify-search.mjs` | 34 / 34 pass | regression |

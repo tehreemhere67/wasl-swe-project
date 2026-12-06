@@ -219,14 +219,14 @@ read as they are. Full column list, constraints and indexes: [`DATA-MODEL.md`](D
 | --- | --- | --- |
 | Member 2 unit tests | `pnpm test` (auto-discovered) | Sprint 1's 32 plus five Sprint 2 files (`inventory`, `settings`, `flags`, `audit`, `reports`) |
 | Whole suite | `pnpm test` | **559 / 559 pass** across 22 files |
-| Manual cases | [`MANUAL-TEST-CASES.md`](../../tests/member-2/MANUAL-TEST-CASES.md) and [`SPRINT-2-MANUAL-TEST-CASES.md`](../../tests/member-2/SPRINT-2-MANUAL-TEST-CASES.md) | Sprint 1: 16/16; Sprint 2 HTTP/browser cases in `tests/member-2/`; request integration in `scripts/verify-requests.mjs` (131/131) |
+| Manual cases | [`SPRINT-1-MANUAL-TEST-CASES.md`](../../tests/member-2/SPRINT-1-MANUAL-TEST-CASES.md) and [`SPRINT-2-MANUAL-TEST-CASES.md`](../../tests/member-2/SPRINT-2-MANUAL-TEST-CASES.md) | Sprint 1: 16/16; Sprint 2 HTTP/browser cases in `tests/member-2/`; request integration in `scripts/verify-requests.mjs` (131/131) |
 | Type check / build | `pnpm typecheck`, `pnpm build` | clean; 62 pages |
 
 The 32 Sprint 1 tests cover account search and normalization, account-action validation, the
 self/last-admin rules, campaign decision validation, status mapping, reviewable states and the type
 guards. The five Sprint 2 files cover inventory aggregation, settings validation, flag rules, audit
 filters and PKT report ranges. The database-backed flows were verified against the running app; the
-evidence and reproduction steps are in [`tests/member-2/TEST-RESULTS.md`](../../tests/member-2/TEST-RESULTS.md)
+evidence and reproduction steps are in [`tests/member-2/SPRINT-1-TEST-RESULTS.md`](../../tests/member-2/SPRINT-1-TEST-RESULTS.md)
 and [`tests/member-2/SPRINT-2-RESULTS.md`](../../tests/member-2/SPRINT-2-RESULTS.md).
 
 ## 12. Sprint 2 delivery — Modules 15 and 16

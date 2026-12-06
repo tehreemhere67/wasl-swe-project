@@ -17,8 +17,8 @@ tests/
 │   │   ├── i18n.test.ts
 │   │   ├── format.test.ts
 │   │   └── csrf.test.ts
-│   ├── MANUAL-TEST-CASES.md    # browser/administrator test cases with evidence
-│   ├── TEST-RESULTS.md         # execution results + defects found and fixed
+│   ├── SPRINT-1-MANUAL-TEST-CASES.md    # browser/administrator test cases with evidence
+│   ├── SPRINT-1-TEST-RESULTS.md         # execution results + defects found and fixed
 │   └── results/                # captured raw output (unit, API lifecycle, typecheck, build)
 │
 ├── member-2/  …  member-5/
@@ -85,12 +85,12 @@ Copy the structure of `tests/member-1/`:
 ```
 tests/member-N/
 ├── unit/                       # your *.test.ts files
-├── MANUAL-TEST-CASES.md        # ID | requirement | steps | expected | status | evidence
-├── TEST-RESULTS.md             # what ran, when, how many passed, defects found
+├── SPRINT-1-MANUAL-TEST-CASES.md        # ID | requirement | steps | expected | status | evidence
+├── SPRINT-1-TEST-RESULTS.md             # what ran, when, how many passed, defects found
 └── results/                    # captured terminal output / JSON
 ```
 
 Use the ID prefix `TC-M<N>-…` for your manual cases (e.g. `TC-M3-001`) so the team can reference
-them unambiguously. Add a row to `docs/TRACEABILITY.md` for each requirement you test.
+them unambiguously. Add a row to `docs/SPRINT-1-TRACEABILITY.md` for each requirement you test.
 
 

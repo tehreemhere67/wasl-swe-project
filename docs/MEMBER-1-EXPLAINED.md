@@ -2,7 +2,7 @@
 
 > **Historical handoff note (Sprint 1).** This page records the Sprint 1 foundation and handoff.
 > The project is now complete: every Sprint 1 and Sprint 2 module and screen is delivered. See the
-> README, `WIREFRAMES.md` and `TRACEABILITY-SPRINT-2.md` for the final state; the "what each member
+> README, `WIREFRAMES.md` and `SPRINT-2-TRACEABILITY.md` for the final state; the "what each member
 > does next" sections below are retained only as the Sprint 1 handoff record.
 
 This document is written to be read out loud in a team meeting. No jargon needed.
