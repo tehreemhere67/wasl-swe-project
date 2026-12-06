@@ -335,3 +335,13 @@ Wasl never sends blood itself — it records what you promised so the hospital c
 
 واصل خود خون نہیں بھیجتا — یہ صرف ریکارڈ کرتا ہے کہ آپ نے کتنے یونٹس دینے کا وعدہ کیا
 تاکہ ہسپتال منصوبہ بنا سکے۔
+
+## 9. Recording a donation (B-07, `/bank/record-donation`)
+
+1. Open **Record donation** in the bank menu.
+2. Enter the donor's **registered mobile number** and the **donation date** (today or earlier).
+3. Press **Save**. The donation appears in the donor's history as **Recorded by org** with your bank
+   as the recorder.
+
+Only the fact that a donation took place is stored; no medical details are collected. An unknown
+number, a future date or the same donor/date for the same bank is refused with a clear message.

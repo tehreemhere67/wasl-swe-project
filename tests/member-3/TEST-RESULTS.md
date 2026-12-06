@@ -1,5 +1,7 @@
 # Member 3 — Test results (Modules 4 + 7)
 
+> **Sprint 1 snapshot** — kept as the evidence from that sprint; the final suite result is in the Sprint 2 results files.
+
 **Run date:** 14 November 2026, ~18:20 PKT
 **Environment:** Windows 11 · Node.js v26.13.1 · npm 11.20.0 · Next.js 15.5.29 ·
 embedded PostgreSQL (PGlite) in `.data/wasl-pg` · branch `feature/inventory`

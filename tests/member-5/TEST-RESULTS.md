@@ -1,5 +1,7 @@
 # Member 5 — Test results (Module 5)
 
+> **Sprint 1 snapshot** — kept as the evidence from that sprint; the final suite result is in the Sprint 2 results files.
+
 Run date: 19 Nov 2026 · Node 22 · local PGlite database, freshly seeded.
 
 | Check | Command | Result | Evidence file |

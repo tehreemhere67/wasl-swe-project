@@ -91,7 +91,7 @@ verification; Member 5 adds the final request screenshots.
 **Sun, 6 Dec 2026 · 10:00 · ~20 min · all five members**
 
 - Confirmed all Sprint 2 work is merged on `main` and the repository is clean.
-- Verification from a clean seeded database: **553/553 unit tests**; hospital requests **131/131**;
+- Verification from a clean seeded database: **559/559 unit tests**; hospital requests **131/131**;
   donor matching **82/82**; API lifecycle **29/29**; inventory **38/38**; campaigns **109/109**; search
   **34/34**; typecheck clean; production build compiled.
 - Confirmed the delivery-date requirement is documented in SRS v1.2, the revised wireframes and the

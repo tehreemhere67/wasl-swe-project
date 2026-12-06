@@ -1,6 +1,6 @@
 # Wasl — Architecture
 
-This document describes how the delivered Sprint 1 code is put together: the layers, the database
+This document describes how the delivered platform is put together: the layers, the database
 adapter, authentication, localization, access control, notifications and audit. It is written
 against the code in `src/`, so every claim can be checked in the repository.
 
@@ -247,8 +247,7 @@ same `{ ok: true }` shape whether or not the number is registered.
   `donor_signup_completed`, `password_reset_completed`, `language_changed`.
   The remaining action names are already declared in the `AuditAction` union for other modules.
 - Failed logins and refused actions are recorded (NFR-SEC-05). Administrators read the log on the
-  A-06 screen, which is owned by the administrator module and is a placeholder in Sprint 1 — the
-  data is being written, the viewer is not delivered by Member 1.
+  A-06 screen (Member 2, Module 16), which is implemented with filters.
 
 ## 10. Request lifecycle (example: organization registration)
 
@@ -271,18 +270,18 @@ The administrator decision path is `POST /api/admin/verify`: same-origin check �
 `organizations` and inserting `verification_history` → audit → `notifyOrganizationDecision`
 (FR-VER-02, FR-VER-04, FR-VER-06).
 
-## 11. Known limitations of the Sprint 1 foundation
+## 11. Known limitations of the delivered platform
 
 Recorded here so nobody mistakes them for finished work:
 
-1. The schema contains the Module 1/9 tables plus `campaigns` (migration 003); other operational tables arrive with their modules.
-2. `/admin/verifications` is the only administrator screen delivered by Member 1 (A-02 baseline).
-   A-01, A-05–A-08 are placeholders owned by the administrator module.
+1. The schema now contains all delivered tables (migrations 001–014): accounts/verification, campaigns, inventory and monitoring, donor history/matching, requests and requests notifications, offers/reservations, flags and administrator settings.
+2. The administrator area is complete: A-01 dashboard, A-02 verification queue, A-03 accounts,
+   A-04 campaign review, A-05 flags, A-06 audit viewer, A-07 reports and A-08 settings.
 3. `/dev/outbox` contains hard-coded English strings; it is a development-only page, but it is the
    one screen that does not yet meet NFR-LOC-01.  
 4. Session-expiry handling is enforced on the next request rather than by a background job; an
    expired row is deleted lazily.
-5. The audit log is written but has no viewer until A-06 is delivered.
+5. The audit log has a read-only viewer (A-06, Member 2) with filters.
 6. Organization registration captures the official contact phone as a **Pakistani mobile number**
    (`officialPhone` is validated with `isMobile`). This is deliberate: the same number is the account's
    OTP verification and password-recovery contact, so a landline would leave the account unable to

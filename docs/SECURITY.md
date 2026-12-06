@@ -83,10 +83,11 @@ Priority order for a real deployment:
    (`PG_SSL=true`).
 5. **Cleanup jobs.** Expired sessions and OTP rows are deleted lazily/not at all; add a scheduled
    cleanup. DR-05 also requires a deleted donor's personal data to be removed within 30 days and
-   records kept at least 12 months — no retention job exists yet (donor account deletion is a
-   Module 3 screen, not yet delivered).
-6. **Verify the messaging provider path** with real Twilio credentials (IR-05, IR-07), including the
-   failure/retry behaviour of FR-NOT-10, which is not implemented yet.
+   records kept at least 12 months — no scheduled retention job exists yet (donor account deletion
+   is delivered: D-03 anonymises the name and phone and keeps anonymous totals).
+6. **Verify the messaging provider path** with real Twilio credentials (IR-05, IR-07). The failure/
+   retry behaviour of FR-NOT-10 is implemented (3 attempts inside 5 minutes) but has not been
+   exercised against a live provider.
 7. **Security testing before release** (NFR-SEC-04): dependency audit, an XSS/CSRF pass over every
    form, upload-type bypass checks (content sniffing, polyglot files), and a malware scan decision
    for uploaded documents.

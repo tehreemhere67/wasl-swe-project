@@ -1,5 +1,7 @@
 # Member 2 — Test Results
 
+> **Sprint 1 snapshot** — kept as the evidence from that sprint; the final suite result is in the Sprint 2 results files.
+
 **Modules:** Module 2 (Organization Registration & Verification — administrator side) and Module 8 (Basic Administration)
 **Executed:** 21 November 2026
 **Environment:** Windows · Node.js 24+ · pnpm 11 · Next.js 15.5 · embedded PostgreSQL 16 (PGlite)

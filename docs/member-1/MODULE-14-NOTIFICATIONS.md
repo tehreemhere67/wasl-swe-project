@@ -69,7 +69,7 @@ include it. End-to-end evidence: `scripts/verify-requests.mjs` 131/131 and the M
 
 ```powershell
 cd "C:\Users\tehreem\Desktop\swe project\wasl"
-node tests/run-all.ts          # 553/553
+node tests/run-all.ts          # 559/559
 node scripts/verify-requests.mjs   # 131/131 (server running)
 node node_modules/typescript/bin/tsc --noEmit
 ```

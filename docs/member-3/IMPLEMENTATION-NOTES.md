@@ -20,10 +20,9 @@ chapter for this module (English and Urdu).
 | 4.2 View inventory | FR-INV-02, FR-INV-04 (display) | **Done** — B-02 list with available / reserved |
 | 4.3 Update inventory | FR-INV-03 | **Done** — B-04 detail + edit, `PATCH /api/inventory/batches/[id]` |
 | 4.4 Remove / reduce | FR-INV-05, FR-MON-02 | **Done** — Issue / Discard / Mark expired / Correct, plus soft delete (`archive`) for empty batches |
-| 4.5 Movement history | FR-INV-03/05/06, A-08 | **Done** — type, quantity, date/time, user, note, receiving blood bank. The related-request column waits for Sprint 2 requests |
+| 4.5 Movement history | FR-INV-03/05/06, A-08 | **Done** — type, quantity, date/time, user, note, receiving blood bank and related request (Sprint 2 requests are delivered) |
 | 4.6 Reservations | FR-INV-04, A-10 | **Done** — reserve / release, 6-hour default hold, auto-release |
 | 4.7 Transfers | FR-INV-06, A-11 | **Done** — transfer out to another verified blood bank + receiving bank records its own batch |
-| 4.7 Transfers | FR-INV-06, A-11 | Not started |
 | 4.8 Availability rules | FR-INV-08 | Rule implemented, used by B-02; no screen of ours |
 | 7.1 – 7.6 Monitoring | FR-MON-01 … 06 | **Done** — expiry + low-stock alerts, automatic expiry, B-05 settings, acknowledge, optional SMS, hourly guard |
 | Tests card | 4.8 + all FRs above | **Done** — 43 unit tests, 38 API checks, 15 manual cases (see `tests/member-3/`) |
@@ -241,8 +240,9 @@ Demo blood banks: `bank@demo.wasl` (Karachi Blood Bank) and `bank2@demo.wasl`
 1. **Member 5** — use the query above; do not re-implement the availability rule.
 2. **Member 1** — `src/lib/audit.ts` gained additive action names only; no
    behaviour changed.
-3. **Member 4** — B-07 `record-donation` writes to donor history, so it is Module 3
-   (Member 4); not built here (it is not one of Member 3's backlog cards).
+3. **Member 4 / Member 1** — B-07 `record-donation` was the last placeholder; it was completed in the
+   final audit (Member 1 implemented the screen/API, Member 3 owns the blood-bank area and evidence).
+   It writes a `recorded_by_org` entry to donor history and is covered by `tests/member-3/`.
 4. **Migration ids** — `004_inventory` and `005_inventory_correction_zero` are
    taken; the next module should use `006_…`.
 5. **Tests** — Member 2's `admin.test.ts` was moved from `tests/` to

@@ -25,7 +25,7 @@ without changing its content.
 | A-07 reports | Delivered (request tab active since Module 10) |
 | A-08 settings | Delivered |
 | Oversight cards (FR-ADM-09) | Delivered |
-| Tests | 553/553 pass (21 files) |
+| Tests | 559/559 pass (21 files) |
 | Typecheck / build | clean / 62 pages |
 | Member 2 cards | **14/14 done** (16.1 and 16.3 activated by Member 5's Module 10) |
 

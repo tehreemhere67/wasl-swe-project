@@ -12,7 +12,7 @@ Automated coverage for the pure rules is in `inventory.test.ts`, `settings.test.
 ```powershell
 pnpm db:seed      # applies 010_admin_oversight + 011_hospital_requests; seeds inventory, requests and demo flags
 pnpm dev          # leave running
-pnpm test         # 553 tests
+pnpm test         # 559 tests
 ```
 
 ## A. Consolidated inventory (15.1–15.4)

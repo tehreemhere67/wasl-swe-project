@@ -318,7 +318,7 @@ writes `settings_updated`.
 
 ```powershell
 pnpm db:seed      # applies 010_admin_oversight, inventory batches and demo flags
-pnpm test         # 553 tests
+pnpm test         # 559 tests
 pnpm dev          # http://localhost:3000, administrator: admin@wasl.pk / WaslAdmin#2026
 ```
 

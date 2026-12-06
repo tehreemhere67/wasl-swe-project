@@ -8,9 +8,12 @@
 
 ```
 tests/member-3/
-├── unit/                     # pure inventory rules: quantity math, movement totals, alert windows
-├── MANUAL-TEST-CASES.md      # TC-M3-001…
-├── TEST-RESULTS.md
+├── unit/                     # inventory, monitoring, offer rules and B-07 donation validation
+├── MANUAL-TEST-CASES.md      # Sprint 1 TC-M3-001…
+├── MANUAL-TEST-CASES-SPRINT2.md  # Module 11/12 cases
+├── MANUAL-TEST-CASES-B07.md  # B-07 record-donation cases
+├── TEST-RESULTS.md           # Sprint 1 snapshot
+├── SPRINT-2-RESULTS.md       # Sprint 2 + B-07 evidence
 └── results/
 ```
 
@@ -34,3 +37,10 @@ tests/member-3/
 
 Follow the format in `tests/member-1/` and extend `scripts/verify-api-lifecycle.mjs` (or add
 `scripts/verify-inventory.mjs`) for database-backed cases.
+
+## Sprint 2 / B-07 evidence
+
+- `SPRINT-2-RESULTS.md` — Modules 11+12 and B-07 gates/results.
+- `results/sprint2-record-donation-latest.txt` — B-07 end-to-end check (7/7).
+- `results/sprint2-unit-tests-latest.txt` — final suite capture.
+- `MANUAL-TEST-CASES-SPRINT2.md` and `MANUAL-TEST-CASES-B07.md`.

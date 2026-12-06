@@ -7,7 +7,7 @@
 
 | Gate | Result | Evidence |
 | --- | --- | --- |
-| `pnpm test` (whole suite) | **553 / 553 pass, 0 fail** | `results/sprint2-unit-tests-latest.txt` |
+| `pnpm test` (whole suite) | **559 / 559 pass, 0 fail** | `results/sprint2-unit-tests-latest.txt` |
 | Module 14 unit tests (`tests/member-1/unit/request-notifications.test.ts`) | **25 / 25 pass** | included in the suite output |
 | `node scripts/verify-requests.mjs` | **131 / 131 pass** (includes H-03/H-04/H-05/H-06 delivery date, request lifecycle and notification triggers) | `results/sprint2-requests-api-latest.txt`, `.json` |
 | `node scripts/verify-api-lifecycle.mjs` | **29 / 29 pass** (Sprint 1 regression) | `results/sprint2-api-lifecycle-latest.txt` |

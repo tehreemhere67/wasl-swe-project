@@ -47,6 +47,7 @@ export const common: DictionaryPart = {
 
     // Generic actions
     "action.save": "Save",
+    "action.saving": "Saving…",
     "action.submit": "Submit",
     "action.cancel": "Cancel",
     "action.close": "Close",
@@ -196,6 +197,7 @@ export const common: DictionaryPart = {
     "status.badgeSuspended": "معطل",
 
     "action.save": "محفوظ کریں",
+    "action.saving": "محفوظ ہو رہا ہے…",
     "action.submit": "جمع کریں",
     "action.cancel": "منسوخ کریں",
     "action.close": "بند کریں",

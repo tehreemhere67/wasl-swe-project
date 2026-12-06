@@ -48,6 +48,7 @@ export type AuditAction =
   | "donor_profile_updated"
   | "donor_account_deleted"
   | "donor_donation_added"
+  | "donation_recorded"
   | "donor_reminder_changed"
   | "campaign_created"
   | "campaign_updated"

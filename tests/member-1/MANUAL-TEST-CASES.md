@@ -1,5 +1,7 @@
 # Member 1 — Manual test cases (Modules 1 + 9)
 
+> **Sprint 1 snapshot** — kept as the evidence from that sprint; the final suite result is in the Sprint 2 results files.
+
 These are the manually/end-to-end verified cases for the part built by Member 1. Automated coverage for the same behaviour lives in `tests/member-1/unit/` and `scripts/verify-api-lifecycle.mjs`; this document covers what a browser/administrator must confirm.
 
 **Total:** 65 cases — **61 Pass**, **4 Deferred** (time-based or browser-visual checks that cannot be asserted by the API script).
@@ -132,5 +134,5 @@ Demo accounts are listed in the README. OTP codes are not texted: read them in t
 
 - **SMS/WhatsApp delivery to a real phone**: no provider is configured; the messaging adapter is exercised through the Dev Outbox only.
 
-- **Other members' modules** (inventory, requests, campaigns, reports): they are placeholders in this sprint and their owners add their cases under `tests/member-2/` … `tests/member-5/`.
+- **Other members' modules** (inventory, requests, campaigns, reports): at the time of this Sprint 1 record they were placeholders; they are now delivered and their cases live under `tests/member-2/` … `tests/member-5/` (Sprint 2 cases in the `SPRINT-2-*` files).
 

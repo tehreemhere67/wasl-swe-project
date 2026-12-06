@@ -96,6 +96,15 @@ export const bloodbank: DictionaryPart = {
     // ---------------------------------------------------------------------
     "bank.record.donorPhone": "Donor phone",
     "bank.record.note": "Only that a donation took place",
+    "bank.record.subtitle": "Record that a registered donor gave blood. Only the fact that a donation took place is stored.",
+    "bank.record.phoneHint": "Use the mobile number the donor registered with.",
+    "bank.record.saved": "Donation recorded and added to the donor's history.",
+    "bank.record.error.phone": "Enter the donor's registered mobile number.",
+    "bank.record.error.dateInvalid": "Enter a real donation date.",
+    "bank.record.error.dateFuture": "The donation date cannot be in the future.",
+    "bank.record.error.donorNotFound": "No registered donor has that mobile number.",
+    "bank.record.error.alreadyRecorded": "This donation is already recorded for that donor and bank.",
+    "bank.record.error.generic": "Could not record the donation. Try again.",
 
     // ---------------------------------------------------------------------
     // M4 inventory - B-02 list, B-03 add batch (Member 3)
@@ -343,6 +352,15 @@ export const bloodbank: DictionaryPart = {
 
     "bank.record.donorPhone": "عطیہ دہندہ کا فون",
     "bank.record.note": "صرف یہ کہ عطیہ ہو چکا ہے",
+    "bank.record.subtitle": "ریکارڈ کریں کہ رجسٹرڈ عطیہ دہندہ نے خون دیا۔ صرف یہ حقیقت محفوظ کی جاتی ہے کہ عطیہ ہوا۔",
+    "bank.record.phoneHint": "وہ موبائل نمبر استعمال کریں جس سے عطیہ دہندہ نے رجسٹریشن کی تھی۔",
+    "bank.record.saved": "عطیہ ریکارڈ ہو گیا اور عطیہ دہندہ کی تاریخ میں شامل کر دیا گیا۔",
+    "bank.record.error.phone": "عطیہ دہندہ کا رجسٹرڈ موبائل نمبر درج کریں۔",
+    "bank.record.error.dateInvalid": "عطیے کی درست تاریخ درج کریں۔",
+    "bank.record.error.dateFuture": "عطیے کی تاریخ مستقبل میں نہیں ہو سکتی۔",
+    "bank.record.error.donorNotFound": "اس موبائل نمبر سے کوئی رجسٹرڈ عطیہ دہندہ نہیں۔",
+    "bank.record.error.alreadyRecorded": "یہ عطیہ اس عطیہ دہندہ اور بینک کے لیے پہلے ہی ریکارڈ ہے۔",
+    "bank.record.error.generic": "عطیہ ریکارڈ نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
 
     // M4 inventory - B-02 list, B-03 add batch (Member 3)
     "inventory.title": "انوینٹری",

@@ -32,4 +32,4 @@ H-03 (create request), H-04 (confirmation), H-05 (request detail) and H-06 (edit
 - Manual cases: [`tests/member-1/SPRINT-2-MANUAL-TEST-CASES.md`](../tests/member-1/SPRINT-2-MANUAL-TEST-CASES.md)
   (TC-M1-S2-17-001…012; **12/12 Pass**, 6 December 2026).
 - Traceability: [`TRACEABILITY-SPRINT-2.md`](TRACEABILITY-SPRINT-2.md).
-- Automated tests: `scripts/verify-requests.mjs` 131/131 (delivery-date validation, edit rules, final-state lock, H-04 display); `tests/member-1/unit/request-notifications.test.ts` 25/25 (notification content incl. delivery date); whole suite 553/553. Results: [`tests/member-1/SPRINT-2-RESULTS.md`](../tests/member-1/SPRINT-2-RESULTS.md).
+- Automated tests: `scripts/verify-requests.mjs` 131/131 (delivery-date validation, edit rules, final-state lock, H-04 display); `tests/member-1/unit/request-notifications.test.ts` 25/25 (notification content incl. delivery date); whole suite 559/559. Results: [`tests/member-1/SPRINT-2-RESULTS.md`](../tests/member-1/SPRINT-2-RESULTS.md).

@@ -1,5 +1,10 @@
 # Member 1's work — explained simply, and what everyone does next
 
+> **Historical handoff note (Sprint 1).** This page records the Sprint 1 foundation and handoff.
+> The project is now complete: every Sprint 1 and Sprint 2 module and screen is delivered. See the
+> README, `WIREFRAMES.md` and `TRACEABILITY-SPRINT-2.md` for the final state; the "what each member
+> does next" sections below are retained only as the Sprint 1 handoff record.
+
 This document is written to be read out loud in a team meeting. No jargon needed.
 
 ---
@@ -48,18 +53,18 @@ The concrete things you can log in and see:
 **Also built so the team can move fast:** the project skeleton (Next.js + TypeScript +
 Tailwind), the database schema for accounts/organisations/donors/verification/sessions/OTP/
 notifications/audit/settings, the embedded-PostgreSQL setup (nobody needs to install a database),
-demo seed data, 157 automated tests, and the documentation set in `docs/`.
+demo seed data, 157 automated tests at the time (the final suite is 559), and the documentation set in `docs/`.
 
-**What is NOT mine and is intentionally a placeholder right now:** the hospital request screens,
-inventory screens, donor profile/history/campaigns, organiser campaign screens, and the
-administrator dashboard/report screens. Each of those exists as a page with the correct
-wireframe layout and a clear label saying which wireframe ID it is, who owns it, and whether it
-is Sprint 1 or Sprint 2. That means nobody is blocked: the navigation, guards and styling are
-already correct, and the owner only needs to fill in the screen's logic.
+**What other members delivered on top of this foundation (now all live):** the hospital request
+screens (Member 5, Module 10), bank inventory and offers (Member 3, Modules 4, 7, 11 and 12),
+donor profile/history/matching and campaigns (Member 4, Modules 3, 6 and 13), and the administrator
+dashboard/flags/audit/reports/settings (Member 2, Modules 15 and 16). Member 1's Sprint 2 work added
+request notifications (Module 14) and the delivery-date requirement (Module 17). No operational
+screen remains a placeholder.
 
 ---
 
-## 3. What each member does next (Sprint 1 remainder)
+## 3. What each member delivered (Sprint 1 and Sprint 2)
 
 Ground rule that applies to everyone: **do not edit Member 1's files** (`src/lib/auth/**`,
 `src/lib/db/migrations.ts` existing entries, `src/app/page.tsx`, `src/app/register/**`,

@@ -222,6 +222,8 @@ Demo login: `bank@demo.wasl` / `WaslDemo#2026`. Full details: `docs/member-3/USE
 
 ![B-04 — batch detail](screenshots/13-B-04-batch-detail.png)
 
+![B-07 — record a donation](screenshots/36-B-07-record-donation.png)
+
 ## 9. Administrator
 
 Demo login: `admin@wasl.pk` / `WaslAdmin#2026`.

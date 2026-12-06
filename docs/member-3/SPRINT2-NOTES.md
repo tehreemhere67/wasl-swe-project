@@ -112,3 +112,11 @@ Manual browser cases: [`tests/member-3/MANUAL-TEST-CASES-SPRINT2.md`](../../test
 5. **Database caution** — never run `db:migrate`/`db:seed` while `npm run dev` is running
    on the same PGlite folder; the running process will not see the change and a write can
    be lost. Stop the server, migrate/seed, then restart.
+
+## 5. Audit closure: B-07 record-donation
+
+The last Sprint 1 placeholder, B-07, was completed during the final audit: the page, API and form
+insert a `recorded_by_org` donation for a donor identified by registered mobile, validate the date,
+refuse unknown donors/duplicates and audit the action. Evidence: `tests/member-3/SPRINT-2-RESULTS.md`,
+`tests/member-3/MANUAL-TEST-CASES-B07.md`, `tests/member-3/results/sprint2-record-donation-latest.txt`
+(7/7 checks).

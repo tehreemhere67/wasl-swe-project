@@ -110,7 +110,7 @@ No messaging provider is configured by default, so `sendSms()` writes the messag
 
 ## Screens
 
-Captured from the running app (rows 1–24 Sprint 1, rows 25–37 Sprint 2) with a headless browser (Playwright) at 1280 px and 390 px
+Captured from the running app (rows 1–24 Sprint 1, rows 25–38 Sprint 2) with a headless browser (Playwright) at 1280 px and 390 px
 widths, as the seeded demo accounts. They are the verification evidence that the delivered
 screens follow the wireframes. The full set is in `docs/screenshots/`.
 
@@ -147,6 +147,7 @@ screens follow the wireframes. The full set is in `docs/screenshots/`.
 | 29 | **H-07** My requests | ![H-07](docs/screenshots/29-H-07-my-requests.png) |
 | 30 | **D-01** Donor home (matching requests) | ![D-01](docs/screenshots/d01-donor-home.png) |
 | 31 | **D-02** Request detail and respond | ![D-02](docs/screenshots/d02-request-respond.png) |
+| 38 | **B-07** Record donation | ![B-07](docs/screenshots/36-B-07-record-donation.png) |
 | 32 | **B-06** Bank open requests + offer | ![B-06](docs/screenshots/30-B-06-bank-open-requests.png) |
 | 33 | **A-01** Administrator dashboard | ![A-01](docs/screenshots/31-A-01-admin-dashboard.png) |
 | 34 | **A-05** Flags + hide content | ![A-05](docs/screenshots/32-A-05-admin-flags.png) |
@@ -166,15 +167,15 @@ under `tests/member-N/`. `pnpm test` discovers every `*.test.ts` file automatica
 conventions and per-member templates: [`tests/README.md`](tests/README.md).
 
 ```bash
-pnpm test          # unit suite, no server needed (553 tests across all members)
+pnpm test          # unit suite, no server needed (559 tests across all members)
 pnpm verify:api    # 29-check end-to-end API lifecycle; run `pnpm dev` in another window first
 pnpm typecheck     # strict TypeScript check
 pnpm build         # production build
 ```
 
-**Evidence per member:** Member 1 — [TEST-RESULTS](tests/member-1/TEST-RESULTS.md), [SPRINT-2-RESULTS](tests/member-1/SPRINT-2-RESULTS.md), [MANUAL-TEST-CASES](tests/member-1/MANUAL-TEST-CASES.md), `tests/member-1/results/`; Member 2 — [TEST-RESULTS](tests/member-2/TEST-RESULTS.md), [MANUAL-TEST-CASES](tests/member-2/MANUAL-TEST-CASES.md); Member 3 — [TEST-RESULTS](tests/member-3/TEST-RESULTS.md); Member 4 — [TEST-RESULTS](tests/member-4/TEST-RESULTS.md); Member 5 — [TEST-RESULTS](tests/member-5/TEST-RESULTS.md).
+**Evidence per member:** Member 1 — [TEST-RESULTS](tests/member-1/TEST-RESULTS.md), [SPRINT-2-RESULTS](tests/member-1/SPRINT-2-RESULTS.md), [MANUAL-TEST-CASES](tests/member-1/MANUAL-TEST-CASES.md), `tests/member-1/results/`; Member 2 — [TEST-RESULTS](tests/member-2/TEST-RESULTS.md), [SPRINT-2-RESULTS](tests/member-2/SPRINT-2-RESULTS.md), [MANUAL-TEST-CASES](tests/member-2/MANUAL-TEST-CASES.md); Member 3 — [TEST-RESULTS](tests/member-3/TEST-RESULTS.md), [SPRINT-2-RESULTS](tests/member-3/SPRINT-2-RESULTS.md), [SPRINT-2-MANUAL-CASES](tests/member-3/MANUAL-TEST-CASES-SPRINT2.md), [B-07-CASES](tests/member-3/MANUAL-TEST-CASES-B07.md); Member 4 — [TEST-RESULTS](tests/member-4/TEST-RESULTS.md), [SPRINT-2-RESULTS](tests/member-4/SPRINT-2-TEST-RESULTS.md), [MANUAL-TEST-CASES](tests/member-4/MANUAL-TEST-CASES.md); Member 5 — [TEST-RESULTS](tests/member-5/TEST-RESULTS.md), [SPRINT-2-RESULTS](tests/member-5/SPRINT-2-RESULTS.md), [SPRINT-2-MANUAL-CASES](tests/member-5/SPRINT-2-MANUAL-TEST-CASES.md).
 
-**Suite total: 553/553 passing** — Member 1: 157, Member 2: 70 (Sprint 1 + five Sprint 2 files), Members 3–5: 301 (Member 3 has 11 new Module 12 offer tests, Member 5 has 66 new Module 10 tests, Member 4 has 68 new Module 13 tests), plus Module 14's 25. Member 1 also has 29/29 API lifecycle checks, Member 3 38/38 inventory checks, Member 4 109/109 campaign checks and 82/82 donor matching checks and Member 5 34/34 search checks and 131/131 hospital request checks (all `scripts/verify-*.mjs`).
+**Suite total: 559/559 passing** — Member 1: 157, Member 2: 70 (Sprint 1 + five Sprint 2 files), Members 3–5: 307 (Member 3 has 11 Module 12 offer tests and 6 B-07 donation tests, Member 5 has 66 Module 10 tests, Member 4 has 68 Module 13 tests), plus Module 14's 25. Member 1 also has 29/29 API lifecycle checks, Member 3 38/38 inventory checks, Member 4 109/109 campaign checks and 82/82 donor matching checks and Member 5 34/34 search checks and 131/131 hospital request checks (all `scripts/verify-*.mjs`).
 
 | File (under `tests/member-1/unit/`) | Covers |
 | --- | --- |
@@ -313,9 +314,10 @@ tests: [`tests/member-4/`](tests/member-4/SPRINT-2-TEST-RESULTS.md) · live chec
 
 **User Manual (all roles):** [`docs/USER-MANUAL.md`](docs/USER-MANUAL.md).
 
-**Remaining placeholder:** B-07 (record donation). H-01…H-07, B-06, A-01, A-05, A-06, A-07 and A-08
-are delivered. H-05's bank-offer list is live from Module 12 and the donor-response list is live from
-Module 13. Every other Sprint 1 screen is live. See [`docs/WIREFRAMES.md`](docs/WIREFRAMES.md) for the
-exact status of every wireframe screen and [`docs/TRACEABILITY.md`](docs/TRACEABILITY.md) for the
-requirement-by-requirement status. Sprint work breakdown and ownership:
-[`docs/SPRINT-BACKLOG.md`](docs/SPRINT-BACKLOG.md).
+**All wireframe screens are delivered.** H-01…H-07, B-06 and B-07, A-01 and A-05…A-08 are live;
+H-05's bank-offer and donor-response lists come from Modules 12 and 13. The only cross-cutting
+capability that remains partial is G-07: WhatsApp messages are sent only where a provider is
+configured (IR-06), while SMS uses the replaceable adapter or the development outbox.
+See [`docs/WIREFRAMES.md`](docs/WIREFRAMES.md) for every screen and
+[`docs/TRACEABILITY.md`](docs/TRACEABILITY.md) for the requirement status. Sprint work breakdown
+and ownership: [`docs/SPRINT-BACKLOG.md`](docs/SPRINT-BACKLOG.md).

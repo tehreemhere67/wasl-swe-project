@@ -29,21 +29,20 @@ required delivery date to the hospital request screens. The requirement text is 
 [`Wasl-SRS-v1.2.pdf`](source/Wasl-SRS-v1.2.pdf); the implementation and test cards are Module 17
 (Member 1).
 
-**Total: 38 wireframe screens** — 36 delivered (including G-06), 1 Sprint 1 target still present as
-a placeholder (B-07), and the cross-cutting G-07 SMS/WhatsApp message capability marked partial.
+**Total: 38 wireframe screens** - 37 delivered as screens (including G-06), with the cross-cutting
+G-07 SMS/WhatsApp capability partial (SMS works; WhatsApp only where a provider is configured).
+No operational screen remains a placeholder.
 
 ## Status legend
 
 | Status | Meaning |
 | --- | --- |
 | **Delivered** | Implemented and demonstrable now; delivered by Member 1 (M1/M9). |
-| **Sprint 1 target** | Scheduled for Sprint 1, owned by another module. The screen exists as a navigable, wireframe-faithful placeholder: the wireframe structure is rendered, actions are disabled, and the screen states its wireframe ID, owner module and sprint. |
-| **Sprint 2 reserved** | Not started; the route exists as a placeholder naming the wireframe ID and owner. |
+| **Partial capability** | A cross-cutting capability that depends on an external provider; only part of it can be demonstrated locally. |
 | **Cross-cutting** | A behaviour of the whole application rather than one route. |
 
-A placeholder is never a blank page: it uses the real design system and shell, and it names what is
-coming. That keeps the demo walkable and fixes the integration points for the owning module
-(see [`HANDOFF.md`](HANDOFF.md)).
+Every operational screen is now implemented and demonstrable; only the external WhatsApp capability
+(G-07/IR-06) is partial.
 
 ---
 
@@ -81,7 +80,7 @@ coming. That keeps the demo walkable and fixes the integration points for the ow
 | **B-04** | Batch detail + movements | `/bank/inventory/[id]` | **Delivered** | M4 | Summary line (Added/Reserved/Issued totals), full movement history with who-and-when, Issue / Discard / Mark expired / Transfer / Correct actions, reservations card, "Remove from list" when empty (Member 3) |
 | **B-05** | Settings | `/bank/settings` | **Delivered** | M7 | Low-stock thresholds per blood group **and** component (default 5), expiry warning windows (platelets 2 d, whole blood/RBC 7 d, plasma 30 d — A-31), SMS alerts checkbox, Save (Member 3) |
 | **B-06** | Open requests + offer | `/bank/requests` | **Delivered** | M11/M12 (Member 3) | Open and Partially fulfilled requests with hospital ✓, urgency, needed-by, units, "Matches my stock: N units", filter pills, and an offer form with optional 6-hour reservation + Withdraw; the hospital sees offers on H-05 (Member 3, Sprint 2) |
-| **B-07** | Record donation | `/bank/record-donation` | Sprint 1 target | M3 | Donor phone, date, "only that a donation took place" note, Save |
+| **B-07** | Record donation | `/bank/record-donation` | **Delivered** | M3/M4 | Donor phone (registered mobile), donation date, "only that a donation took place" note, Save; inserts a `recorded_by_org` history entry for the bank, refuses unknown donors and duplicate same-day entries; audited. Screenshot: [`36-B-07-record-donation.png`](screenshots/36-B-07-record-donation.png) |
 
 ## Donor area (D)
 

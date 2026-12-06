@@ -22,7 +22,7 @@ after Member 5's Module 10 merge.
 | `MANUAL-TEST-CASES.md` | Sprint 1's 16 browser/administrator cases |
 | `SPRINT-2-MANUAL-TEST-CASES.md` | Sprint 2 cases for A-01/A-05/A-06/A-07/A-08 and oversight |
 | `TEST-RESULTS.md` | Sprint 1 execution summary |
-| `SPRINT-2-RESULTS.md` | Sprint 2 execution summary (553/553, 62-page build, request integration) |
+| `SPRINT-2-RESULTS.md` | Sprint 2 execution summary (559/559, 62-page build, request integration) |
 | `results/` | Captured output |
 
 ## Run

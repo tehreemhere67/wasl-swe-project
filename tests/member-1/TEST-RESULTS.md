@@ -1,5 +1,7 @@
 # Member 1 — Test Results
 
+> **Sprint 1 snapshot** — kept as the evidence from that sprint; the final suite result is in the Sprint 2 results files.
+
 **Modules under test:** Module 1 (Authentication & Account Management) + Module 9 (Common UI & Language Support)
 **Executed by:** Member 1 · **Date:** 12 November 2026
 **Environment:** Windows 11 · Node.js 24.21 · pnpm 11 · Next.js 15.5.29 · React 19 · TypeScript 5.9 · embedded PostgreSQL 16 (PGlite) · Chromium
