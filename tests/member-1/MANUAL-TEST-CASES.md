@@ -14,7 +14,7 @@ These are the manually/end-to-end verified cases for the part built by Member 1.
 cd wasl
 pnpm db:seed        # clean demo data
 pnpm dev            # then open http://localhost:3000
-pnpm test           # automated unit suite (157 tests)
+pnpm test           # final suite 559 tests (this Sprint 1 record used 157)
 pnpm verify:api     # automated API lifecycle (29 checks, needs the server running)
 ```
 

@@ -218,7 +218,7 @@ read as they are. Full column list, constraints and indexes: [`DATA-MODEL.md`](D
 | Activity | Command | Result |
 | --- | --- | --- |
 | Member 2 unit tests | `pnpm test` (auto-discovered) | Sprint 1's 32 plus five Sprint 2 files (`inventory`, `settings`, `flags`, `audit`, `reports`) |
-| Whole suite | `pnpm test` | **553 / 553 pass** across 21 files |
+| Whole suite | `pnpm test` | **559 / 559 pass** across 22 files |
 | Manual cases | [`MANUAL-TEST-CASES.md`](../../tests/member-2/MANUAL-TEST-CASES.md) and [`SPRINT-2-MANUAL-TEST-CASES.md`](../../tests/member-2/SPRINT-2-MANUAL-TEST-CASES.md) | Sprint 1: 16/16; Sprint 2 HTTP/browser cases in `tests/member-2/`; request integration in `scripts/verify-requests.mjs` (131/131) |
 | Type check / build | `pnpm typecheck`, `pnpm build` | clean; 62 pages |
 

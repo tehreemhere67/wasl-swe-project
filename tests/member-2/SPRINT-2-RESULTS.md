@@ -8,7 +8,7 @@
 
 | Activity | Command | Result |
 | --- | --- | --- |
-| Unit suite | `node tests/run-all.ts` / `pnpm test` | **553 / 553 pass**, 0 fail, 21 test files |
+| Unit suite | `node tests/run-all.ts` / `pnpm test` | **559 / 559 pass**, 0 fail, 22 test files |
 | Member 2 pure tests | auto-discovered from `tests/member-2/` | Sprint 1's 32 + five Sprint 2 files |
 | TypeScript | `pnpm typecheck` | clean |
 | Production build | `pnpm build` | compiled successfully; **62 pages**; all new admin/API routes present |

@@ -22,6 +22,8 @@ with qualified medical staff at the time of donation (SRS §1.3, BR-3, BR-4, BR-
   [`tests/member-1/TEST-RESULTS.md`](tests/member-1/TEST-RESULTS.md).
 - Full requirements: [`docs/`](docs/) — start with [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md),
   [`docs/TRACEABILITY.md`](docs/TRACEABILITY.md) and [`docs/SPRINT-BACKLOG.md`](docs/SPRINT-BACKLOG.md).
+
+**Project documents (both sprints):** [Sprint 1 backlog](docs/SPRINT-BACKLOG.md) · [Sprint 2 backlog](docs/SPRINT-2-BACKLOG.md) · [Sprint 1 Trello JSON](docs/trello-board.json) · [Sprint 2 Trello JSON](docs/trello-board-sprint-2.json) · [Sprint 1 minutes](docs/DAILY-SCRUM-MINUTES.md) · [Sprint 2 minutes](docs/DAILY-SCRUM-MINUTES-SPRINT-2.md) · [Sprint 2 traceability](docs/TRACEABILITY-SPRINT-2.md) · [SRS v1.2](docs/source/Wasl-SRS-v1.2.pdf) · [Sprint 2 wireframe amendment](docs/source/Wasl-Wireframes-Sprint2-Amendment.pdf) · [User Manual](docs/USER-MANUAL.md) · [SRS changes](docs/SRS-AMENDMENTS.md).
 - Source documents: [`docs/source/`](docs/source/) — the Wasl SRS v1.0 (18 October 2026), the project
   proposal, and the wireframe sheets (as originally submitted).
 

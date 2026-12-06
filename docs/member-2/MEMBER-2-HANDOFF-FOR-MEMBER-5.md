@@ -32,7 +32,7 @@ Member 2's Sprint 2 work is **committed and verified**. It adds:
 * **FR-ADM-09** oversight block on `/admin`.
 * Migration `010_admin_oversight` (`flags` table + default `settings.compatibility`).
 * Demo inventory/flags in `scripts/seed.ts`.
-* Five new Member 2 test files; the whole suite is **559/559 pass** (21 files).
+* Five new Member 2 test files; the whole suite is **559/559 pass** (22 files).
 * `pnpm typecheck` clean and `pnpm build` successful (**62 pages**).
 
 **What is not complete:** nothing in Member 2's scope. The request report and request flag/hide paths
@@ -890,7 +890,7 @@ pnpm db:seed
 
 | Gate | Result |
 |---|---|
-| `pnpm test` | **553 / 553 pass**, 21 files, 0 fail |
+| `pnpm test` | **559 / 559 pass**, 22 files, 0 fail |
 | Member 2 tests | **70** (32 Sprint 1 + 38 Sprint 2) |
 | `pnpm typecheck` | clean |
 | `pnpm build` | success; 62 pages; all new routes present |
@@ -1353,7 +1353,7 @@ git show e91dc33 -- tests/member-2
 ```text
 e91dc33 feat(admin): complete Member 2 Sprint 2 administration
 48 files changed, 4777 insertions(+), 360 deletions(-)
-tests: 559/559 pass, 21 files
+tests: 559/559 pass, 22 files
 typecheck: clean
 build: 62 pages, success
 

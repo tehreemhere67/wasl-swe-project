@@ -6,7 +6,7 @@ request table (migration `011_hospital_requests`) was merged.
 A-07 `/admin/reports`, A-08 `/admin/settings`, oversight block on `/admin`.
 **Migration:** `010_admin_oversight` (`flags`, `settings.compatibility`).
 **Tests:** five unit-test files under [`tests/member-2/`](../../tests/member-2/README.md); whole suite
-559/559 across 21 files.
+559/559 across 22 files.
 **Docs:** [`IMPLEMENTATION-NOTES.md`](IMPLEMENTATION-NOTES.md), [`API.md`](API.md),
 [`DATA-MODEL.md`](DATA-MODEL.md), [`USER-MANUAL-ADMIN.md`](USER-MANUAL-ADMIN.md).
 
