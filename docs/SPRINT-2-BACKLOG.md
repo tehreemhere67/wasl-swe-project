@@ -1,5 +1,7 @@
 # Wasl — Sprint 2 Backlog
 
+**Status:** Sprint 2 complete (6 December 2026) — all 71 cards are Done.
+
 **Sprint:** Sprint 2 (two-week sprint) · **Sprint 1:** complete · **Final demo:** end of Sprint 2
 
 **Sprint goal:** deliver the complete blood-request workflow — a verified hospital raises a blood request, blood banks are notified and offer or reserve units, matching donors are notified and respond, and the hospital records outcomes — together with request notifications, the consolidated administrator inventory dashboard, administrator reports and oversight, and the new delivery-date field on the hospital request screen. Every screen works in English and Urdu.
@@ -153,13 +155,13 @@ One card per numbered sub-item of the modules a member owns, plus **one tests ca
 
 | Member | To Do | In Progress | Done | Total |
 | --- | ---: | ---: | ---: | ---: |
-| Member 1 | 14 | 0 | 0 | 14 |
+| Member 1 | 0 | 0 | 14 | 14 |
 | Member 2 | 0 | 0 | 14 | 14 |
-| Member 3 | 14 | 0 | 0 | 14 |
+| Member 3 | 0 | 0 | 14 | 14 |
 | Member 4 | 0 | 0 | 14 | 14 |
 | Member 5 | 0 | 0 | 14 | 14 |
-| All members | 1 | 0 | 0 | 1 |
-| **Total** | **29** | **0** | **42** | **71** |
+| All members | 0 | 0 | 1 | 1 |
+| **Total** | **0** | **0** | **71** | **71** |
 
 > Progress updated on 4 December 2026: Member 4 is now 14/14 (Module 13). Member 2 is now 14/14 (the request report 16.1 and request hiding in
 > 16.3 became active when Member 5 added the request table) and Member 5 is 14/14 (Module 10). The other
@@ -167,24 +169,32 @@ One card per numbered sub-item of the modules a member owns, plus **one tests ca
 
 ## 5. Board: To Do
 
-The complete Sprint 2 board, grouped by member.
+No cards remain in To Do. All Sprint 2 work is complete.
+
+## 6. Board: In Progress
+
+No cards are in progress.
+
+## 7. Board: Done
+
+All 71 cards, grouped by member.
 
 ### Member 1
 
-- [ ] Module 14 — 14.1 Notification centre request categories and links
-- [ ] Module 14 — 14.2 Request notification content (English and Urdu)
-- [ ] Module 14 — 14.3 Channel selection by urgency
-- [ ] Module 14 — 14.4 Delivery status, retry and dedupe
-- [ ] Module 14 — 14.5 Lifecycle notifications
-- [ ] Module 14 — 14.6 Response and offer notifications to the hospital
-- [ ] Module 17 — 17.1 SRS update
-- [ ] Module 17 — 17.2 Wireframe update
-- [ ] Module 17 — 17.3 Delivery-date data model and validation
-- [ ] Module 17 — 17.4 Request form and detail display
-- [ ] Module 17 — 17.5 Delivery date in request notifications
-- [ ] Module 17 — 17.6 Delivery-date tests, scripts and results
-- [ ] Tests and results for Modules 14 and 17
-- [ ] Documentation update for Modules 14 and 17
+- [x] Module 14 — 14.1 Notification centre request categories and links
+- [x] Module 14 — 14.2 Request notification content (English and Urdu)
+- [x] Module 14 — 14.3 Channel selection by urgency
+- [x] Module 14 — 14.4 Delivery status, retry and dedupe
+- [x] Module 14 — 14.5 Lifecycle notifications
+- [x] Module 14 — 14.6 Response and offer notifications to the hospital
+- [x] Module 17 — 17.1 SRS update
+- [x] Module 17 — 17.2 Wireframe update
+- [x] Module 17 — 17.3 Delivery-date data model and validation
+- [x] Module 17 — 17.4 Request form and detail display
+- [x] Module 17 — 17.5 Delivery date in request notifications
+- [x] Module 17 — 17.6 Delivery-date tests, scripts and results
+- [x] Tests and results for Modules 14 and 17
+- [x] Documentation update for Modules 14 and 17
 
 ### Member 2
 
@@ -256,15 +266,7 @@ The complete Sprint 2 board, grouped by member.
 
 ### All members
 
-- [ ] User Manual for end users covering the Sprint 2 features (write after all Sprint 2 work is complete)
-
-## 6. Board: In Progress
-
-No cards are in progress.
-
-## 7. Board: Done
-
-No cards are done yet.
+- [x] User Manual for end users covering the Sprint 2 features (write after all Sprint 2 work is complete)
 
 ## 8. Trello board
 

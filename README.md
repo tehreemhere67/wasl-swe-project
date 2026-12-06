@@ -151,8 +151,7 @@ screens follow the wireframes. The full set is in `docs/screenshots/`.
 Every implemented route area was loaded in a real browser as each seeded account; cross-role
 access is refused (a hospital opening `/bank/inventory` is redirected home, a donor opening
 `/hospital` is redirected to `/donor`), a Pending organisation is held on `/status`, and the Urdu
-switch sets `<html lang="ur" dir="rtl">` on the whole app. The remaining placeholder
-screens are the Sprint 2 ones not yet built (B-06).
+switch sets `<html lang="ur" dir="rtl">` on the whole app. All Sprint 1 and Sprint 2 screens are implemented; no operational placeholder remains.
 
 ## Tests
 
@@ -167,7 +166,7 @@ pnpm typecheck     # strict TypeScript check
 pnpm build         # production build
 ```
 
-**Evidence per member:** Member 1 — [TEST-RESULTS](tests/member-1/TEST-RESULTS.md), [MANUAL-TEST-CASES](tests/member-1/MANUAL-TEST-CASES.md), `tests/member-1/results/`; Member 2 — [TEST-RESULTS](tests/member-2/TEST-RESULTS.md), [MANUAL-TEST-CASES](tests/member-2/MANUAL-TEST-CASES.md); Member 3 — [TEST-RESULTS](tests/member-3/TEST-RESULTS.md); Member 4 — [TEST-RESULTS](tests/member-4/TEST-RESULTS.md); Member 5 — [TEST-RESULTS](tests/member-5/TEST-RESULTS.md).
+**Evidence per member:** Member 1 — [TEST-RESULTS](tests/member-1/TEST-RESULTS.md), [SPRINT-2-RESULTS](tests/member-1/SPRINT-2-RESULTS.md), [MANUAL-TEST-CASES](tests/member-1/MANUAL-TEST-CASES.md), `tests/member-1/results/`; Member 2 — [TEST-RESULTS](tests/member-2/TEST-RESULTS.md), [MANUAL-TEST-CASES](tests/member-2/MANUAL-TEST-CASES.md); Member 3 — [TEST-RESULTS](tests/member-3/TEST-RESULTS.md); Member 4 — [TEST-RESULTS](tests/member-4/TEST-RESULTS.md); Member 5 — [TEST-RESULTS](tests/member-5/TEST-RESULTS.md).
 
 **Suite total: 553/553 passing** — Member 1: 157, Member 2: 70 (Sprint 1 + five Sprint 2 files), Members 3–5: 301 (Member 3 has 11 new Module 12 offer tests, Member 5 has 66 new Module 10 tests, Member 4 has 68 new Module 13 tests), plus Module 14's 25. Member 1 also has 29/29 API lifecycle checks, Member 3 38/38 inventory checks, Member 4 109/109 campaign checks and 82/82 donor matching checks and Member 5 34/34 search checks and 131/131 hospital request checks (all `scripts/verify-*.mjs`).
 

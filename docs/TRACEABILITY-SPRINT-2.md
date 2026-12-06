@@ -1,26 +1,23 @@
-# Wasl — Sprint 2 traceability (in progress)
+# Wasl — Sprint 2 traceability
 
 Maps the Sprint 2 requirements worked on so far (Modules 10–17) to implementation,
 documentation and evidence. Sprint 1 traceability remains in [`TRACEABILITY.md`](TRACEABILITY.md).
 
-**Status:** Module 14 foundation implemented; Module 17 documentation updated, implementation pending
-cards 17.3–17.6 (the delivery-date field itself is built into Module 10, see below); **Modules 15 and 16
-delivered by Member 2**; **Module 10 delivered by Member 5**; **Modules 11 and 12 delivered by Member 3**
-(bank request list and offers); **Module 13 delivered by Member 4**. Last verified: 5 December 2026.
+**Status:** Sprint 2 complete. Module 14 (request notifications) is implemented and wired into Modules 10, 12 and 13. Module 17 (delivery date) is implemented inside Module 10 with the SRS v1.2, wireframe and test updates. Modules 15 and 16 were delivered by Member 2; Module 10 by Member 5; Modules 11 and 12 by Member 3; Module 13 by Member 4. Last verified: 6 December 2026.
 
 ## Module 14 — request-related notification workflows (Member 1)
 
 | Requirement | Implementation | Tests / evidence | Status |
 | --- | --- | --- | --- |
-| **FR-NOT-04** — every notification stored in the in-platform centre | `src/lib/notifications/request-service.ts` (`deliver` always writes the notification row); `src/lib/notifications.ts` (`createNotification`) | Unit tests for content; notification centre page reads the rows | Foundation implemented; event triggers pending Module 10 |
-| **FR-NOT-05 / FR-NOT-06** — SMS / WhatsApp where feasible | `externalChannels()` in `src/lib/notifications/request-events.ts`; `sendSms` adapter; WhatsApp has no provider yet (`notification_deliveries` records `failed` with `whatsapp_not_configured`) | Channel-policy unit tests | Foundation implemented |
-| **FR-NOT-07** — channel policy by urgency (A-24) | `externalChannels()`: Critical/Urgent SMS + WhatsApp where enabled; Planned produces no donor match; banks only when the bank enabled SMS; hospital in-platform | Channel-policy unit tests | Foundation implemented |
-| **FR-NOT-08** — request notification content | Bilingual templates in `buildRequestNotification()` with group, component, hospital + verified badge, urgency, needed-by, delivery date (when present), area, link; no patient information | Content unit tests + no-patient assertions | Foundation implemented |
-| **FR-NOT-09** — edited / closed notices | `notifyRequestChanged()` service function | Unit tests for updated/closed content | Foundation implemented; trigger from Module 10 pending |
-| **FR-NOT-10** — delivery status, retry, dedupe | `notification_deliveries` table (migration `009_request_notifications`); `dedupeKeyFor()`; `shouldRetryDelivery()` 3×/5 min; `retryFailedRequestDeliveries()` | Dedupe and retry unit tests | Foundation implemented |
+| **FR-NOT-04** — every notification stored in the in-platform centre | `src/lib/notifications/request-service.ts` (`deliver` always writes the notification row); `src/lib/notifications.ts` (`createNotification`) | Unit tests for content; notification centre page reads the rows | Implemented; triggers wired in Modules 10-13 |
+| **FR-NOT-05 / FR-NOT-06** — SMS / WhatsApp where feasible | `externalChannels()` in `src/lib/notifications/request-events.ts`; `sendSms` adapter; WhatsApp has no provider yet (`notification_deliveries` records `failed` with `whatsapp_not_configured`) | Channel-policy unit tests | Implemented and wired |
+| **FR-NOT-07** — channel policy by urgency (A-24) | `externalChannels()`: Critical/Urgent SMS + WhatsApp where enabled; Planned produces no donor match; banks only when the bank enabled SMS; hospital in-platform | Channel-policy unit tests | Implemented and wired |
+| **FR-NOT-08** — request notification content | Bilingual templates in `buildRequestNotification()` with group, component, hospital + verified badge, urgency, needed-by, delivery date (when present), area, link; no patient information | Content unit tests + no-patient assertions | Implemented and wired |
+| **FR-NOT-09** — edited / closed notices | `notifyRequestChanged()` service function | Unit tests for updated/closed content | Implemented; trigger wired in Module 10 |
+| **FR-NOT-10** — delivery status, retry, dedupe | `notification_deliveries` table (migration `009_request_notifications`); `dedupeKeyFor()`; `shouldRetryDelivery()` 3×/5 min; `retryFailedRequestDeliveries()` | Dedupe and retry unit tests | Implemented and wired |
 | **FR-NOT-11** — escalation support | Transport/dedupe hooks documented for Module 13's escalation sweep (`docs/member-1/MODULE-14-NOTIFICATIONS.md`) | Policy tests; `matching-rules.test.ts` (timing, once-only, willing count) | Implemented: Urgent next 50 after 2 h, Critical +10 km after 30 min (run when pages load, no background scheduler) |
 | **FR-NOT-02** — response / offer notices to hospital | `notifyHospitalOfResponse()`, `notifyHospitalOfOffer()` | Content tests | Implemented — Module 12 offers and Module 13 responses trigger it |
-| **FR-NOT-01 / FR-DON-12** — privacy | Willing response reveals donor contact; declined/withdrawn do not | Response-content unit tests | Foundation implemented |
+| **FR-NOT-01 / FR-DON-12** — privacy | Willing response reveals donor contact; declined/withdrawn do not | Response-content unit tests | Implemented and wired |
 
 Module 14 integration contract: [`member-1/MODULE-14-NOTIFICATIONS.md`](member-1/MODULE-14-NOTIFICATIONS.md).
 
@@ -31,12 +28,12 @@ Module 14 integration contract: [`member-1/MODULE-14-NOTIFICATIONS.md`](member-1
 | **FR-REQ-10** (new) | Delivery date required on a request; date-only; today or later; not after needed-by; editable while Open/Partially Fulfilled; shown on H-04/H-05 and to banks/donors; informational only | **SRS v1.2** (`docs/source/Wasl-SRS-v1.2.pdf`), change log in [`SRS-AMENDMENTS.md`](SRS-AMENDMENTS.md) | Field implemented inside Module 10 (migration `011`, `rules.ts`, H-03/H-04/H-05/H-06, tests); Member 1's cards 17.3–17.6 build on it |
 | FR-REQ-01 | Field list + validation amended | SRS v1.2 §3.1 | Implemented in `validateRequestInput`; unit tests + live checks |
 | FR-REQ-08 | Delivery date editable with other fields | SRS v1.2 §3.2 | Implemented in `validateEditInput`; unchanged dates are not re-checked |
-| FR-NOT-08 | Request notifications include delivery date | SRS v1.2 §3.3; Module 14 templates already accept `deliveryDate` | Template support implemented; end-to-end pending Module 10 |
+| FR-NOT-08 | Request notifications include delivery date | SRS v1.2 §3.3; Module 14 templates already accept `deliveryDate` | Implemented; delivery date is included in the request-service payload and templates |
 | UC-04 | Main flow step 1 includes delivery date | SRS v1.2 §3.4 | Documented |
-| DR-01 | Delivery-date integrity rule | SRS v1.2 §3.5 | Pending 17.3/17.6 |
+| DR-01 | Delivery-date integrity rule | SRS v1.2 §3.5 | Implemented and verified |
 | §4.1 / §4.2 | Request information row + status note | SRS v1.2 §3.6/§3.7 | Documented |
 | Wireframes | H-03/H-04/H-05/H-06 revised | [`Wasl-Wireframes-Sprint2-Amendment.pdf`](source/Wasl-Wireframes-Sprint2-Amendment.pdf); [`WIREFRAMES.md`](WIREFRAMES.md) | Documented |
-| Manual tests | Delivery-date cases | [`tests/member-1/SPRINT-2-MANUAL-TEST-CASES.md`](../tests/member-1/SPRINT-2-MANUAL-TEST-CASES.md) | Documentation cases pass; UI/API cases pending |
+| Manual tests | Delivery-date cases | [`tests/member-1/SPRINT-2-MANUAL-TEST-CASES.md`](../tests/member-1/SPRINT-2-MANUAL-TEST-CASES.md) | 12/12 Pass (6 December 2026) |
 
 ## Module 15 — consolidated administrator inventory dashboard (Member 2)
 

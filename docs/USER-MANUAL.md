@@ -5,9 +5,8 @@ This manual explains the screens that are currently working. The Sprint 2 hospit
 donor matching/response, administrator dashboard and report screens are included where they are
 delivered.
 
-> **Screenshots:** captured from the running application with the seeded demo accounts; some later
-> Sprint 2 screens may not yet have images. Each section shows its relevant screens; the full set is
-> in [`screenshots/`](screenshots/).
+> **Screenshots:** captured from the running application with the seeded demo accounts; each section
+> shows its relevant screens and the full set is in [`screenshots/`](screenshots/).
 
 ## Contents
 1. Getting started

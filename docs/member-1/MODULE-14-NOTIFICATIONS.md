@@ -58,16 +58,18 @@ trigger is deduplicated.
 Retries: run `retryFailedRequestDeliveries()` from the request sweep/script when Module 10 provides
 one; it is idempotent and respects the 3×/5-minute rule.
 
-## Not wired yet (depends on Module 10)
+## Wiring (delivered)
 
-The request table and request screens are Member 5's Module 10. Until they land, this module is
-complete as a service and unit-tested; the calls above are the exact integration points. Module 17
-(delivery date) simply fills `deliveryDate` in the payload and the templates already include it.
+The service is wired into the request modules: `src/lib/requests/data.ts` (new request, edits and
+closure/expiry/hidden notices), `src/lib/matching/data.ts` (donor match and donor response) and
+`src/lib/offers/data.ts` (bank offer). Module 17 fills `deliveryDate` in the payload and the templates
+include it. End-to-end evidence: `scripts/verify-requests.mjs` 131/131 and the Member 1 Sprint 2 results.
 
 ## Verify
 
 ```powershell
 cd "C:\Users\tehreem\Desktop\swe project\wasl"
-node tests/run-all.ts          # 370/370
+node tests/run-all.ts          # 553/553
+node scripts/verify-requests.mjs   # 131/131 (server running)
 node node_modules/typescript/bin/tsc --noEmit
 ```
