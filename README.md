@@ -110,7 +110,7 @@ No messaging provider is configured by default, so `sendSms()` writes the messag
 
 ## Screens
 
-Captured from the running app (rows 1–24 Sprint 1, rows 25–31 Sprint 2) with a headless browser (Playwright) at 1280 px and 390 px
+Captured from the running app (rows 1–24 Sprint 1, rows 25–37 Sprint 2) with a headless browser (Playwright) at 1280 px and 390 px
 widths, as the seeded demo accounts. They are the verification evidence that the delivered
 screens follow the wireframes. The full set is in `docs/screenshots/`.
 
@@ -147,6 +147,12 @@ screens follow the wireframes. The full set is in `docs/screenshots/`.
 | 29 | **H-07** My requests | ![H-07](docs/screenshots/29-H-07-my-requests.png) |
 | 30 | **D-01** Donor home (matching requests) | ![D-01](docs/screenshots/d01-donor-home.png) |
 | 31 | **D-02** Request detail and respond | ![D-02](docs/screenshots/d02-request-respond.png) |
+| 32 | **B-06** Bank open requests + offer | ![B-06](docs/screenshots/30-B-06-bank-open-requests.png) |
+| 33 | **A-01** Administrator dashboard | ![A-01](docs/screenshots/31-A-01-admin-dashboard.png) |
+| 34 | **A-05** Flags + hide content | ![A-05](docs/screenshots/32-A-05-admin-flags.png) |
+| 35 | **A-06** Audit log | ![A-06](docs/screenshots/33-A-06-audit-log.png) |
+| 36 | **A-07** Reports | ![A-07](docs/screenshots/34-A-07-admin-reports.png) |
+| 37 | **A-08** Settings + areas | ![A-08](docs/screenshots/35-A-08-admin-settings.png) |
 
 Every implemented route area was loaded in a real browser as each seeded account; cross-role
 access is refused (a hospital opening `/bank/inventory` is redirected home, a donor opening

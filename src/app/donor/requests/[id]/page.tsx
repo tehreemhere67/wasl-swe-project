@@ -8,7 +8,7 @@ import { createTranslator } from "@/lib/i18n";
 import { pickLabels } from "@/lib/i18n/labels";
 import { getDonorRequest } from "@/lib/matching/data";
 import { DONOR_RESPONSE_LABELS } from "@/lib/matching/labels";
-import { componentLabel, formatNeededBy, URGENCY_KEY, URGENCY_TONE } from "@/lib/requests/display";
+import { componentLabel, formatDeliveryDate, formatNeededBy, URGENCY_KEY, URGENCY_TONE } from "@/lib/requests/display";
 import { isUuid } from "@/lib/requests/rules";
 
 /**
@@ -60,6 +60,9 @@ export default async function DonorRequestPage({ params }: { params: Promise<{ i
             {t("donor.request.distance", { distance: Math.round(view.distanceKm) })}
           </p>
         ) : null}
+        <p className="text-sm text-ink-600">
+          {t("donor.request.delivery", { date: formatDeliveryDate(view.deliveryDate, locale) })}
+        </p>
       </Card>
 
       <div className="mt-4 rounded-2xl border border-dashed border-ink-300 bg-white px-4 py-5 text-sm leading-6 text-ink-700">

@@ -3,7 +3,7 @@ import { DonorAvailability } from "@/components/forms/donor-availability";
 import { LinkButton, PageHeader, VerifiedMark } from "@/components/ui";
 import { requireRole } from "@/lib/auth/guards";
 import { getDonorByUserId } from "@/lib/donor/data";
-import { formatNeededBy } from "@/lib/requests/display";
+import { formatNeededBy, formatDeliveryDate } from "@/lib/requests/display";
 import { URGENCY_KEY } from "@/lib/requests/display";
 import { getLocale } from "@/lib/i18n/server";
 import { createTranslator } from "@/lib/i18n";
@@ -64,6 +64,7 @@ export default async function DonorHomePage() {
                         <VerifiedMark label={t("donor.home.verified")} status="verified" />
                       ) : null}
                       <span>{t("donor.home.neededBy", { when: formatNeededBy(request.neededBy, locale) })}</span>
+                      <span>{t("donor.home.delivery", { date: formatDeliveryDate(request.deliveryDate, locale) })}</span>
                       {request.response ? <span>{t(`donor.home.answered.${request.response}`)}</span> : null}
                     </span>
                   </span>

@@ -102,7 +102,8 @@ of no activity.
 ## 4. Everyday features for every user
 
 * **Notification bell:** shows the number of unread notices. Open it to read them (verification decisions, stock
-  alerts, campaign notices, reminders). Notices are shown in your chosen language.
+  alerts, campaign notices, reminders, and Sprint 2 request notices: new matching requests for banks, requests
+  near you for donors, donor responses and bank offers for hospitals). Notices are shown in your chosen language.
 * **Menu bar:** only shows the screens for your role; you cannot open another role's screens.
 
 ![G-05 — notification centre](screenshots/05-G-05-notification-centre.png)
@@ -110,6 +111,16 @@ of no activity.
 ## 5. Donor
 
 Demo login: `+923009876543` / `WaslDemo#2026`. Full details: `docs/member-4/USER-MANUAL-DONOR.md`.
+
+**Requests near you (Sprint 2)** — your Home page lists Open blood requests that match your blood group and
+are close to your area, showing the hospital with its verification mark, urgency, needed-by time, delivery date
+and distance. Open a request to see its details and press **I'm willing** or **Decline**; you can withdraw a
+willing response while the request is still open. Your name and phone are shared with the hospital only after
+you respond Willing. Every request screen states that eligibility is decided by qualified medical staff.
+
+![D-01 — donor home with matching requests](screenshots/d01-donor-home.png)
+
+![D-02 — request detail and respond](screenshots/d02-request-respond.png)
 
 **Profile** — choose your blood group, area of Karachi and availability; tick how you want to be contacted (SMS,
 WhatsApp, Platform; keep at least one) and which notices you want (urgent requests, campaign notices); choose your
@@ -178,6 +189,10 @@ matches, a message offers to create a blood request.
 * **My requests (H-07):** Active and History sections with status filters. A request expires by itself at its
   needed-by time.
 
+![H-03 — create blood request](screenshots/25-H-03-create-request.png)
+
+![H-05 — request detail with offers and willing donors](screenshots/27-H-05-request-detail.png)
+
 ## 8. Blood bank
 
 Demo login: `bank@demo.wasl` / `WaslDemo#2026`. Full details: `docs/member-3/USER-MANUAL-BLOOD-BANK.md`.
@@ -196,6 +211,8 @@ Demo login: `bank@demo.wasl` / `WaslDemo#2026`. Full details: `docs/member-3/USE
   six-hour hold. **Withdraw** releases them at once. When the request is cancelled or
   fulfilled the offer is withdrawn and the hold released automatically; the hospital sees
   the offer (bank, units, reserved, phone) on its request page.
+
+![B-06 — bank open requests and offer](screenshots/30-B-06-bank-open-requests.png)
 
 ![B-01 — blood-bank dashboard with alerts](screenshots/10-B-01-blood-bank-dashboard.png)
 
@@ -233,6 +250,12 @@ Demo login: `admin@wasl.pk` / `WaslAdmin#2026`.
 
 ![A-04 — campaign review](screenshots/09-A-04-campaign-review.png)
 
+![A-01 — administrator dashboard](screenshots/31-A-01-admin-dashboard.png)
+
+![A-05 — flags and hide content](screenshots/32-A-05-admin-flags.png)
+
+![A-07 — reports](screenshots/34-A-07-admin-reports.png)
+
 ## 10. Troubleshooting
 
 | Problem | What to do |
@@ -247,5 +270,5 @@ Demo login: `admin@wasl.pk` / `WaslAdmin#2026`.
 ## 11. Screens
 
 The screenshots used in this manual are stored in [`screenshots/`](screenshots/); the README has
-the full table with captions, and every Sprint 1 screen was captured from the running application
-with the seeded demo data.
+the full table with captions, and the Sprint 1 and Sprint 2 screens were captured from the running
+application with the seeded demo data.

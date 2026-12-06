@@ -28,6 +28,8 @@ export interface BroadcastRequest {
   urgency: RequestUrgency;
   status: BroadcastStatus;
   neededBy: string;
+  /** FR-REQ-10: the requested delivery date, shown to verified banks. */
+  deliveryDate: string;
   /** 11.2: units this bank could offer right now (0 when none match). */
   matchUnits: number;
 }
@@ -46,6 +48,7 @@ interface Row {
   urgency: RequestUrgency;
   status: BroadcastStatus;
   needed_by: Date | string;
+  delivery_date: string;
 }
 
 const URGENCY_ORDER = `CASE r.urgency WHEN 'Critical' THEN 0 WHEN 'Urgent' THEN 1 ELSE 2 END`;
@@ -118,7 +121,8 @@ export async function listBroadcastRequests(
               r.units_received,
               r.urgency,
               r.status,
-              r.needed_by
+              r.needed_by,
+              to_char(r.delivery_date, 'YYYY-MM-DD') AS delivery_date
          FROM requests r
          JOIN organizations o ON o.id = r.hospital_organization_id
         WHERE r.status IN ('open', 'partially_fulfilled')
@@ -140,6 +144,7 @@ export async function listBroadcastRequests(
     urgency: row.urgency,
     status: row.status,
     neededBy: (toDate(row.needed_by) ?? new Date(0)).toISOString(),
+    deliveryDate: row.delivery_date,
     matchUnits: available.get(`${row.blood_group}|${row.component}`) ?? 0,
   }));
 }

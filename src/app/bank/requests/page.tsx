@@ -1,4 +1,5 @@
 import { formatDate, formatDateTime } from "@/lib/format";
+import { formatDeliveryDate } from "@/lib/requests/display";
 import { Badge, Card, EmptyState, PageHeader, VerifiedMark } from "@/components/ui";
 import { OfferRequest, type OfferBatchOption } from "@/components/forms/offer-request";
 import { requireVerifiedOrganization } from "@/lib/auth/guards";
@@ -200,6 +201,12 @@ export default async function BloodBankRequestsPage({
                       <p className="mt-1 text-xs text-ink-500">
                         {t("bank.req.neededBy", {
                           time: formatDateTime(request.neededBy, locale),
+                        })}
+                      </p>
+
+                      <p className="mt-1 text-xs text-ink-500">
+                        {t("bank.req.delivery", {
+                          date: formatDeliveryDate(request.deliveryDate, locale),
                         })}
                       </p>
 
