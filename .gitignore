@@ -27,3 +27,6 @@ playwright-report/
 
 # typescript build info
 *.tsbuildinfo
+
+# local PDF generation / audit workspace
+.analysis/
